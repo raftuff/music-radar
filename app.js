@@ -395,27 +395,38 @@ function selectList(id,updateURL=true,preserveSort=false){
 }
 // Mobile shortcuts navigate to the original controls; no duplicate lists or state.
 const mobileViewport=matchMedia("(max-width: 760px)"),mobileMenu=$("mobileMenu"),mobileMenuButton=$("mobileMenuButton"),headerMenuButton=$("headerMenuButton");
+const LIST_BAR_SPACE=44;
 const scrollBehavior=()=>matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
 function jumpToAlbums(){
  if(current.kind==="home")selectList(lastLibrary);
  const controls=$("albumControls"),albums=$("albums");
  // Desktop keeps its sticky filters; on mobile jump directly to the first artwork.
  (mobileViewport.matches?albums:controls).focus({preventScroll:true});
- const top=window.scrollY+albums.getBoundingClientRect().top-(mobileViewport.matches?0:controls.offsetHeight)-8;
+ const top=window.scrollY+albums.getBoundingClientRect().top-(mobileViewport.matches?LIST_BAR_SPACE:controls.offsetHeight)-8;
  window.scrollTo({top:Math.max(0,top),behavior:scrollBehavior()});
 }
 function jumpToPanel(id){
  const target=$(id);if(!target||target.hidden)return;target.focus({preventScroll:true});
  // The sticky hero is confined to this region; avoid placing chooser content behind it.
- const offset=$("browseRegion").contains(target)?$("browseHeading").getBoundingClientRect().height+8:8;
+ const offset=$("browseRegion").contains(target)?$("browseHeading").getBoundingClientRect().height+8:id==="albumControls"?8:LIST_BAR_SPACE+8;
  window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset),behavior:scrollBehavior()});
 }
+// The compact bar says where the visitor is; the dock below says where to go.
+// It appears only after the list heading and its controls have scrolled away.
+const BAR_FILTERS={unheard:"未聴",heard:"聴いた",favorite:"お気に入り"};
+function updateListBar(){
+ $("listBar").hidden=current.kind==="home"||$("albumControls").getBoundingClientRect().bottom>0;
+ $("barList").textContent=$("activeList").textContent;
+ const narrowed=[BAR_FILTERS[filter],query.trim()&&"検索中"].filter(Boolean).join("・");
+ $("barCount").textContent=(narrowed?narrowed+" ":"")+$("resultCount").textContent;
+}
+$("barTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:scrollBehavior()}));
 let mobileNavFrame=0;
 function updateMobileNav(){
  mobileNavFrame=0;
  // Dock replaces the sticky browse heading only after entering the album list.
  const listActive=current.kind!=="home"&&$("browseRegion").getBoundingClientRect().bottom<=8;
- $("mobileNav").hidden=!listActive;updateScrollGuide();
+ $("mobileNav").hidden=!listActive;updateListBar();updateScrollGuide();
  for(const [id,active] of [["mobileMedia",current.kind==="annual"],["mobileGenre",current.kind==="genre"]]){
   const button=$(id);button.dataset.active=String(active);button.setAttribute("aria-pressed",String(active));
  }

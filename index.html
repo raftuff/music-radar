@@ -14,12 +14,12 @@
 <link rel="icon" type="image/png" href="./icon.png">
 <link rel="apple-touch-icon" href="./icon.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<link rel="stylesheet" href="./style.css?v=36">
-<script defer src="./app.js?v=38"></script>
+<link rel="stylesheet" href="./style.css?v=39">
+<script defer src="./app.js?v=39"></script>
 </head>
 <body data-media-theme="neutral" data-view="home">
 <header class="top"><div class="wrap top-inner">
-  <a class="brand" href="./" aria-label="MUSIC RADAR ホーム"><img src="./icon.png" alt=""><span>MUSIC<span class="brand-accent">/</span>RADAR</span></a>
+  <a class="brand" href="./" aria-label="MUSIC RADAR ホーム"><img src="./icon.png" alt=""><span>MUSIC RADAR</span></a>
   <div class="header-actions">
     <div class="header-period" role="group" aria-label="情報の種類">
       <button type="button" id="annualMode" aria-label="年間ベスト" aria-pressed="true">年間</button>
@@ -110,6 +110,10 @@
   <footer><p id="footerSourceRow" hidden>Source: <a id="footerSource" href="https://pitchfork.com/story/best-albums-2026/" target="_blank" rel="noopener">Pitchfork – The 50 Best Albums of 2026</a><span id="sourceIndex" hidden> · <a id="sourceIndexLink" target="_blank" rel="noopener noreferrer">掲載順の参照先</a></span></p><p id="footerListNote" hidden></p><details id="siteNotes"><summary>掲載情報・ご利用について</summary><p>ジャンルは作品の主な音楽性による独自分類です。複数のジャンルを横断する作品も、集計上はいずれか一つに分類しています。新譜は確認できた情報から追記しています。作品紹介には、音楽的な特徴を確認できない場合は発売情報を掲載しています。</p><p>非公式のリスニングリスト。ジャケットは各権利者に帰属します。Apple Musicで直接確認できた作品を優先し、未確認作品は公式試聴・販売先とApple Musicの検索を案内します。日本での配信状況はサービス側でご確認ください。</p></details>
   <details id="recordHelp" tabindex="-1"><summary>記録・バックアップについて</summary><p>視聴済み・評価・お気に入りは作品ごとに現在のブラウザに保存され、複数のリスト間で共通です。共有URLに個人記録は含まれず、別端末への同期はありません。</p><div class="backup"><button type="button" id="export">記録を書き出す</button><label class="file-button">記録を読み込む<input id="import" type="file" accept="application/json,.json"></label></div><p>iPhoneではSafariの共有メニューから「ホーム画面に追加」できます。</p></details></footer>
 </main>
+<div class="list-bar" id="listBar" role="region" aria-label="表示中のリスト" hidden><div class="list-bar-inner">
+  <span class="list-bar-context"><strong id="barList"></strong><span id="barCount"></span></span>
+  <button type="button" id="barTop" aria-label="ページ最上部へ戻る"><span aria-hidden="true">↑</span> TOP</button>
+</div></div>
 <div id="scrollGuide" class="scroll-guide" hidden aria-hidden="true"><i></i></div>
 <nav id="mobileNav" class="mobile-nav" aria-label="作品一覧からのナビゲーション" hidden>
   <button type="button" id="mobileMedia" aria-controls="mediaPanel" aria-pressed="false"><span class="mobile-nav-icon nav-icon-media" aria-hidden="true"></span><span>媒体から探す</span></button>
