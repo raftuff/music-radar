@@ -1,0 +1,107 @@
+# MUSIC RADAR / ALBUM EXPLORER — GitHub Pages 静的移行版
+
+既存の ALBUM EXPLORER — 2026 の公開版ソース（バージョン35）を静的サイトへ移行。既存デザインと登録作品を維持しています。旧サイトを変更・停止するものではありません。
+
+初回のAPI補完結果（2026-12-24）：21リスト、延べ801件、500作品。補完前の不足60作品のうち27作品を解消し、33作品を unmatched.csv に収録しました。
+
+## 公開方法（自動取得も使う場合）
+
+1. GitHubで新規リポジトリ（例: music-radar）を作成します。
+2. ZIPを展開し、**中身をすべて**リポジトリのルート（mainブランチ）に置きます。隠しファイル `.github` と `.nojekyll` も必要です。
+3. Settings → Pages → Build and deployment → Source を **GitHub Actions** に設定します。
+4. Actions → Update metadata and deploy MUSIC RADAR → Run workflow を実行します。初回は許可設定が必要な場合があります。リポジトリ設定で Actions の書き込み権限が許可されていることを確認してください。
+5. 更新・デプロイが完了すると公開URL（例: https://ユーザー名.github.io/music-radar/）で閲覧できます。
+
+以後、mainの albums.json を更新しpushすると、自動でメタデータを取得し、結果をコミットした上でPagesへデプロイします。ブランチ保護などでbotのpushが禁止されている場合はローカル取得方式を使用してください。同時編集時は最新mainを取得してから更新してください。
+
+## 手動で公開する場合
+
+Settings → Pages → Source: Deploy from a branch → main / (root) でも、静的HTMLとして利用できます。この場合は以下のローカル取得コマンドを実行し、その後 albums.json と unmatched.csv を手動でコミットしてください。自動ワークフローは使用しない場合、.github/workflows/music-radar.yml を削除してください。
+
+## ファイル構成
+
+- `index.html`：画面のHTML
+- `style.css`：既存デザイン
+- `app.js`：検索・絞り込み・評価などの画面ロジック
+- `albums.json`：媒体別・週別リスト、作品、媒体概要、作品紹介・ジャンル
+- `scripts/enrich_albums.py`：iTunes Search APIによる補完
+- `unmatched.csv`：ジャケットかApple Music直接リンクが不足している作品（1作品1行）
+- `fonts/`：既存フォントとライセンス
+- `.github/workflows/music-radar.yml`：自動取得・GitHub Pages公開のGitHub Actions設定
+
+## アルバムを追加する
+
+albums.json の `lists` 内で対象リストの `rows` に最小限の情報を追加する。既存の作品を追加する場合は、できるだけ既存のidを使ってください。
+
+```json
+{
+  "artist": "Artist Name",
+  "album": "Album Title",
+  "rank": 1
+}
+```
+
+- rankは媒体内順位。省略時は行順から付与。
+- 新規作品は安定したIDが生成されます。後から検索に成功しても変わりません。同じIDの作品は評価やジャケット情報を共有します。
+- `genre`、`artistInfo`、`albumInfo`、`cover`、`url`、`service` は手動でも設定できます。
+- 新譜は既存weeklyリストの形式（kind: weekly、id: weekly-YYYY-MM-DD、label、title、sourceUrl、rows）に沿って追加します。
+- 年間リストの媒体情報や作品紹介に必要なメタデータは、現行の構造を維持してください。
+
+## 自動補完（AIトークン消費なし）
+
+Python 3.9以降、標準ライブラリのみ。APIキーやApple Musicの契約は不要。
+リポジトリのルートで以下を実行します。
+
+```sh
+python3 scripts/enrich_albums.py
+```
+
+- 既存ID・既存の直接リンク、ジャケット、順位、紹介文、ジャンルを優先し、欠けている値を補います。
+- 同じ作品IDの情報を媒体間で共有。日本ストアを対象に、既存のApple IDがあればまずLookup API、なければアーティスト名＋アルバム名でSearch APIを使用します。
+- 大文字小文字・一般的な記号・末尾の「- EP」「- Single」の違いを正規化します。複数候補、別作品、既存IDの不一致は自動採用しません。
+- Apple Musicの直接URLが見つかった場合は主リンクに設定し、従来の別配信・販売先を残します。API由来の画像URLのみ保存し、画像本体も音源もダウンロードしません。
+- 連続APIリクエストは約3.2秒以上間隔を空け、失敗時は再試行します。途中経過を順次保存します。
+- Apple MusicのURLは日本のiTunes Storeのコレクション情報に基づきます。サブスクリプションでの再生可否は保証できません。
+- API取得画像の公開利用時はAppleのプロモーション素材利用条件を確認し、適切なストアへのリンク・バッジを設けてください。既存ジャケットの公開利用条件も確認してください。
+  - https://developer.apple.com/library/archive/documentation/AudioVideo/Conceptual/iTuneSearchAPI/
+
+ジャケットが登録済みなのに表示されない作品も含めて補完する場合：
+```sh
+python3 scripts/enrich_albums.py --only-list boomkat --refresh-artwork
+```
+
+全媒体でAppleのフォールバック画像を補う場合（時間がかかります）：
+```sh
+python3 scripts/enrich_albums.py --refresh-artwork
+```
+
+APIを使わず不足分を一覧化する場合：
+```sh
+python3 scripts/enrich_albums.py --offline
+```
+
+`unmatched.csv` の reason：
+- no_exact_match: 一致候補なし
+- multiple_matches: 複数の版・候補が一致
+- existing_apple_id_conflict: 既存のApple IDと異なるため自動変更を保留
+- no_artwork: 一致したが画像なし
+- api_error: 通信等のエラー（再実行で再試行）
+- not_checked: API未実行・対象外・中断時の未処理
+
+掲載候補が曖昧な作品は手動で正しいURLを入力します。再実行すると、解消済みの作品は一覧から除外されます。
+
+## ローカル閲覧
+
+```sh
+python3 -m http.server 8000
+```
+
+ブラウザで http://localhost:8000/ を開きます。JSONをfetchで読むため、index.htmlをfile://で直接開く方法は非対応です。
+
+## 移行で変わること
+
+- 既存の年間・週間リスト、媒体別、ジャンル別、全作品・複数媒体選出ランキング、検索・ソート・視聴済み・お気に入り・評価・進捗、共有URL・記録のJSON入出力、モバイルナビを維持します。
+- Cloudflare Worker/D1の動的週次登録APIとChatGPTへの専用連携（MCP）は静的GitHub Pagesへ移せません。代わりに albums.json の編集＋Python/GitHub Actionsでデータを更新します。
+- 視聴記録は以前と同じブラウザのlocalStorage形式ですが、ドメインが変わるので自動引き継ぎされません。旧サイトの「記録を書き出す」でJSONを保存し、新サイトの「記録を読み込む」で移行できます。別端末への自動同期はありません。
+- ジャケット画像の表示は各提供元の応答に依存します。
+- 旧サイトの名前・見た目は維持しています。MUSIC RADARへの正式な名称変更は別途可能です。

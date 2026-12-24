@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101210">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="音楽メディアの年間ベストと毎週の新譜をジャケットから探し、Apple Musicで聴く。聴いた作品と自分の評価を記録。">
+<meta property="og:title" content="ALBUM EXPLORER — Best Albums 2026">
+<meta property="og:description" content="年間ベストと毎週の新譜。個人用リスニングリスト。">
+<meta property="og:type" content="website">
+<title>ALBUM EXPLORER — 2026</title>
+<link rel="icon" type="image/png" href="./icon.png">
+<link rel="apple-touch-icon" href="./icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./style.css?v=36">
+<script defer src="./app.js?v=37"></script>
+</head>
+<body data-media-theme="neutral" data-view="home">
+<header class="top"><div class="wrap top-inner">
+  <a class="brand" href="./" aria-label="ALBUM EXPLORER ホーム"><img src="./icon.png" alt=""><span>ALBUM<span class="brand-accent">/</span>EXPLORER</span></a>
+  <div class="header-actions">
+    <div class="header-period" role="group" aria-label="情報の種類">
+      <button type="button" id="annualMode" aria-label="年間ベスト" aria-pressed="true">年間</button>
+      <button type="button" id="weeklyMode" aria-label="毎週の新譜" aria-pressed="false">新譜</button>
+    </div>
+    <button type="button" class="header-menu-button" id="headerMenuButton" aria-label="メニュー" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobileMenu"><span class="header-menu-icon" aria-hidden="true"></span><span>メニュー</span></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <section class="font-test" id="fontTest" hidden aria-label="フォント比較">
+    <label for="fontChoice">FONT TEST</label>
+    <select id="fontChoice">
+      <option value="current">採用フォント</option>
+      <optgroup label="Sans Serif">
+        <option value="inter">Inter</option>
+        <option value="ibm-plex-sans">IBM Plex Sans</option>
+        <option value="space-grotesk">Space Grotesk</option>
+        <option value="dm-sans">DM Sans</option>
+      </optgroup>
+      <optgroup label="Serif">
+        <option value="lora">Lora</option>
+        <option value="playfair-display">Playfair Display</option>
+        <option value="bodoni-moda">Bodoni Moda</option>
+        <option value="cormorant-garamond">Cormorant Garamond</option>
+      </optgroup>
+    </select>
+    <a href="./" id="fontTestExit">通常表示に戻る</a>
+  </section>
+  <div class="browse-region" id="browseRegion">
+  <div class="browse-heading" id="browseHeading">
+  <section class="hero" id="hero" data-media-theme="neutral">
+    <div class="hero-text" aria-live="polite">
+      <div id="heroContext" class="hero-context sr-only">ANNUAL 2026</div>
+      <h1 id="heroTitle">Best Albums of 2026</h1>
+      <div class="hero-accent" aria-hidden="true"></div>
+      <div id="heroSubtitle" class="hero-subtitle">音楽メディアが選んだ年間ベストを、媒体・ジャンルから探す。</div>
+      <div class="hero-meta"><p id="heroDescription"></p><a id="listSource" hidden class="source" href="https://pitchfork.com/story/best-albums-2026/" target="_blank" rel="noopener noreferrer">元記事を読む</a></div>
+      <p id="listNote" class="list-note" hidden></p>
+    </div>
+    <p id="mediaDescription" class="media-description" aria-live="polite" hidden></p>
+  </section>
+    <nav class="nav-toolbar" aria-label="リストを選択">
+      <div class="nav-axis" id="annualAxis" role="group" aria-label="探し方">
+        <button type="button" id="mediaMode" aria-pressed="true"><strong>BY MEDIA</strong><span>媒体から探す</span></button>
+        <button type="button" id="genreMode" aria-pressed="false"><strong>BY GENRE</strong><span>ジャンルから探す</span></button>
+        <button type="button" id="libraryMode" aria-pressed="false"><strong>ALL ALBUMS</strong><span>全作品から探す</span></button>
+      </div>
+    </nav>
+  </div>
+  <nav class="collection-nav" id="collectionNav" aria-label="リストの詳細を選択">
+    <div id="annualPanel">
+      <section id="mediaPanel" class="nav-panel" tabindex="-1" aria-label="媒体から探す">
+        <div class="nav-heading"><h2>媒体を選択</h2><span id="mediaTotal"></span></div>
+        <div class="publisher-groups" id="publishers"></div>
+        <details class="media-guide"><summary>各媒体の特徴</summary><div id="mediaGuide" class="media-grid"></div></details>
+      </section>
+      <section id="genrePanel" class="nav-panel genre-section" tabindex="-1" aria-labelledby="genreHeading" hidden>
+        <div class="genre-head"><div><h2 id="genreHeading">ジャンルを選択</h2><p>年間リストの作品数順</p></div><span id="genreTotal"></span></div>
+        <div id="genreLists" class="genre-buttons" aria-label="ジャンルを選択"></div>
+        <div id="genreSourcePanel" class="publication-lists" hidden><div class="collection-label">関連する媒体別リスト</div><div class="collection-buttons" id="genreSourceLists"></div></div>
+      </section>
+      <section id="libraryPanel" class="nav-panel" tabindex="-1" aria-label="全作品から探す" hidden>
+        <div class="collection-buttons library-buttons"><button type="button" id="allLibrary" aria-pressed="false">全作品一覧</button><button type="button" id="consensus" aria-pressed="false">複数媒体選出ランキング</button></div>
+      </section>
+    </div>
+    <section id="weeklyPanel" class="nav-panel" tabindex="-1" aria-label="毎週の新譜" hidden>
+      <div class="weekly-nav"><label for="weekList">PITCHFORK · NEW MUSIC FRIDAY</label><select id="weekList" aria-label="週次新譜を選択"></select></div>
+    </section>
+  </nav>
+  </div>
+  <section class="controls" id="albumControls" hidden tabindex="-1" aria-label="アルバムの絞り込み">
+    <div class="control-line">
+      <div class="tabs" role="group" aria-label="絞り込み">
+        <button type="button" data-filter="all" class="active" aria-pressed="true">すべて <span id="allN">50</span></button>
+        <button type="button" data-filter="unheard" aria-pressed="false">未聴 <span id="unheardN">50</span></button>
+        <button type="button" data-filter="heard" aria-pressed="false">聴いた <span id="heardN">0</span></button>
+        <button type="button" data-filter="favorite" aria-pressed="false">お気に入り <span id="favN">0</span></button>
+      </div>
+    </div>
+    <div class="control-line second">
+      <label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" autocomplete="off" placeholder="アーティスト、作品、ジャンルを検索" aria-label="アルバム検索"></label>
+      <label class="sort-wrap"><span class="sr-only">並び順</span><select id="sort"><option value="rank">1位 → 50位</option><option value="countdown">50位 → 1位</option><option value="rating">評価が高い順</option><option value="artist">アーティスト名順</option></select></label>
+    </div>
+    <div class="resultline"><span class="result-context"><strong id="activeList">Pitchfork · Overall</strong><span id="resultCount">50作品</span></span><span id="storageStatus">この端末に自動保存</span></div>
+  </section>
+  <section class="albums" id="albums" hidden tabindex="-1" aria-label="アルバム一覧"></section>
+  <div class="empty" id="empty" hidden><p>該当するアルバムがありません。</p><button type="button" id="resetFilter">すべて表示</button></div>
+  <footer><p id="footerSourceRow" hidden>Source: <a id="footerSource" href="https://pitchfork.com/story/best-albums-2026/" target="_blank" rel="noopener">Pitchfork – The 50 Best Albums of 2026</a><span id="sourceIndex" hidden> · <a id="sourceIndexLink" target="_blank" rel="noopener noreferrer">掲載順の参照先</a></span></p><p id="footerListNote" hidden></p><details id="siteNotes"><summary>掲載情報・ご利用について</summary><p>ジャンルは作品の主な音楽性による独自分類です。複数のジャンルを横断する作品も、集計上はいずれか一つに分類しています。新譜は確認できた情報から追記しています。作品紹介には、音楽的な特徴を確認できない場合は発売情報を掲載しています。</p><p>非公式のリスニングリスト。ジャケットは各権利者に帰属します。Apple Musicで直接確認できた作品を優先し、未確認作品は公式試聴・販売先とApple Musicの検索を案内します。日本での配信状況はサービス側でご確認ください。</p></details>
+  <details id="recordHelp" tabindex="-1"><summary>記録・バックアップについて</summary><p>視聴済み・評価・お気に入りは作品ごとに現在のブラウザに保存され、複数のリスト間で共通です。共有URLに個人記録は含まれず、別端末への同期はありません。</p><div class="backup"><button type="button" id="export">記録を書き出す</button><label class="file-button">記録を読み込む<input id="import" type="file" accept="application/json,.json"></label></div><p>iPhoneではSafariの共有メニューから「ホーム画面に追加」できます。</p></details></footer>
+</main>
+<div id="scrollGuide" class="scroll-guide" hidden aria-hidden="true"><i></i></div>
+<nav id="mobileNav" class="mobile-nav" aria-label="作品一覧からのナビゲーション" hidden>
+  <button type="button" id="mobileMedia" aria-controls="mediaPanel" aria-pressed="false"><span class="mobile-nav-icon nav-icon-media" aria-hidden="true"></span><span>媒体から探す</span></button>
+  <button type="button" id="mobileGenre" aria-controls="genrePanel" aria-pressed="false"><span class="mobile-nav-icon nav-icon-genre" aria-hidden="true"></span><span>ジャンルから探す</span></button>
+  <button type="button" id="mobileMenuButton" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobileMenu"><span class="mobile-nav-icon nav-icon-menu" aria-hidden="true"></span><span>メニュー</span></button>
+</nav>
+<dialog class="mobile-menu" id="mobileMenu" aria-labelledby="mobileMenuTitle">
+  <div class="mobile-menu-head"><h2 id="mobileMenuTitle">メニュー</h2><button type="button" id="mobileMenuClose" aria-label="メニューを閉じる">×</button></div>
+    <section class="progress" id="listProgress" aria-label="視聴の進捗" hidden>
+      <div class="progress-top"><span>LISTENING PROGRESS</span><strong id="percent">0%</strong></div>
+      <div class="progress-number"><strong id="heardCount">0</strong><span id="totalCount">/ 50</span></div>
+      <div class="progress-track" role="progressbar" aria-label="視聴済み割合" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progressTrack"><div id="progressBar"></div></div>
+      <div class="progress-bottom"><span id="remaining">あと50作品</span><span id="favCount">お気に入り 0件</span></div>
+    </section>
+  <div class="mobile-menu-links">
+    <button type="button" data-mobile-action="filters">検索・絞り込み・並び順</button>
+    <button type="button" data-mobile-action="weekly">毎週の新譜</button>
+    <button type="button" data-mobile-action="genre">ジャンルから探す</button>
+    <button type="button" data-mobile-action="library">全作品から探す</button>
+    <button type="button" data-mobile-action="consensus">複数媒体選出ランキング</button>
+  </div>
+  <div class="mobile-menu-links mobile-menu-utils">
+    <button type="button" data-mobile-action="top">ページ上部へ</button>
+    <button type="button" id="share">共有する</button>
+    <button type="button" data-mobile-action="backup">記録・バックアップ</button>
+  </div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
