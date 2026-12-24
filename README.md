@@ -90,6 +90,17 @@ python3 scripts/enrich_albums.py --offline
 
 掲載候補が曖昧な作品は手動で正しいURLを入力します。再実行すると、解消済みの作品は一覧から除外されます。
 
+## Apple Musicのリンク切れチェック（月1回・自動）
+
+毎月1日に `.github/workflows/check-links.yml` が全Apple Musicリンクを確認し、結果を `link_check.md` に保存します。リンク切れがあるとIssueを作成して知らせます。albums.json は自動変更しません。
+正しいURLが分かったら、albums.json の該当作品の `url` を差し替えてください（`id` は視聴記録との紐づけに使うため変更しない）。
+
+手動実行：Actions → Check Apple Music links → Run workflow。ローカルでは次のコマンドです。
+
+```sh
+python3 scripts/check_links.py
+```
+
 ## ローカル閲覧
 
 ```sh
