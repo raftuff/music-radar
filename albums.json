@@ -221,9 +221,10 @@
           "rank": 29,
           "artist": "Lambchop",
           "album": "Punching the Clown",
-          "url": "https://music.apple.com/jp/album/punching-the-clown/1892045992",
+          "url": "https://music.apple.com/jp/album/punching-the-clown/1895357999",
           "cover": "https://media.pitchfork.com/photos/6a8c5ccc67a78f90c0d9d783/master/w_480%2Cc_limit/Lambchop%2520-%2520Punching%2520the%2520Clown.jpg",
-          "service": "Apple Music"
+          "service": "Apple Music",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fe/e0/2a/fee02a85-7e30-45d1-805b-e342165b7348/4250506852931_cover.jpg/100x100bb.jpg"
         },
         {
           "id": "apple:1844710034",
@@ -250,9 +251,10 @@
           "rank": 26,
           "artist": "Jeff Parker / ETA IVtet",
           "album": "Happy Today",
-          "url": "https://music.apple.com/jp/album/happy-today-feat-anna-butterss-jay-bellerose-josh-johnson/1885022834",
+          "url": "https://music.apple.com/jp/album/happy-today-feat-anna-butterss-jay-bellerose-josh-johnson/1890256176",
           "cover": "https://media.pitchfork.com/photos/6b05ee9ed03cdd1359995748/master/w_480%2Cc_limit/Jeff%2520Parker%2520-%2520ETA%2520IVtet%2520%25E2%2580%2593%2520Happy%2520Today.jpg",
-          "service": "Apple Music"
+          "service": "Apple Music",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/70/d4/65/70d4657c-e009-bb85-5a7f-c961b129e2ca/760944511214.jpg/100x100bb.jpg"
         },
         {
           "id": "apple:1867572561",
@@ -399,9 +401,10 @@
           "rank": 11,
           "artist": "SML",
           "album": "Spontaneous Music Live",
-          "url": "https://music.apple.com/jp/album/spontaneous-music-live/1892919451",
+          "url": "https://music.apple.com/jp/album/spontaneous-music-live/6777019885",
           "cover": "https://media.pitchfork.com/photos/6a42a44b70798f2594513ffc/1%3A1/w_450%2Cc_limit/SML%2520-%2520Spontaneous%2520Music%2520Live.jpg",
-          "service": "Apple Music"
+          "service": "Apple Music",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/9f/4c/a09f4c92-d95c-9dcc-46b3-5aea65e55bc0/760944511320.jpg/100x100bb.jpg"
         },
         {
           "id": "apple:1876977313",
@@ -527,9 +530,10 @@
           "rank": 29,
           "artist": "Visible Cloaks",
           "album": "Paradessence",
-          "url": "https://music.apple.com/jp/album/paradessence/1874379250",
+          "url": "https://music.apple.com/jp/album/paradessence/1877578511",
           "cover": "https://media.pitchfork.com/photos/6a0ca5043ac2e3850fae17ef/master/w_480%2Cc_limit/62189.jpg",
-          "service": "Apple Music"
+          "service": "Apple Music",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/61/fc/12/61fc1207-bd50-3c52-db3b-f8b1d0e71b3b/4582561405815.jpg/100x100bb.jpg"
         },
         {
           "id": "apple:1870336994",
@@ -834,9 +838,10 @@
           "rank": 29,
           "artist": "Trashcan Sinatras",
           "album": "Ever the Optimist",
-          "url": "https://music.apple.com/jp/album/ever-the-optimist/1880732766",
+          "url": "https://music.apple.com/jp/album/ever-the-optimist/6790274427",
           "cover": "https://media.pitchfork.com/photos/6a69129c23b4a054fcd8a7ae/master/w_480%2Cc_limit/5053760149545_cover.jpg",
-          "service": "Apple Music"
+          "service": "Apple Music",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/19/56/64/19566402-4fbe-aeff-fd69-8d590e9f7294/VICP-65655.jpg/100x100bb.jpg"
         },
         {
           "id": "apple:6784790284",
@@ -1456,9 +1461,9 @@
           "rank": 2,
           "artist": "Errol Holden",
           "album": "SUPREME MAGNETIC 2",
-          "url": "https://music.apple.com/jp/album/supreme-magnetic-2/6767704185",
+          "url": "https://music.apple.com/jp/search?term=Errol+Holden+SUPREME+MAGNETIC+2",
           "cover": "https://media.pitchfork.com/photos/6b12104f922845a52de49aef/master/w_480%2Cc_limit/Errol%2520Holden%3A%2520Supreme%2520Magnetic%25202.png",
-          "service": "Apple Music"
+          "service": "Apple Music検索"
         },
         {
           "id": "apple:6786552367",
@@ -1823,9 +1828,10 @@
           "rank": 4,
           "artist": "Oklou and Rob",
           "album": "In Waves (Official Soundtrack)",
-          "url": "https://music.apple.com/jp/album/in-waves-original-soundtrack/6818546489",
+          "url": "https://music.apple.com/jp/album/in-waves-original-soundtrack/6831750292",
           "cover": "https://media.pitchfork.com/photos/6b16fba9bcb6e933fe872fdd/master/w_480%2Cc_limit/3000x3000bb-100%2520%2812%29.jpg",
-          "service": "Apple Music"
+          "service": "Apple Music",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8f/a8/41/8fa8415b-7765-2f67-d4a7-c2fc21e289ea/075679551658.jpg/100x100bb.jpg"
         },
         {
           "id": "apple:6819304599",
@@ -2945,9 +2951,10 @@
           "album": "Requiem",
           "cover": "https://f4.bcbits.com/img/a1150473091_5.jpg",
           "id": "apple:1882115506",
-          "url": "https://music.apple.com/jp/album/requiem/1882115506",
+          "url": "https://music.apple.com/jp/album/requiem/1895602053",
           "service": "Apple Music",
-          "alternateUrl": "https://boomkat.com/artists/irmin-schmidt/releases/5muxdkgs/requiem"
+          "alternateUrl": "https://boomkat.com/artists/irmin-schmidt/releases/5muxdkgs/requiem",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/74/d3/0f/74d30fdd-da9a-7f5d-eada-6b1ae59e7b00/coverart.jpg/100x100bb.jpg"
         },
         {
           "rank": 68,
@@ -3392,9 +3399,10 @@
           "album": "Spontaneous Music Live",
           "cover": "https://media.pitchfork.com/photos/6a42a44b70798f2594513ffc/1%3A1/w_450%2Cc_limit/SML%2520-%2520Spontaneous%2520Music%2520Live.jpg",
           "id": "apple:1892919451",
-          "url": "https://music.apple.com/jp/album/spontaneous-music-live/1892919451",
+          "url": "https://music.apple.com/jp/album/spontaneous-music-live/6777019885",
           "service": "Apple Music",
-          "alternateUrl": "https://intlanthem.bandcamp.com/album/spontaneous-music-live"
+          "alternateUrl": "https://intlanthem.bandcamp.com/album/spontaneous-music-live",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a0/9f/4c/a09f4c92-d95c-9dcc-46b3-5aea65e55bc0/760944511320.jpg/100x100bb.jpg"
         },
         {
           "rank": 8,
@@ -3424,9 +3432,10 @@
           "album": "Happy Today",
           "cover": "https://cdn.craft.cloud/3747bbfe-07db-499d-aa3d-b239ba21c062/assets/albums/Jeff-Parker-Happy-Today-cover.jpg?fit=cover&s=f8eOFJMiVzNr7X4h4aFP1AKh3OMcbx6S_mqFwEhFJq8&width=2400",
           "id": "apple:1885022834",
-          "url": "https://music.apple.com/jp/album/happy-today-feat-anna-butterss-jay-bellerose-josh-johnson/1885022834",
+          "url": "https://music.apple.com/jp/album/happy-today-feat-anna-butterss-jay-bellerose-josh-johnson/1890256176",
           "service": "Apple Music",
-          "alternateUrl": "https://intlanthem.bandcamp.com/album/happy-today"
+          "alternateUrl": "https://intlanthem.bandcamp.com/album/happy-today",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/70/d4/65/70d4657c-e009-bb85-5a7f-c961b129e2ca/760944511214.jpg/100x100bb.jpg"
         },
         {
           "rank": 11,
@@ -3477,9 +3486,10 @@
           "album": "Demand To Be Taken To Heaven Alive!",
           "cover": "https://media1.jpc.de/image/w2400/front/0/0747742388217.jpg",
           "id": "apple:1880763995",
-          "url": "https://music.apple.com/jp/album/demand-to-be-taken-to-heaven-alive/1880763995",
+          "url": "https://music.apple.com/jp/album/demand-to-be-taken-to-heaven-alive/1885440376",
           "service": "Apple Music",
-          "alternateUrl": "https://horselords.bandcamp.com/album/demand-to-be-taken-to-heaven-alive"
+          "alternateUrl": "https://horselords.bandcamp.com/album/demand-to-be-taken-to-heaven-alive",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/56/bf/75/56bf7541-eeb8-227a-0482-d17994f04840/4582561407307.jpg/100x100bb.jpg"
         },
         {
           "rank": 16,
@@ -3607,9 +3617,10 @@
           "album": "Detached From The Rest Of You",
           "cover": "https://media1.jpc.de/image/w2400/front/0/5056688854935.jpg",
           "id": "apple:1879377342",
-          "url": "https://music.apple.com/jp/album/detached-from-the-rest-of-you/1879377342",
+          "url": "https://music.apple.com/jp/album/detached-from-the-rest-of-you/1877877555",
           "service": "Apple Music",
-          "alternateUrl": "https://lorainejames.bandcamp.com/album/detached-from-the-rest-of-you"
+          "alternateUrl": "https://lorainejames.bandcamp.com/album/detached-from-the-rest-of-you",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a7/0a/c5/a70ac5fa-4078-93ec-75a7-eca6111f4c31/5056688854942.jpg/100x100bb.jpg"
         },
         {
           "rank": 28,
@@ -3903,9 +3914,10 @@
           "album": "Tragic Magic",
           "cover": "https://res.cloudinary.com/agnesb-group/image/upload/dpr_auto%2Cf_auto%2Cq_auto/v1/CMC/Content/Radio/2026/TragicMagic_Artwork-Physical",
           "id": "url:https://bandcamp.com/EmbeddedPlayer/v=2/album=1032673665/size=large/",
-          "url": "https://music.apple.com/jp/album/tragic-magic/1843854211",
+          "url": "https://music.apple.com/jp/album/tragic-magic/1863593849",
           "service": "Apple Music",
-          "alternateUrl": "https://bandcamp.com/EmbeddedPlayer/v=2/album=1032673665/size=large/"
+          "alternateUrl": "https://bandcamp.com/EmbeddedPlayer/v=2/album=1032673665/size=large/",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/95/b4/3195b4d6-4cad-b4bf-73df-a676c989123a/3663729405982.jpg/100x100bb.jpg"
         },
         {
           "rank": 4,
@@ -4197,9 +4209,10 @@
           "album": "Yours Sincerely",
           "cover": "https://f4.bcbits.com/img/a3915825901_16.jpg",
           "id": "apple:6769082566",
-          "url": "https://music.apple.com/jp/album/yours-sincerely/6769082566",
+          "url": "https://music.apple.com/jp/album/yours-sincerely/6786690590",
           "service": "Apple Music",
-          "alternateUrl": "https://haruomihosono.bandcamp.com/album/yours-sincerely"
+          "alternateUrl": "https://haruomihosono.bandcamp.com/album/yours-sincerely",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8a/21/40/8a2140d6-2098-c9fe-4ee7-6f7e5ec0799f/4573623373623.jpg/100x100bb.jpg"
         },
         {
           "rank": 10,
@@ -4340,9 +4353,10 @@
           "album": "Cyano",
           "cover": "https://f4.bcbits.com/img/a2529266007_16.jpg",
           "id": "apple:1884707306",
-          "url": "https://music.apple.com/jp/album/cyano/1884707306",
+          "url": "https://music.apple.com/jp/album/cyano/6781621275",
           "service": "Apple Music",
-          "alternateUrl": "https://mlesprg.bandcamp.com/album/cyano"
+          "alternateUrl": "https://mlesprg.bandcamp.com/album/cyano",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8c/f3/50/8cf35044-98e6-a725-dd4c-84ae377ef29b/4582561407345.jpg/100x100bb.jpg"
         },
         {
           "rank": 2,
@@ -4735,9 +4749,10 @@
           "rank": 26,
           "artist": "BTS",
           "album": "Arirang",
-          "url": "https://music.apple.com/jp/album/arirang/1868862375",
+          "url": "https://music.apple.com/jp/album/arirang/1869053670",
           "cover": "https://www.rollingstone.com/wp-content/uploads/2026/05/bts-arirang.jpg?w=800",
-          "service": "Apple Music"
+          "service": "Apple Music",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8e/16/73/8e1673a3-5e13-ef95-131f-483903947fed/26UMGIM03003.rgb.jpg/100x100bb.jpg"
         },
         {
           "rank": 27,
@@ -5947,9 +5962,10 @@
           "rank": 44,
           "artist": "Lambchop",
           "album": "Punching the Clown",
-          "url": "https://music.apple.com/jp/album/punching-the-clown/1892045992",
+          "url": "https://music.apple.com/jp/album/punching-the-clown/1895357999",
           "cover": "https://media.pitchfork.com/photos/6a8c5ccc67a78f90c0d9d783/master/w_480%2Cc_limit/Lambchop%2520-%2520Punching%2520the%2520Clown.jpg",
-          "service": "Apple Music"
+          "service": "Apple Music",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fe/e0/2a/fee02a85-7e30-45d1-805b-e342165b7348/4250506852931_cover.jpg/100x100bb.jpg"
         },
         {
           "id": "apple:1891413506",
@@ -6367,9 +6383,10 @@
           "rank": 34,
           "artist": "BTS",
           "album": "Arirang",
-          "url": "https://music.apple.com/jp/album/arirang/1868862375",
+          "url": "https://music.apple.com/jp/album/arirang/1869053670",
           "cover": "https://www.rollingstone.com/wp-content/uploads/2026/05/bts-arirang.jpg?w=800",
-          "service": "Apple Music"
+          "service": "Apple Music",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8e/16/73/8e1673a3-5e13-ef95-131f-483903947fed/26UMGIM03003.rgb.jpg/100x100bb.jpg"
         },
         {
           "id": "apple:1893977679",
@@ -6507,9 +6524,10 @@
           "rank": 48,
           "artist": "Silica Gel",
           "album": "Ballad of You",
-          "url": "https://music.apple.com/jp/album/ballad-of-you/6790843994",
-          "cover": "",
-          "service": "Apple Music"
+          "url": "https://music.apple.com/jp/album/ballad-of-you/6791096537",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/27/cc/b0/27ccb0dc-9bde-6038-0ddc-1b46ad13a401/PA00223302_0_250477_jacket.jpg/300x300bb.jpg",
+          "service": "Apple Music",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/27/cc/b0/27ccb0dc-9bde-6038-0ddc-1b46ad13a401/PA00223302_0_250477_jacket.jpg/100x100bb.jpg"
         },
         {
           "id": "apple:1861906984",
@@ -6632,9 +6650,10 @@
           "rank": 9,
           "artist": "Lambchop",
           "album": "Punching the Clown",
-          "url": "https://music.apple.com/jp/album/punching-the-clown/1892045992",
+          "url": "https://music.apple.com/jp/album/punching-the-clown/1895357999",
           "cover": "https://media.pitchfork.com/photos/6a8c5ccc67a78f90c0d9d783/master/w_480%2Cc_limit/Lambchop%2520-%2520Punching%2520the%2520Clown.jpg",
-          "service": "Apple Music"
+          "service": "Apple Music",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fe/e0/2a/fee02a85-7e30-45d1-805b-e342165b7348/4250506852931_cover.jpg/100x100bb.jpg"
         },
         {
           "rank": 10,
@@ -6786,9 +6805,10 @@
           "rank": 24,
           "artist": "Friko",
           "album": "Something Worth Waiting For",
-          "url": "https://music.apple.com/jp/album/something-worth-waiting-for/1866639054",
+          "url": "https://music.apple.com/jp/album/something-worth-waiting-for/1866435401",
           "cover": "https://lede-admin.stereogum.com/wp-content/uploads/sites/64/2026/11/a3443920591_10-1.jpg?w=710",
-          "service": "Apple Music"
+          "service": "Apple Music",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/c3/8b/60/c38b60e9-3301-ace1-d025-c32867ab034e/1590.jpg/100x100bb.jpg"
         },
         {
           "id": "apple:1893464553",
@@ -7031,9 +7051,10 @@
           "album": "Demand To Be Taken To Heaven Alive!",
           "cover": "https://media1.jpc.de/image/w2400/front/0/0747742388217.jpg",
           "id": "apple:1880763995",
-          "url": "https://music.apple.com/jp/album/demand-to-be-taken-to-heaven-alive/1880763995",
+          "url": "https://music.apple.com/jp/album/demand-to-be-taken-to-heaven-alive/1885440376",
           "service": "Apple Music",
-          "alternateUrl": "https://horselords.bandcamp.com/album/demand-to-be-taken-to-heaven-alive"
+          "alternateUrl": "https://horselords.bandcamp.com/album/demand-to-be-taken-to-heaven-alive",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/56/bf/75/56bf7541-eeb8-227a-0482-d17994f04840/4582561407307.jpg/100x100bb.jpg"
         },
         {
           "id": "apple:1867560247",
@@ -7417,9 +7438,10 @@
           "rank": 35,
           "artist": "BTS",
           "album": "Arirang",
-          "url": "https://music.apple.com/jp/album/arirang/1868862375",
+          "url": "https://music.apple.com/jp/album/arirang/1869053670",
           "cover": "https://www.rollingstone.com/wp-content/uploads/2026/05/bts-arirang.jpg?w=800",
-          "service": "Apple Music"
+          "service": "Apple Music",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/8e/16/73/8e1673a3-5e13-ef95-131f-483903947fed/26UMGIM03003.rgb.jpg/100x100bb.jpg"
         },
         {
           "id": "apple:1860998746",
@@ -7612,9 +7634,10 @@
           "rank": 3,
           "artist": "Josh Johnson",
           "album": "Animative",
-          "url": "https://music.apple.com/jp/album/animative/6795766313",
+          "url": "https://music.apple.com/jp/album/animative/6795585555",
           "cover": "https://npr.brightspotcdn.com/dims4/default/ddb11e7/2147483647/strip/true/crop/700x700%2B0%2B0/resize/880x880%21/quality/90/?url=https%3A%2F%2Fnpr.brightspotcdn.com%2Fdims3%2Fdefault%2Fstrip%2Ffalse%2Fcrop%2F700x700+0+0%2Fresize%2F700x700%21%2Fquality%2F85%2Fformat%2Fwebp%2F%3Furl%3Dhttps%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F1b%2Fa5%2F79949a4a463eb16de3b66cf90549%2Fjosh-johnson-animative.jpg",
-          "service": "Apple Music"
+          "service": "Apple Music",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/23/67/7b/23677b00-d402-bac7-4a8d-331978e2d025/760944511481.png/100x100bb.jpg"
         },
         {
           "id": "apple:1860331452",
@@ -7815,9 +7838,10 @@
           "rank": 23,
           "artist": "Balming Tiger",
           "album": "Gongbu",
-          "url": "https://music.apple.com/jp/album/gongbu/1895638362",
+          "url": "https://music.apple.com/jp/album/gongbu/1896008196",
           "cover": "https://npr.brightspotcdn.com/dims4/default/e55e32f/2147483647/strip/true/crop/939x939%2B0%2B0/resize/880x880%21/quality/90/?url=https%3A%2F%2Fnpr.brightspotcdn.com%2Fdims3%2Fdefault%2Fstrip%2Ffalse%2Fcrop%2F939x939+1+0%2Fresize%2F939x939%21%2Fquality%2F85%2Fformat%2Fwebp%2F%3Furl%3Dhttps%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F89%2Fb9%2Fe42143254e58a39270976904f85c%2Fbalming-tiger.jpg",
-          "service": "Apple Music"
+          "service": "Apple Music",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0a/10/f3/0a10f3a9-74e6-c51c-94f2-682233889db1/PA00218317_0_245739_jacket.jpg/100x100bb.jpg"
         },
         {
           "id": "apple:6792085051",
@@ -8009,9 +8033,10 @@
           "rank": 16,
           "artist": "Pz'",
           "album": "No Turning Back",
-          "url": "https://music.apple.com/jp/album/no-turning-back/6792670425",
+          "url": "https://music.apple.com/jp/album/no-turning-back/6782695835",
           "cover": "https://www.hotnewhiphop.com/i/v1/228x152-cover-81-auto/2026/06/no-turning-back.png",
-          "service": "Apple Music"
+          "service": "Apple Music",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c9/99/5e/c9995e3d-fcf1-24f4-e2b3-a1f7486c9f26/artwork.jpg/100x100bb.jpg"
         },
         {
           "id": "apple:6789308528",
