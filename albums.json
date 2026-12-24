@@ -2229,12 +2229,11 @@
           "rank": 1,
           "artist": "Cancer House",
           "album": "The Moth",
-          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/98/1d/91/981d9198-63fe-e3ef-dd30-7ca502b48fa9/820200365583.jpg/300x300bb.jpg",
+          "cover": "",
           "id": "apple:1879551240",
-          "url": "https://music.apple.com/jp/album/the-moth-ep/1879551240",
-          "service": "Apple Music",
-          "alternateUrl": "https://boomkat.com/artists/cancer-house/releases/g4tzyhdi/the-moth",
-          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/98/1d/91/981d9198-63fe-e3ef-dd30-7ca502b48fa9/820200365583.jpg/100x100bb.jpg"
+          "url": "https://boomkat.com/artists/cancer-house/releases/g4tzyhdi/the-moth",
+          "service": "Boomkat",
+          "alternateUrl": "https://boomkat.com/artists/cancer-house/releases/g4tzyhdi/the-moth"
         },
         {
           "rank": 2,
