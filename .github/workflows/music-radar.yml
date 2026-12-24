@@ -1,0 +1,74 @@
+name: Update metadata and deploy MUSIC RADAR
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'albums.json'
+      - 'index.html'
+      - 'app.js'
+      - 'style.css'
+      - 'fonts/**'
+      - 'icon.png'
+      - 'manifest.webmanifest'
+      - 'scripts/**'
+      - '.github/workflows/music-radar.yml'
+  workflow_dispatch:
+    inputs:
+      refresh_artwork:
+        description: "Retrieve Apple artwork fallbacks for existing covers too"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: music-radar-pages
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Fill missing artwork and links
+        env:
+          REFRESH: ${{ inputs.refresh_artwork }}
+        run: |
+          if [ "$REFRESH" = "true" ]; then
+            python scripts/enrich_albums.py --refresh-artwork
+          else
+            python scripts/enrich_albums.py
+          fi
+      - name: Save results to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add albums.json unmatched.csv
+          if ! git diff --cached --quiet; then
+            git commit -m "Update album artwork and Apple Music links"
+            # Someone may have pushed while metadata was being fetched.
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+      - uses: actions/configure-pages@v6
+      - name: Prepare static site
+        run: |
+          mkdir -p _site
+          cp index.html app.js style.css albums.json manifest.webmanifest icon.png .nojekyll _site/
+          cp -R fonts _site/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+  deploy:
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment
