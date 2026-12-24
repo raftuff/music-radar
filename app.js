@@ -206,12 +206,12 @@ $("albums").addEventListener("click",ev=>{
 $("share").addEventListener("click",async()=>{
  closeMobileMenu();
  const link=location.origin+location.pathname+(current.kind==="home"?"":"?list="+encodeURIComponent(current.id));try{
-  if(navigator.share){await navigator.share({title:"ALBUM EXPLORER — 2026",text:"音楽メディアの年間ベストと新譜を聴く",url:link});return}
+  if(navigator.share){await navigator.share({title:"MUSIC RADAR",text:"音楽メディアの年間ベストと新譜を聴く",url:link});return}
   if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(link);toast("共有URLをコピーしました");return}
  }catch(err){if(err?.name==="AbortError")return}
  const copy=e("input");copy.value=link;copy.style.position="fixed";copy.style.opacity="0";document.body.append(copy);copy.select();const ok=document.execCommand("copy");copy.remove();if(ok)toast("共有URLをコピーしました");else prompt("共有URL",link);
 });
-$("export").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({version:2,list:"album-explorer",records},null,2)],{type:"application/json"}));const a=e("a");a.href=url;a.download="album-explorer-2026-records.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("記録を書き出しました")});
+$("export").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({version:2,list:"album-explorer",records},null,2)],{type:"application/json"}));const a=e("a");a.href=url;a.download="music-radar-2026-records.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("記録を書き出しました")});
 $("import").addEventListener("change",async ev=>{const f=ev.target.files[0];if(!f)return;try{const payload=JSON.parse(await f.text());if(!((payload.version===1&&payload.list==="pitchfork-2026")||(payload.version===2&&payload.list==="album-explorer"))||typeof payload.records!=="object"||payload.records===null)throw Error("Invalid backup");if(!confirm("バックアップの記録で現在の記録を置き換えますか？"))return;records=sanitize(payload.records,payload.version===1);save();render();toast("記録を読み込みました")}catch{toast("このリストのバックアップではありません")}finally{ev.target.value=""}});
 // Save the exact listening context in this history entry, not in a shared URL
 // or the listening-record store. Fresh visits and shared links still start normally.

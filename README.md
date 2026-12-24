@@ -1,4 +1,4 @@
-# MUSIC RADAR / ALBUM EXPLORER — GitHub Pages 静的移行版
+# MUSIC RADAR — GitHub Pages 静的移行版
 
 既存の ALBUM EXPLORER — 2026 の公開版ソース（バージョン35）を静的サイトへ移行。既存デザインと登録作品を維持しています。旧サイトを変更・停止するものではありません。
 
@@ -115,4 +115,4 @@ python3 -m http.server 8000
 - Cloudflare Worker/D1の動的週次登録APIとChatGPTへの専用連携（MCP）は静的GitHub Pagesへ移せません。代わりに albums.json の編集＋Python/GitHub Actionsでデータを更新します。
 - 視聴記録は以前と同じブラウザのlocalStorage形式ですが、ドメインが変わるので自動引き継ぎされません。旧サイトの「記録を書き出す」でJSONを保存し、新サイトの「記録を読み込む」で移行できます。別端末への自動同期はありません。
 - ジャケット画像の表示は各提供元の応答に依存します。
-- 旧サイトの名前・見た目は維持しています。MUSIC RADARへの正式な名称変更は別途可能です。
+- 見た目は旧サイト（ALBUM EXPLORER）を維持し、サイト名はMUSIC RADARに統一しています。旧サイトで書き出した記録もそのまま読み込めます。
