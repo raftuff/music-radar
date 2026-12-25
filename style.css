@@ -556,3 +556,12 @@ body[data-motion] .album.motion-enter{
 .album a,.album button{scroll-margin-block:56px 80px}
 @media(max-width:820px){.list-bar-inner{--content-gutter:20px}}
 @media(max-width:540px){.list-bar-inner{--content-gutter:14px}}
+
+/* Links to the site's other sections. */
+.section-banner{display:none}
+body[data-view="home"] .section-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding:16px 18px;border:1px solid var(--border);border-radius:10px;background:var(--panel)}
+.section-banner strong{display:block}
+.section-banner span span{color:var(--muted);font-size:.8125rem}
+.section-banner:hover{border-color:var(--green);text-decoration:none}
+.mobile-menu-links a{display:block;min-height:44px;padding:10px 13px;background:#252d24;color:#eff4eb;border:1px solid #3a4538;border-radius:6px;font-size:.875rem;font-weight:500;line-height:1.6}
+.mobile-menu-links a:hover,.mobile-menu-links a:focus-visible{border-color:var(--media-accent);color:var(--media-accent);text-decoration:none}

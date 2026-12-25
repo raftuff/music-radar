@@ -1,0 +1,21 @@
+<main class="wrap playlists-page">
+  <header class="playlist-head">
+    <img class="playlist-cover" src="{{cover}}" width="1200" height="1200" alt="{{title}}年のプレイリストのジャケット">
+    <div class="playlist-intro">
+      <p class="playlist-label">MUSIC RADAR PLAYLISTS</p>
+      <h1>{{title}}</h1>
+      <p class="playlist-count">{{count}}曲</p>
+      <p class="playlist-note">曲順はランキングではなく、プレイリストとしての流れで並べています。</p>
+    </div>
+  </header>
+  <section aria-labelledby="tracksHeading">
+    <h2 id="tracksHeading" class="sr-only">曲順</h2>
+    <div class="track-columns" aria-hidden="true"><span>#</span><span></span><span>曲名</span><span>アーティスト</span><span>アルバム</span></div>
+    <ol class="tracks">
+{{{tracks}}}    </ol>
+  </section>
+{{{pager}}}</main>
+<nav class="playlist-bar" aria-label="プレイリストの操作"><div class="playlist-bar-inner">
+  <a class="bar-back" href="../">プレイリスト一覧に戻る</a>
+  <a class="apple-button" href="{{apple_url}}" target="_blank" rel="noopener noreferrer">Apple Musicで聴く</a>
+</div></nav>

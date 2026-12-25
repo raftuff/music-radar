@@ -6,6 +6,8 @@ on:
       - 'albums.json'
       - 'templates/**'
       - 'data/**'
+      - 'images/**'
+      - 'playlists.css'
       - 'app.js'
       - 'style.css'
       - 'fonts/**'

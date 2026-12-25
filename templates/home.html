@@ -77,7 +77,7 @@
   </section>
   <section class="albums" id="albums" hidden tabindex="-1" aria-label="アルバム一覧"></section>
   <div class="empty" id="empty" hidden><p>該当するアルバムがありません。</p><button type="button" id="resetFilter">すべて表示</button></div>
-  <footer><p id="footerSourceRow" hidden>Source: <a id="footerSource" href="https://pitchfork.com/story/best-albums-2026/" target="_blank" rel="noopener">Pitchfork – The 50 Best Albums of 2026</a><span id="sourceIndex" hidden> · <a id="sourceIndexLink" target="_blank" rel="noopener noreferrer">掲載順の参照先</a></span></p><p id="footerListNote" hidden></p><details id="siteNotes"><summary>掲載情報・ご利用について</summary><p>ジャンルは作品の主な音楽性による独自分類です。複数のジャンルを横断する作品も、集計上はいずれか一つに分類しています。新譜は確認できた情報から追記しています。作品紹介には、音楽的な特徴を確認できない場合は発売情報を掲載しています。</p><p>非公式のリスニングリスト。ジャケットは各権利者に帰属します。Apple Musicで直接確認できた作品を優先し、未確認作品は公式試聴・販売先とApple Musicの検索を案内します。日本での配信状況はサービス側でご確認ください。</p></details>
+{{{playlists_banner}}}  <footer><p id="footerSourceRow" hidden>Source: <a id="footerSource" href="https://pitchfork.com/story/best-albums-2026/" target="_blank" rel="noopener">Pitchfork – The 50 Best Albums of 2026</a><span id="sourceIndex" hidden> · <a id="sourceIndexLink" target="_blank" rel="noopener noreferrer">掲載順の参照先</a></span></p><p id="footerListNote" hidden></p><details id="siteNotes"><summary>掲載情報・ご利用について</summary><p>ジャンルは作品の主な音楽性による独自分類です。複数のジャンルを横断する作品も、集計上はいずれか一つに分類しています。新譜は確認できた情報から追記しています。作品紹介には、音楽的な特徴を確認できない場合は発売情報を掲載しています。</p><p>非公式のリスニングリスト。ジャケットは各権利者に帰属します。Apple Musicで直接確認できた作品を優先し、未確認作品は公式試聴・販売先とApple Musicの検索を案内します。日本での配信状況はサービス側でご確認ください。</p></details>
   <details id="recordHelp" tabindex="-1"><summary>記録・バックアップについて</summary><p>視聴済み・評価・お気に入りは作品ごとに現在のブラウザに保存され、複数のリスト間で共通です。共有URLに個人記録は含まれず、別端末への同期はありません。</p><div class="backup"><button type="button" id="export">記録を書き出す</button><label class="file-button">記録を読み込む<input id="import" type="file" accept="application/json,.json"></label></div><p>iPhoneではSafariの共有メニューから「ホーム画面に追加」できます。</p></details></footer>
 </main>
 <div class="list-bar" id="listBar" role="region" aria-label="表示中のリスト" hidden><div class="list-bar-inner">
@@ -104,7 +104,7 @@
     <button type="button" data-mobile-action="genre">ジャンルから探す</button>
     <button type="button" data-mobile-action="library">全作品から探す</button>
     <button type="button" data-mobile-action="consensus">複数媒体選出ランキング</button>
-  </div>
+{{{playlists_menu}}}  </div>
   <div class="mobile-menu-links mobile-menu-utils">
     <button type="button" data-mobile-action="top">ページ上部へ</button>
     <button type="button" id="share">共有する</button>

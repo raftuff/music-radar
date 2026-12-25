@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101210">
+<meta name="theme-color" content="{{theme_color}}">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="{{description}}">
@@ -12,13 +12,13 @@
 <meta property="og:type" content="{{og_type}}">
 <meta property="og:url" content="{{canonical}}">
 <meta property="og:site_name" content="{{site_name}}">
-<title>{{title}}</title>
+{{{social_image}}}<title>{{title}}</title>
 <link rel="canonical" href="{{canonical}}">
 <link rel="icon" type="image/png" href="{{root}}icon.png">
 <link rel="apple-touch-icon" href="{{root}}icon.png">
 <link rel="manifest" href="{{root}}manifest.webmanifest">
 <link rel="stylesheet" href="{{root}}style.css?v={{style_version}}">
-{{{scripts}}}</head>
+{{{styles}}}{{{scripts}}}</head>
 <body data-media-theme="neutral" data-view="{{view}}">
 <header class="top"><div class="wrap top-inner">
   <a class="brand" href="{{root}}" aria-label="MUSIC RADAR ホーム"><img src="{{root}}icon.png" alt=""><span>MUSIC RADAR</span></a>

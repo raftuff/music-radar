@@ -23,7 +23,9 @@ Appleへの検索は、albums.json か enrich_albums.py を変更したときと
 - `templates/`：ページのひな形（`base.html` が全ページ共通、`home.html` と `home_header.html` がトップページ）
 - `data/site.json`：サイト名、公開URL、説明文、ページタイトルに出す年間ベストの年
 - `scripts/build.py`：ひな形とデータから公開ページと `sitemap.xml` を `_site/` に生成
-- `style.css`：既存デザイン
+- `data/playlists/`、`images/playlists/`：個人プレイリストの曲順とジャケット
+- `scripts/import_playlist.py`：Apple Musicの公開プレイリストから曲順の下書きを作成
+- `style.css`：既存デザイン（`playlists.css` はプレイリストのページ用）
 - `app.js`：検索・絞り込み・評価などの画面ロジック
 - `albums.json`：媒体別・週別リスト、作品、媒体概要、作品紹介・ジャンル
 - `scripts/enrich_albums.py`：iTunes Search APIによる補完
@@ -48,6 +50,20 @@ albums.json の `lists` 内で対象リストの `rows` に最小限の情報を
 - `genre`、`artistInfo`、`albumInfo`、`cover`、`url`、`service` は手動でも設定できます。
 - 新譜は既存weeklyリストの形式（kind: weekly、id: weekly-YYYY-MM-DD、label、title、sourceUrl、rows）に沿って追加します。
 - 年間リストの媒体情報や作品紹介に必要なメタデータは、現行の構造を維持してください。
+
+## プレイリストを追加する
+
+```sh
+python3 scripts/import_playlist.py 2023 https://music.apple.com/jp/playlist/2023/pl.u-4m1GCmVBz0p
+```
+
+1. 上のコマンドで `data/playlists/2023.json` とジャケット画像が下書きとして保存されます。2016年と2017年の混合は `2016-2017` と指定します。
+2. `python3 scripts/build.py --drafts` で生成し、曲数・曲順をミュージックアプリと照合します。配信終了などでApple Musicのページに出ない曲は、手で書き足します（`no` は1からの連番、`appleId` は省略可）。
+3. 確認できたら `verifiedAt` に確認日（例：`"2027-01-10"`）を入れます。`null` の間は公開されません。
+
+- 保存した曲順は自動で並べ替えも上書きもしません。同じコマンドを再実行すると、Apple Musicとの差分だけを表示します。
+- 各曲のジャケットはApple Musicの画像へのリンク（`artwork`）です。保存済みのファイルに足りない分は、コマンドの末尾に `--fill-artwork` を付けると補えます。画像が表示されなくなっても、曲情報は残ります。
+- ジャケットを差し替えるときは、正方形のJPEGを `images/playlists/2023.jpg`（1200px）と `2023-600.jpg`（600px）に置きます。
 
 ## 自動補完（AIトークン消費なし）
 

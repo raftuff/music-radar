@@ -15,7 +15,7 @@ class BuildTest(unittest.TestCase):
         return (self.out/path).read_text(encoding="utf-8")
 
     def sub_page(self, path):
-        self.site.page(path, "home.html", title="A & B", description="d", view="test")
+        self.site.page(path, "playlists.html", page_title="A & B", description="d", view="test", cards="")
 
     def test_render_escapes_and_rejects_unknown_names(self):
         self.assertEqual(render("{{a}} {{{a}}}", {"a":"<b>"}), "&lt;b&gt; <b>")
@@ -24,7 +24,7 @@ class BuildTest(unittest.TestCase):
 
     def test_build_publishes_only_the_site(self):
         self.site.build()
-        self.assertEqual({p.name for p in self.out.iterdir()}, set(ASSETS) | {"index.html", "sitemap.xml"})
+        self.assertEqual({p.name for p in self.out.iterdir()} - {"playlists", "images"}, set(ASSETS) | {"index.html", "sitemap.xml"})
         page = self.read("index.html")
         self.assertNotIn("{{", page)
         self.assertIn('href="./style.css?v=', page)
