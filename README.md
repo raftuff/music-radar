@@ -14,13 +14,15 @@
 
 以後、mainの albums.json を更新しpushすると、自動でメタデータを取得し、結果をコミットした上でPagesへデプロイします。ブランチ保護などでbotのpushが禁止されている場合はローカル取得方式を使用してください。同時編集時は最新mainを取得してから更新してください。
 
-## 手動で公開する場合
+公開ページは `scripts/build.py` が生成します。生成先の `_site/` はリポジトリに含めません。Settings → Pages の「Deploy from a branch」では表示できないため、必ず **GitHub Actions** を選んでください。
 
-Settings → Pages → Source: Deploy from a branch → main / (root) でも、静的HTMLとして利用できます。この場合は以下のローカル取得コマンドを実行し、その後 albums.json と unmatched.csv を手動でコミットしてください。自動ワークフローは使用しない場合、.github/workflows/music-radar.yml を削除してください。
+Appleへの検索は、albums.json か enrich_albums.py を変更したときと手動実行のときだけ行います。
 
 ## ファイル構成
 
-- `index.html`：画面のHTML
+- `templates/`：ページのひな形（`base.html` が全ページ共通、`home.html` と `home_header.html` がトップページ）
+- `data/site.json`：サイト名、公開URL、説明文、ページタイトルに出す年間ベストの年
+- `scripts/build.py`：ひな形とデータから公開ページと `sitemap.xml` を `_site/` に生成
 - `style.css`：既存デザイン
 - `app.js`：検索・絞り込み・評価などの画面ロジック
 - `albums.json`：媒体別・週別リスト、作品、媒体概要、作品紹介・ジャンル
@@ -104,15 +106,16 @@ python3 scripts/check_links.py
 ## ローカル閲覧
 
 ```sh
-python3 -m http.server 8000
+python3 scripts/build.py
+python3 -m http.server 8000 -d _site
 ```
 
-ブラウザで http://localhost:8000/ を開きます。JSONをfetchで読むため、index.htmlをfile://で直接開く方法は非対応です。
+ブラウザで http://localhost:8000/ を開きます。ファイルを変更したら `build.py` を再実行してください。JSONをfetchで読むため、HTMLをfile://で直接開く方法は非対応です。
 
 ## 移行で変わること
 
 - 既存の年間・週間リスト、媒体別、ジャンル別、全作品・複数媒体選出ランキング、検索・ソート・視聴済み・お気に入り・評価・進捗、共有URL・記録のJSON入出力、モバイルナビを維持します。
 - Cloudflare Worker/D1の動的週次登録APIとChatGPTへの専用連携（MCP）は静的GitHub Pagesへ移せません。代わりに albums.json の編集＋Python/GitHub Actionsでデータを更新します。
-- 視聴記録は以前と同じブラウザのlocalStorage形式ですが、ドメインが変わるので自動引き継ぎされません。旧サイトの「記録を書き出す」でJSONを保存し、新サイトの「記録を読み込む」で移行できます。別端末への自動同期はありません。
+- 視聴記録はブラウザのlocalStorage（キー：`music-radar-v1`）に保存します。サイト構造の改修時に新しく始めたため、それ以前の記録は自動では引き継ぎません。別端末への自動同期はありません。
 - ジャケット画像の表示は各提供元の応答に依存します。
-- 見た目は旧サイト（ALBUM EXPLORER）を維持し、サイト名はMUSIC RADARに統一しています。旧サイトで書き出した記録もそのまま読み込めます。
+- 見た目は旧サイト（ALBUM EXPLORER）を維持し、サイト名はMUSIC RADARに統一しています。「記録を書き出す」で保存した現行形式（version 2）のJSONは読み込めます。

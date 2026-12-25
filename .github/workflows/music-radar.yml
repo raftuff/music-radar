@@ -4,7 +4,8 @@ on:
     branches: [main]
     paths:
       - 'albums.json'
-      - 'index.html'
+      - 'templates/**'
+      - 'data/**'
       - 'app.js'
       - 'style.css'
       - 'fonts/**'
@@ -31,14 +32,34 @@ jobs:
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Run tests
+        run: python -m unittest discover -s scripts
+      - name: Check whether album data changed
+        id: changes
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # Page-only changes skip the Apple search. Run it whenever in doubt.
+          if [ "$EVENT" = "push" ] && git diff --quiet "$BEFORE" HEAD -- albums.json scripts/enrich_albums.py; then
+            echo "albums=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "albums=true" >> "$GITHUB_OUTPUT"
+          fi
       - name: Fill missing artwork and links
         env:
+          ALBUMS_CHANGED: ${{ steps.changes.outputs.albums }}
           REFRESH: ${{ inputs.refresh_artwork }}
         run: |
-          if [ "$REFRESH" = "true" ]; then
+          if [ "$ALBUMS_CHANGED" != "true" ]; then
+            # Still assigns IDs and links offline, in case an earlier run was superseded.
+            python scripts/enrich_albums.py --offline
+          elif [ "$REFRESH" = "true" ]; then
             python scripts/enrich_albums.py --refresh-artwork
           else
             python scripts/enrich_albums.py
@@ -55,11 +76,8 @@ jobs:
             git push origin HEAD:main
           fi
       - uses: actions/configure-pages@v6
-      - name: Prepare static site
-        run: |
-          mkdir -p _site
-          cp index.html app.js style.css albums.json manifest.webmanifest icon.png .nojekyll _site/
-          cp -R fonts _site/
+      - name: Build static site
+        run: python scripts/build.py
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

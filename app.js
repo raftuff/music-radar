@@ -65,17 +65,17 @@ const genreSourceIds={"ヒップホップ":["rap","complex-rap","hotnewhiphop"],
 let lastMedia=overall.id,lastGenre="",lastLibrary="library",lastWeekly="",lastAnnual=overall.id;
 // The first visit opens the media chooser without preselecting a publication.
 let homeAxis="media";
-const KEY="album-explorer-v2", LEGACY="album-explorer-pitchfork-2026-v1";
+const KEY="music-radar-v1";
 let records={}, filter="all", sort="rank", query="", available=true, timer;
-function sanitize(value,legacy=false){
+function sanitize(value){
  const out=Object.create(null);
  if(!value||typeof value!=="object"||Array.isArray(value))return out;
- const pairs=legacy?overall.rows.map(a=>[a.id,value[a.rank]]):Object.entries(value).filter(([id])=>/^(apple:[0-9]+|url:[^\s]+)$/.test(id)&&id.length<=2048);
+ const pairs=Object.entries(value).filter(([id])=>/^(apple:[0-9]+|url:[^\s]+)$/.test(id)&&id.length<=2048);
  for(const [id,r] of pairs){if(!r||typeof r!=="object")continue;
   out[id]={heard:r.heard===true,favorite:r.favorite===true,rating:Math.min(5,Math.max(0,Number.isFinite(Number(r.rating))?Math.round(Number(r.rating)):0))};
  }return out;
 }
-try{const saved=localStorage.getItem(KEY);if(saved)records=sanitize(JSON.parse(saved));else{const old=localStorage.getItem(LEGACY);if(old){records=sanitize(JSON.parse(old),true);localStorage.setItem(KEY,JSON.stringify(records));}}}catch{available=false;}
+try{const saved=localStorage.getItem(KEY);if(saved)records=sanitize(JSON.parse(saved));}catch{available=false;}
 function get(id){return records[id]||{heard:false,favorite:false,rating:0}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(records));available=true;}catch{available=false;}$("storageStatus").textContent=available?"この端末に自動保存":"保存できません（現在の画面のみ）"}
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");clearTimeout(timer);timer=setTimeout(()=>el.classList.remove("show"),2000)}
@@ -211,8 +211,8 @@ $("share").addEventListener("click",async()=>{
  }catch(err){if(err?.name==="AbortError")return}
  const copy=e("input");copy.value=link;copy.style.position="fixed";copy.style.opacity="0";document.body.append(copy);copy.select();const ok=document.execCommand("copy");copy.remove();if(ok)toast("共有URLをコピーしました");else prompt("共有URL",link);
 });
-$("export").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({version:2,list:"album-explorer",records},null,2)],{type:"application/json"}));const a=e("a");a.href=url;a.download="music-radar-2026-records.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("記録を書き出しました")});
-$("import").addEventListener("change",async ev=>{const f=ev.target.files[0];if(!f)return;try{const payload=JSON.parse(await f.text());if(!((payload.version===1&&payload.list==="pitchfork-2026")||(payload.version===2&&payload.list==="album-explorer"))||typeof payload.records!=="object"||payload.records===null)throw Error("Invalid backup");if(!confirm("バックアップの記録で現在の記録を置き換えますか？"))return;records=sanitize(payload.records,payload.version===1);save();render();toast("記録を読み込みました")}catch{toast("このリストのバックアップではありません")}finally{ev.target.value=""}});
+$("export").addEventListener("click",()=>{const url=URL.createObjectURL(new Blob([JSON.stringify({version:2,list:"album-explorer",records},null,2)],{type:"application/json"}));const a=e("a");a.href=url;a.download="music-radar-records.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast("記録を書き出しました")});
+$("import").addEventListener("change",async ev=>{const f=ev.target.files[0];if(!f)return;try{const payload=JSON.parse(await f.text());if(payload.version!==2||payload.list!=="album-explorer"||typeof payload.records!=="object"||payload.records===null)throw Error("Invalid backup");if(!confirm("バックアップの記録で現在の記録を置き換えますか？"))return;records=sanitize(payload.records);save();render();toast("記録を読み込みました")}catch{toast("このリストのバックアップではありません")}finally{ev.target.value=""}});
 // Save the exact listening context in this history entry, not in a shared URL
 // or the listening-record store. Fresh visits and shared links still start normally.
 const RETURN_KEY="albumExplorerListeningReturn";
