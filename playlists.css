@@ -1,5 +1,6 @@
 /* Playlist gallery and track lists: a white page, so the covers carry the color. */
 :root:has(body[data-view^="playlist"]){color-scheme:light;background:#fff}
+:root:has(.playlist-mini){scroll-padding-block:80px}
 body[data-view^="playlist"]{--bg:#fff;--panel:#eef0ed;--border:#dde1db;--ink:#151815;--muted:#5a6158;--faint:#6b7268;--link:#456400}
 body[data-view^="playlist"] .top{background:#fff}
 body[data-view^="playlist"] :focus-visible{outline-color:var(--link)}
@@ -28,6 +29,15 @@ body[data-view^="playlist"] :focus-visible{outline-color:var(--link)}
 .playlist-intro h1{font-size:clamp(3.5rem,10vw,7rem)}
 .playlist-count{margin:10px 0 0;font-size:1.125rem}
 .playlist-note{margin:20px 0 0;max-width:34em;color:var(--muted);font-size:.8125rem}
+/* The cover shrinks into this bar while scrolling (playlist.js). */
+.playlist-cover-slot{aspect-ratio:1}
+.playlist-cover.pinned{position:fixed;top:8px;z-index:12;transform-origin:0 0}
+.playlist-mini{position:fixed;inset:0 0 auto;z-index:11;height:72px;padding-inline:28px;background:#ffffffd9;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}
+.playlist-mini.visible{opacity:1;visibility:visible}
+.playlist-mini-inner{display:flex;align-items:baseline;gap:10px;max-width:1064px;margin:auto;padding-left:70px;line-height:72px}
+.playlist-mini strong{font-size:1.125rem}
+.playlist-mini span{color:var(--muted);font-size:.875rem}
+
 /* Always within reach while scrolling through the songs. */
 .playlist-bar{position:fixed;inset:auto 0 0;z-index:10;padding:0 28px calc(16px + env(safe-area-inset-bottom,0px));pointer-events:none}
 .playlist-bar-inner{display:flex;justify-content:space-between;gap:10px;max-width:1064px;margin:auto}
@@ -53,6 +63,9 @@ body[data-view="playlist"]{padding-bottom:calc(68px + env(safe-area-inset-bottom
 .playlist-pager a{padding:9px 0;color:var(--muted)}
 .playlist-pager a:hover{color:var(--link)}
 
+/* Same side margins as the page content. */
+@media(max-width:820px){.playlist-mini,.playlist-bar{padding-inline:20px}}
+@media(max-width:540px){.playlist-mini,.playlist-bar{padding-inline:14px}}
 @media(max-width:760px){
  .page-head{padding:28px 0 22px}
  .playlist-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px}
@@ -62,9 +75,8 @@ body[data-view="playlist"]{padding-bottom:calc(68px + env(safe-area-inset-bottom
  .playlist-card-links{display:grid}
  .playlist-card-links a{padding:7px 0}
  .playlist-head{grid-template-columns:1fr;gap:22px;padding-top:16px;margin-bottom:30px}
- .playlist-head .playlist-cover{max-width:460px}
+ .playlist-cover-slot{width:100%;max-width:460px}
  .playlist-count{margin-top:6px}
- .playlist-bar{padding-inline:14px}
  .playlist-bar a{flex:1 1 0;padding-inline:6px;font-size:.8125rem}
  .track-columns{display:none}
  .tracks{border-top:1px solid var(--border)}

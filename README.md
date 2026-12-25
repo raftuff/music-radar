@@ -25,7 +25,7 @@ Appleへの検索は、albums.json か enrich_albums.py を変更したときと
 - `scripts/build.py`：ひな形とデータから公開ページと `sitemap.xml` を `_site/` に生成
 - `data/playlists/`、`images/playlists/`：個人プレイリストの曲順とジャケット
 - `scripts/import_playlist.py`：Apple Musicの公開プレイリストから曲順の下書きを作成
-- `style.css`：既存デザイン（`playlists.css` はプレイリストのページ用）
+- `style.css`：既存デザイン（`playlists.css` と `playlist.js` はプレイリストのページ用）
 - `app.js`：検索・絞り込み・評価などの画面ロジック
 - `albums.json`：媒体別・週別リスト、作品、媒体概要、作品紹介・ジャンル
 - `scripts/enrich_albums.py`：iTunes Search APIによる補完

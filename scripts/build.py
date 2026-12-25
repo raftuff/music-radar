@@ -13,7 +13,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[1]
 # Files copied as they are. Anything else in the repository is never published.
-ASSETS = ["app.js", "style.css", "playlists.css", "albums.json", "manifest.webmanifest", "icon.png", ".nojekyll", "fonts"]
+ASSETS = ["app.js", "style.css", "playlists.css", "playlist.js", "albums.json", "manifest.webmanifest", "icon.png", ".nojekyll", "fonts"]
 PLACEHOLDER = re.compile(r"\{\{\{(\w+)\}\}\}|\{\{(\w+)\}\}")
 
 def render(template, values):
@@ -131,7 +131,7 @@ class Site:
             self.page(f"playlists/{p['id']}/", "playlist.html",
                 page_title=f"{p['title']}年のプレイリスト（{len(p['tracks'])}曲）｜{self.config['name']}",
                 description=f"MUSIC RADARが選んだ{p['title']}年のプレイリスト。全{len(p['tracks'])}曲の曲順・曲名・アーティスト・アルバムを掲載。",
-                view="playlist", theme_color="#ffffff", header_actions="section_header.html", styles=["playlists.css"], image=covers["cover"],
+                view="playlist", theme_color="#ffffff", header_actions="section_header.html", styles=["playlists.css"], scripts=["playlist.js"], image=covers["cover"],
                 pager=f'  <nav class="playlist-pager" aria-label="前後の年">{links}</nav>\n' if links else "",
                 tracks="".join(self.template("track.html", **{k:t[k] for k in ("no", "title", "artist", "album")},
                     cover=f'<img src="{html.escape(t["artwork"])}" width="48" height="48" alt="" loading="lazy">' if t.get("artwork") else "") for t in p["tracks"]),

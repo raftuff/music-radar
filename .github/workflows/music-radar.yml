@@ -8,6 +8,7 @@ on:
       - 'data/**'
       - 'images/**'
       - 'playlists.css'
+      - 'playlist.js'
       - 'app.js'
       - 'style.css'
       - 'fonts/**'

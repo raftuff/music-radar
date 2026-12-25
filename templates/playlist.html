@@ -1,6 +1,6 @@
 <main class="wrap playlists-page">
   <header class="playlist-head">
-    <img class="playlist-cover" src="{{cover}}" width="1200" height="1200" alt="{{title}}年のプレイリストのジャケット">
+    <div class="playlist-cover-slot"><img class="playlist-cover" src="{{cover}}" width="1200" height="1200" alt="{{title}}年のプレイリストのジャケット"></div>
     <div class="playlist-intro">
       <p class="playlist-label">MUSIC RADAR PLAYLISTS</p>
       <h1>{{title}}</h1>
@@ -15,6 +15,7 @@
 {{{tracks}}}    </ol>
   </section>
 {{{pager}}}</main>
+<div class="playlist-mini" aria-hidden="true"><div class="playlist-mini-inner"><strong>{{title}}</strong><span>{{count}}曲</span></div></div>
 <nav class="playlist-bar" aria-label="プレイリストの操作"><div class="playlist-bar-inner">
   <a class="bar-back" href="../">プレイリスト一覧に戻る</a>
   <a class="apple-button" href="{{apple_url}}" target="_blank" rel="noopener noreferrer">Apple Musicで聴く</a>
