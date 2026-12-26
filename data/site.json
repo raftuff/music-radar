@@ -18,5 +18,136 @@
     "Bandcamp Daily": "Bandcampの編集メディアで、\n独立系レーベルや世界の音楽を発掘。",
     "Complex": "ヒップホップを核に音楽や服飾、\nストリート文化を扱う米国のメディア。",
     "HotNewHipHop": "ヒップホップの新譜とニュースを軸に、\n米国の主流・地下ラップを追う専門媒体。"
-  }
+  },
+  "genres": {
+    "ヒップホップ": {
+      "slug": "hip-hop",
+      "label": "Hip-Hop",
+      "sources": [
+        "rap",
+        "complex-rap",
+        "hotnewhiphop"
+      ]
+    },
+    "ロック／インディー": {
+      "slug": "rock-indie",
+      "label": "Rock / Indie",
+      "sources": [
+        "rock"
+      ]
+    },
+    "エレクトロニック": {
+      "slug": "electronic",
+      "label": "Electronic",
+      "sources": [
+        "electronic",
+        "resident-advisor"
+      ]
+    },
+    "実験音楽": {
+      "slug": "experimental",
+      "label": "Experimental"
+    },
+    "ポップ": {
+      "slug": "pop",
+      "label": "Pop",
+      "sources": [
+        "pop"
+      ]
+    },
+    "アンビエント／ドローン": {
+      "slug": "ambient-drone",
+      "label": "Ambient / Drone",
+      "sources": [
+        "bandcamp-ambient"
+      ]
+    },
+    "R&B／ソウル": {
+      "slug": "rnb-soul",
+      "label": "R&B / Soul"
+    },
+    "フォーク／SSW": {
+      "slug": "folk-ssw",
+      "label": "Folk / Singer-Songwriter"
+    },
+    "ジャズ": {
+      "slug": "jazz",
+      "label": "Jazz"
+    },
+    "ラテン／ワールド": {
+      "slug": "latin-world",
+      "label": "Latin / World"
+    },
+    "メタル／ハードコア": {
+      "slug": "metal-hardcore",
+      "label": "Metal / Hardcore"
+    },
+    "現代音楽／クラシック": {
+      "slug": "contemporary-classical",
+      "label": "Contemporary / Classical"
+    },
+    "カントリー／ブルーグラス": {
+      "slug": "country-bluegrass",
+      "label": "Country / Bluegrass"
+    },
+    "サウンドトラック": {
+      "slug": "soundtrack",
+      "label": "Soundtrack"
+    },
+    "フィールド録音": {
+      "slug": "field-recordings",
+      "label": "Field Recordings"
+    },
+    "未分類": {
+      "slug": "unclassified",
+      "label": "Unclassified"
+    }
+  },
+  "listLabels": {
+    "総合": "Overall",
+    "エレクトロニック": "Electronic",
+    "ロック": "Rock",
+    "ラップ": "Rap",
+    "ポップ": "Pop",
+    "アンビエント": "Ambient"
+  },
+  "mediaGroups": [
+    {
+      "id": "general",
+      "label": "GENERAL｜総合音楽メディア",
+      "members": [
+        "Pitchfork",
+        "Rolling Stone",
+        "The Guardian",
+        "Billboard",
+        "NME",
+        "NPR Music"
+      ]
+    },
+    {
+      "id": "discovery",
+      "label": "DISCOVERY｜インディー・発掘系",
+      "members": [
+        "Stereogum",
+        "Bandcamp Daily",
+        "Boomkat"
+      ]
+    },
+    {
+      "id": "specialist",
+      "label": "SPECIALIST｜ジャンル特化型",
+      "members": [
+        "Resident Advisor",
+        "The Wire",
+        "A Closer Listen",
+        "Complex",
+        "HotNewHipHop"
+      ]
+    },
+    {
+      "id": "other",
+      "label": "OTHER｜その他の媒体",
+      "members": []
+    }
+  ]
 }

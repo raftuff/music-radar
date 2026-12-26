@@ -21,7 +21,7 @@ Appleへの検索は、`data/lists/`、`data/weekly/`、`enrich_albums.py`、`ca
 ## ファイル構成
 
 - `templates/`：ページのひな形（`base.html` が全ページ共通、`albums.html` と `albums_header.html` がトップ・年別・新譜のページ）
-- `data/site.json`：サイト名、公開URL、説明文、媒体の説明、トップに出す年間ベストの年（`annualYear`）
+- `data/site.json`：サイト名、公開URL、説明文、媒体の説明と分類（`mediaGroups`）、ジャンルの英語名とURL（`genres`）、トップに出す年間ベストの年（`annualYear`）
 - `data/lists/2026.json`：年間ベスト（年ごとに1ファイル。`/2026/` に表示）
 - `data/weekly/2026.json`：毎週の新譜（年ごとに1ファイル。全年分を `/new/` に表示）
 - `data/works.json`：作品ごとのジャンルと紹介文（全年共通）
@@ -30,6 +30,7 @@ Appleへの検索は、`data/lists/`、`data/weekly/`、`enrich_albums.py`、`ca
 - `scripts/import_playlist.py`：Apple Musicの公開プレイリストから曲順の下書きを作成
 - `style.css`：既存デザイン（`playlists.css` と `playlist.js` はプレイリストのページ用）
 - `app.js`：検索・絞り込み・評価などの画面ロジック
+- `scripts/albums.py`：トップ・年別・媒体別・ジャンル別・新譜のページ作成と、選出媒体数の集計
 - `scripts/catalog.py`：年ごとのリストの読み書きと、IDや年の誤りの検出
 - `scripts/enrich_albums.py`：iTunes Search APIによる補完
 - `unmatched.csv`：ジャケットかApple Music直接リンクが不足している作品（1作品1行）
@@ -74,9 +75,12 @@ Appleへの検索は、`data/lists/`、`data/weekly/`、`enrich_albums.py`、`ca
 2. `python3 scripts/enrich_albums.py --offline` で作品IDを付け、`python3 scripts/build.py` で生成します。`/2027/` と、年を切り替えるリンクが自動でできます。ジャンルと紹介文は `data/works.json` に作品IDごとに書きます。
 3. トップを2027年に切り替えるときは、`data/site.json` の `annualYear` を `2027` にします。変えるまでトップは2026年のままです。
 
+- ページは自動で分かれます：`/2027/guardian/`（媒体別。リストのIDから年を除いた名前。Pitchforkは `pitchfork` と `pitchfork-rap` など）、`/2027/genre/hip-hop/`、`/2027/consensus/`、`/2027/albums/`。
+- 新しいジャンルを使うときは、`data/site.json` の `genres` に英語名（`label`）とURL用の名前（`slug`）を足します。公開後の `slug` は変えないでください。
+- 10作品未満のジャンルのページは、作られますが検索エンジンの対象から外れます。
 - ジャンル別と複数媒体選出の集計は年ごとに分かれます。視聴記録は作品ごとなので、年をまたいで共通です。
 - 補足（`note`）をページ下部に表示するリストには `"showNote": true` を付けます。
-- `/?list=guardian` のような以前の共有URLは、`/2026/` か `/new/` の同じリストへ自動で移動します。2026年のリストのIDは変えないでください。
+- `/?list=guardian` のような以前の共有URLは、`/2026/guardian/` や `/new/` の同じリストへ自動で移動します。2026年のリストのIDは変えないでください。
 
 ## プレイリストを追加する
 
@@ -153,7 +157,7 @@ python3 scripts/build.py
 python3 -m http.server 8000 -d _site
 ```
 
-ブラウザで http://localhost:8000/ を開きます。ファイルを変更したら `build.py` を再実行してください。JSONをfetchで読むため、HTMLをfile://で直接開く方法は非対応です。
+ブラウザで http://localhost:8000/ を開きます。ファイルを変更したら `build.py` を再実行してください。HTMLをfile://で直接開く方法は非対応です。
 
 ## 移行で変わること
 

@@ -1,9 +1,11 @@
 import json
 from pathlib import Path
+import re
 import shutil
 import tempfile
 import unittest
 
+from albums import Works, script_json
 from build import ASSETS, ROOT, Site
 from catalog import Catalog
 
@@ -31,27 +33,68 @@ class YearPages(unittest.TestCase):
     def read(self, path):
         return (self.src/"_site"/path).read_text(encoding="utf-8")
 
+    def data(self, path, ident="albumData"):
+        found = re.search(rf'<script type="application/json" id="{ident}">(.*?)</script>', self.read(path + "index.html"))
+        return json.loads(found[1])
+
     def test_one_year_has_no_year_links(self):
         self.build()
         self.assertNotIn('class="year-nav"', self.read("index.html"))
-        page = self.read("2026/index.html")
-        self.assertIn('data-page="year" data-year="2026"', page)
-        self.assertIn('data-catalog="../data/2026.json?v=', page)
+        self.assertIn('data-page="year" data-year="2026" data-root="../"', self.read("2026/index.html"))
         self.assertIn('data-page="new"', self.read("new/index.html"))
+
+    def test_every_list_has_a_page_that_reads_without_javascript(self):
+        self.build()
+        moved = self.data("", "movedLists")
+        catalog = Catalog(self.src/"data")
+        self.assertLessEqual({l["id"] for l in catalog.of("annual", 2026)} | {"library", "consensus", "genre:ヒップホップ"}, set(moved))
+        titles = set()
+        for ident, path in moved.items():
+            page = self.read(path + "index.html")
+            titles.add(re.search("<title>(.*?)</title>", page)[1])
+            rows = self.data(path)["lists"][0]["rows"]
+            self.assertEqual(page.count('<article class="album">'), len(rows), ident)
+            self.assertIn(f'rel="canonical" href="https://raftuff.github.io/music-radar/{path}"', page)
+            for href in re.findall(r'href="(\.\./[^"?#]*)', page):
+                target = (self.src/"_site"/path/href).resolve()
+                self.assertTrue(target.exists(), f"{path}: {href}")
+        self.assertEqual(len(titles), len(moved))
+
+    def test_small_genres_are_not_offered_to_search_engines(self):
+        self.build()
+        sitemap = self.read("sitemap.xml")
+        self.assertIn("/2026/genre/hip-hop/</loc>", sitemap)
+        self.assertNotIn("/2026/genre/soundtrack/", sitemap)
+        self.assertIn('content="noindex"', self.read("2026/genre/soundtrack/index.html"))
+        self.assertNotIn('content="noindex"', self.read("2026/genre/hip-hop/index.html"))
 
     def test_years_are_kept_apart_and_the_top_page_does_not_switch_by_itself(self):
         shared = Catalog(self.src/"data").of("annual")[0]["rows"][0]
-        self.add(2027, [annual("overall-2027", [shared["id"], "apple:1"])])
-        out = self.build()
-        self.assertIn('data-year="2026" data-years="2027 2026"', self.read("index.html"))
-        self.assertIn('<a href="../2027/" class="current" aria-current="page">2027</a><a href="../2026/">2026</a>', self.read("2027/index.html"))
-        self.assertIn("/2027/</loc>", self.read("sitemap.xml"))
-        data = json.loads((out/"data"/"2027.json").read_text(encoding="utf-8"))
-        self.assertEqual([l["id"] for l in data["lists"]], ["overall-2027"])
-        self.assertEqual({r["id"] for r in data["extra"]}, {shared["id"]})
-        self.assertEqual(set(data["editorial"]), {shared["id"]})
-        old = json.loads((out/"data"/"2026.json").read_text(encoding="utf-8"))
-        self.assertNotIn("overall-2027", [l["id"] for l in old["lists"]])
+        self.add(2027, [annual("overall-2027", [shared["id"], "apple:1"], publisher="Y"), annual("guardian-2027", ["apple:1"])])
+        self.build()
+        self.assertIn('data-year="2026"', self.read("index.html"))
+        self.assertIn('<a href="../2027/" class="current" aria-current="true">2027</a><a href="../2026/">2026</a>', self.read("2027/index.html"))
+        self.assertIn("/2027/guardian/</loc>", self.read("sitemap.xml"))
+        self.assertEqual({r["id"]:r["publicationCount"] for r in self.data("2027/albums/")["lists"][0]["rows"]}, {"apple:1":2, shared["id"]:1})
+        self.assertEqual([r["id"] for r in self.data("2027/consensus/")["lists"][0]["rows"]], ["apple:1"])
+        self.assertNotIn("apple:1", {r["id"] for r in self.data("2026/albums/")["lists"][0]["rows"]})
+        moved = self.data("", "movedLists")
+        self.assertEqual((moved["guardian"], moved["guardian-2027"], moved["library"]), ("2026/guardian/", "2027/guardian/", "2026/albums/"))
+        self.assertEqual(self.data("2027/", "movedLists")["library"], "2027/albums/")
+
+    def test_a_row_is_completed_from_other_lists(self):
+        a = {"id":"apple:1", "rank":1, "artist":"A", "album":"B", "url":"https://shop.example/", "service":"Shop", "cover":"https://e.org/1.jpg"}
+        b = {**a, "url":"https://music.apple.com/jp/album/b/1", "service":"Apple Music", "cover":"https://e.org/2.jpg"}
+        lists = [{"id":"x", "kind":"annual", "publisher":"X", "rows":[a]}, {"id":"y", "kind":"annual", "publisher":"Y", "rows":[b]}, {"id":"z", "kind":"annual", "publisher":"Y", "rows":[b]}]
+        works = Works(lists, {"apple:1":{"genre":"G"}}, {"G":{"label":"g"}})
+        row = works.rows(lists[0])[0]
+        self.assertEqual((row["url"], row["alternateUrl"], row["covers"]), (b["url"], a["url"], [a["cover"], b["cover"]]))
+        self.assertEqual(works.chosen(lists)[0]["publishers"], ["X", "Y"])
+        with self.assertRaises(ValueError):
+            Works(lists, {}, {}).rows(lists[0])
+
+    def test_embedded_data_cannot_close_the_script(self):
+        self.assertNotIn("</script><", script_json("x", "</script><b>")[:-10])
 
     def test_mistakes_in_ids_and_years_stop_the_build(self):
         week = annual("weekly-2027-01-08", ["apple:1"], kind="weekly")

@@ -11,7 +11,8 @@ import shutil
 from urllib.parse import quote
 from xml.sax.saxutils import escape
 
-from catalog import ROOT, Catalog
+from albums import AlbumPages
+from catalog import ROOT
 # Files copied as they are. Anything else in the repository is never published.
 ASSETS = ["app.js", "style.css", "playlists.css", "playlist.js", "manifest.webmanifest", "icon.png", ".nojekyll", "fonts"]
 PLACEHOLDER = re.compile(r"\{\{\{(\w+)\}\}\}|\{\{(\w+)\}\}")
@@ -32,7 +33,7 @@ class Site:
         self.config = json.loads((source/"data"/"site.json").read_text(encoding="utf-8"))
         if not re.fullmatch(r"https://[^?#]+/", self.config["url"]):
             raise ValueError("data/site.json: url must start with https:// and end with /")
-        self.paths = []
+        self.paths, self.indexed = [], []
 
     def template(self, name, **values):
         return render((self.source/"templates"/name).read_text(encoding="utf-8"), values)
@@ -40,7 +41,7 @@ class Site:
     def script(self, name, root):
         return f'<script defer src="{root}{name}?v={version(self.source/name)}"></script>\n'
 
-    def page(self, path, template, *, page_title, description, view, theme_color="#101210", header_actions="", styles=(), scripts=(), image="", og_type="website", body="", **values):
+    def page(self, path, template, *, page_title, description, view, theme_color="#101210", header_actions="", styles=(), scripts=(), image="", og_type="website", body="", media_theme="neutral", indexed=True, **values):
         """Write one page. path is "" for the top page, or e.g. "playlists/2023/"."""
         if path and not re.fullmatch(r"(?:[^/\\?#\s]+/)+", path) or ".." in path.split("/"):
             raise ValueError(f"Invalid page path: {path!r}")
@@ -48,7 +49,8 @@ class Site:
             raise ValueError(f"Duplicate page path: {path!r}")
         root = "../" * path.count("/") or "./"
         common = {"root": root, "site_name": self.config["name"]}
-        page = self.template("base.html", **common, title=page_title, description=description, view=view, theme_color=theme_color, body=body,
+        page = self.template("base.html", **common, title=page_title, description=description, view=view, theme_color=theme_color, body=body, media_theme=media_theme,
+            robots="" if indexed else '<meta name="robots" content="noindex">\n',
             og_type=og_type, canonical=self.config["url"] + quote(path),
             style_version=version(self.source/"style.css"),
             styles="".join(f'<link rel="stylesheet" href="{root}{name}?v={version(self.source/name)}">\n' for name in styles),
@@ -60,6 +62,8 @@ class Site:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page, encoding="utf-8")
         self.paths.append(path)
+        if indexed:
+            self.indexed.append(path)
 
     def copy_assets(self):
         for name in ASSETS:
@@ -70,7 +74,7 @@ class Site:
                 shutil.copy2(source, self.output/name)
 
     def sitemap(self):
-        urls = "".join(f"  <url><loc>{escape(self.config['url'] + quote(p))}</loc></url>\n" for p in self.paths)
+        urls = "".join(f"  <url><loc>{escape(self.config['url'] + quote(p))}</loc></url>\n" for p in self.indexed)
         (self.output/"sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
 
@@ -80,7 +84,7 @@ class Site:
         self.output.mkdir(parents=True)
         self.copy_assets()
         playlists = self.load_playlists()
-        self.albums(playlists)
+        AlbumPages(self, playlists).build()
         if playlists:
             self.playlists(playlists)
         # Articles will add their top page and detail pages here with self.page(...).
@@ -140,58 +144,6 @@ class Site:
             description="MUSIC RADARが選んだ、年間の楽曲プレイリスト。各年のジャケットと曲順を掲載。",
             view="playlists", theme_color="#ffffff", header_actions="section_header.html", styles=["playlists.css"],
             image=f"images/playlists/{first['id']}.jpg?v={version(target/(first['id'] + '.jpg'))}", cards=cards)
-
-    def album_data(self, name, lists):
-        """Write the lists one page needs, with only the notes for their works. Returns the versioned path."""
-        ids = {r["id"] for l in lists for r in l["rows"]}
-        used = {l["id"] for l in lists}
-        # Rows for the same works in other lists: spare artwork and Apple Music links only.
-        extra = [{k:r[k] for k in ("id", "url", "service", "cover", "itunesCover") if k in r}
-                 for l in self.catalog.lists if l["id"] not in used for r in l["rows"] if r["id"] in ids]
-        target = self.output/"data"/f"{name}.json"
-        target.parent.mkdir(exist_ok=True)
-        target.write_text(json.dumps({"lists":lists, "extra":extra, "media":self.config["media"],
-            "editorial":{k:v for k, v in self.works.items() if k in ids}}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        return f"data/{name}.json?v={version(target)}"
-
-    def albums(self, playlists=()):
-        """Top page, one page per year of annual lists, and the new releases."""
-        self.catalog = Catalog(self.source/"data")
-        self.works = json.loads((self.source/"data"/"works.json").read_text(encoding="utf-8"))
-        for l in self.catalog.lists:
-            for r in l["rows"]:
-                if not r.get("id"):
-                    raise ValueError(f"list {l['id']}: {r.get('album')!r} has no id; run scripts/enrich_albums.py --offline first")
-        years, shown, name = self.catalog.years, self.config["annualYear"], self.config["name"]
-        if shown not in years:
-            raise ValueError(f"data/site.json: annualYear {shown} has no lists in data/lists/{shown}.json")
-        data = {y: self.album_data(str(y), self.catalog.of("annual", y) + self.catalog.of("weekly", y)) for y in years}
-        weekly = self.catalog.of("weekly")
-        annual_text = "音楽メディアが選んだ年間ベストを、媒体・ジャンルから探す。"
-
-        def page(path, kind, year, source, context, heading, subtitle, **values):
-            root = "../" if path else "./"
-            is_new = kind == "new"
-            links = "".join(f'<a href="{root}{y}/"' + (' class="current" aria-current="page"' if y == year else "") + f">{y}</a>" for y in years)
-            self.page(path, "albums.html", view="list" if is_new else "home", header_actions="albums_header.html", scripts=["app.js"],
-                body=f' data-page="{kind}" data-year="{year}" data-years="{" ".join(map(str, years))}" data-root="{root}" data-catalog="{root}{source}"',
-                year=year, hero_context=context, hero_title=heading, hero_subtitle=subtitle,
-                annual_current="" if is_new else ' aria-current="true"', weekly_current=' aria-current="true"' if is_new else "",
-                media_pressed=str(not is_new).lower(), annual_hidden=" hidden" if is_new else "", weekly_hidden="" if is_new else " hidden",
-                year_nav=f'  <nav class="year-nav" aria-label="年を選択">{links}</nav>\n' if len(years) > 1 and not is_new else "",
-                playlists_banner=self.template("home_playlists_banner.html", root=root) if playlists else "",
-                playlists_menu=f'    <a href="{root}playlists/">プレイリスト</a>\n' if playlists else "", **values)
-
-        page("", "top", shown, data[shown], f"ANNUAL {shown}", f"Best Albums of {shown}", annual_text,
-            page_title=f"{name}｜{shown}年 年間ベストアルバム・新譜まとめ", description=self.config["description"])
-        for y in years:
-            media = len({l.get("publisher", "Pitchfork") for l in self.catalog.of("annual", y)})
-            page(f"{y}/", "year", y, data[y], f"ANNUAL {y}", f"Best Albums of {y}", annual_text,
-                page_title=f"{y}年 年間ベストアルバム｜{name}",
-                description=f"{media}の音楽メディアが選んだ{y}年の年間ベストアルバムを、媒体・ジャンル・複数媒体の選出数から探す。")
-        if weekly:
-            page("new/", "new", shown, self.album_data("new", weekly), "WEEKLY / NEW MUSIC FRIDAY", "New Music", "毎週の新譜",
-                page_title=f"毎週の新譜｜{name}", description="音楽メディアが毎週紹介する注目の新譜を、ジャケットから探してApple Musicで聴く。")
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
