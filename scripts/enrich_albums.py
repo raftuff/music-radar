@@ -16,7 +16,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
-ROOT = Path(__file__).resolve().parents[1]
+from catalog import ROOT, Catalog
+
 ENDPOINT = "https://itunes.apple.com/"
 COUNTRY = "JP"
 
@@ -132,11 +133,6 @@ class Client:
                     continue
                 raise RuntimeError(str(err)) from err
 
-def write_json(path, data):
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    tmp.replace(path)
-
 def missing_report(groups, outcomes, path):
     output = []
     for ident, group in groups.items():
@@ -162,14 +158,15 @@ def missing_report(groups, outcomes, path):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--file", type=Path, default=ROOT/"albums.json")
+    p.add_argument("--data", type=Path, default=ROOT/"data", help="Folder with lists/ and weekly/")
     p.add_argument("--report", type=Path, default=ROOT/"unmatched.csv")
     p.add_argument("--offline", action="store_true", help="Only produce a missing-data report; don't contact Apple")
     p.add_argument("--refresh-artwork", action="store_true", help="Also retrieve Apple artwork as a fallback for existing covers")
     p.add_argument("--only-list", help="Only enrich IDs present in the specified list (still update duplicate IDs across all lists)")
     p.add_argument("--timeout", type=float, default=18)
     args = p.parse_args()
-    data = json.loads(args.file.read_text(encoding="utf-8"))
+    catalog = Catalog(args.data)
+    data = {"lists": catalog.lists}
     assign_ids(data)
     groups = collections.defaultdict(list)
     for l in data["lists"]:
@@ -255,9 +252,9 @@ def main():
                 print("API error:",err,file=sys.stderr,flush=True)
             print(f"[{index}/{len(todo)}] {r['artist']} – {r['album']}: {outcomes[ident]}",flush=True)
             # Save incrementally in case of an interrupted run.
-            write_json(args.file,data)
+            catalog.save()
             missing_report(groups,outcomes,args.report)
-    write_json(args.file,data)
+    catalog.save()
     missing=missing_report(groups,outcomes,args.report)
     print(f"Done: {missing} unresolved works; {client.count} API requests; {args.report.name}",flush=True)
 

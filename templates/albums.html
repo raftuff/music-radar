@@ -18,29 +18,29 @@
     </select>
     <a href="./" id="fontTestExit">通常表示に戻る</a>
   </section>
-  <div class="browse-region" id="browseRegion">
+{{{year_nav}}}  <div class="browse-region" id="browseRegion">
   <div class="browse-heading" id="browseHeading">
   <section class="hero" id="hero" data-media-theme="neutral">
     <div class="hero-text" aria-live="polite">
-      <div id="heroContext" class="hero-context sr-only">ANNUAL 2026</div>
-      <h1 id="heroTitle">Best Albums of 2026</h1>
+      <div id="heroContext" class="hero-context sr-only">{{hero_context}}</div>
+      <h1 id="heroTitle">{{hero_title}}</h1>
       <div class="hero-accent" aria-hidden="true"></div>
-      <div id="heroSubtitle" class="hero-subtitle">音楽メディアが選んだ年間ベストを、媒体・ジャンルから探す。</div>
-      <div class="hero-meta"><p id="heroDescription"></p><a id="listSource" hidden class="source" href="https://pitchfork.com/story/best-albums-2026/" target="_blank" rel="noopener noreferrer">元記事を読む</a></div>
+      <div id="heroSubtitle" class="hero-subtitle">{{hero_subtitle}}</div>
+      <div class="hero-meta"><p id="heroDescription"></p><a id="listSource" hidden class="source" href="{{root}}" target="_blank" rel="noopener noreferrer">元記事を読む</a></div>
       <p id="listNote" class="list-note" hidden></p>
     </div>
     <p id="mediaDescription" class="media-description" aria-live="polite" hidden></p>
   </section>
     <nav class="nav-toolbar" aria-label="リストを選択">
       <div class="nav-axis" id="annualAxis" role="group" aria-label="探し方">
-        <button type="button" id="mediaMode" aria-pressed="true"><strong>BY MEDIA</strong><span>媒体から探す</span></button>
+        <button type="button" id="mediaMode" aria-pressed="{{media_pressed}}"><strong>BY MEDIA</strong><span>媒体から探す</span></button>
         <button type="button" id="genreMode" aria-pressed="false"><strong>BY GENRE</strong><span>ジャンルから探す</span></button>
         <button type="button" id="libraryMode" aria-pressed="false"><strong>ALL ALBUMS</strong><span>全作品から探す</span></button>
       </div>
     </nav>
   </div>
   <nav class="collection-nav" id="collectionNav" aria-label="リストの詳細を選択">
-    <div id="annualPanel">
+    <div id="annualPanel"{{{annual_hidden}}}>
       <section id="mediaPanel" class="nav-panel" tabindex="-1" aria-label="媒体から探す">
         <div class="nav-heading"><h2>媒体を選択</h2><span id="mediaTotal"></span></div>
         <div class="publisher-groups" id="publishers"></div>
@@ -55,7 +55,7 @@
         <div class="collection-buttons library-buttons"><button type="button" id="allLibrary" aria-pressed="false">全作品一覧</button><button type="button" id="consensus" aria-pressed="false">複数媒体選出ランキング</button></div>
       </section>
     </div>
-    <section id="weeklyPanel" class="nav-panel" tabindex="-1" aria-label="毎週の新譜" hidden>
+    <section id="weeklyPanel" class="nav-panel" tabindex="-1" aria-label="毎週の新譜"{{{weekly_hidden}}}>
       <div class="weekly-nav"><label for="weekList">PITCHFORK · NEW MUSIC FRIDAY</label><select id="weekList" aria-label="週次新譜を選択"></select></div>
     </section>
   </nav>
@@ -77,7 +77,7 @@
   </section>
   <section class="albums" id="albums" hidden tabindex="-1" aria-label="アルバム一覧"></section>
   <div class="empty" id="empty" hidden><p>該当するアルバムがありません。</p><button type="button" id="resetFilter">すべて表示</button></div>
-{{{playlists_banner}}}  <footer><p id="footerSourceRow" hidden>Source: <a id="footerSource" href="https://pitchfork.com/story/best-albums-2026/" target="_blank" rel="noopener">Pitchfork – The 50 Best Albums of 2026</a><span id="sourceIndex" hidden> · <a id="sourceIndexLink" target="_blank" rel="noopener noreferrer">掲載順の参照先</a></span></p><p id="footerListNote" hidden></p><details id="siteNotes"><summary>掲載情報・ご利用について</summary><p>ジャンルは作品の主な音楽性による独自分類です。複数のジャンルを横断する作品も、集計上はいずれか一つに分類しています。新譜は確認できた情報から追記しています。作品紹介には、音楽的な特徴を確認できない場合は発売情報を掲載しています。</p><p>非公式のリスニングリスト。ジャケットは各権利者に帰属します。Apple Musicで直接確認できた作品を優先し、未確認作品は公式試聴・販売先とApple Musicの検索を案内します。日本での配信状況はサービス側でご確認ください。</p></details>
+{{{playlists_banner}}}  <footer><p id="footerSourceRow" hidden>Source: <a id="footerSource" href="{{root}}" target="_blank" rel="noopener"></a><span id="sourceIndex" hidden> · <a id="sourceIndexLink" target="_blank" rel="noopener noreferrer">掲載順の参照先</a></span></p><p id="footerListNote" hidden></p><details id="siteNotes"><summary>掲載情報・ご利用について</summary><p>ジャンルは作品の主な音楽性による独自分類です。複数のジャンルを横断する作品も、集計上はいずれか一つに分類しています。新譜は確認できた情報から追記しています。作品紹介には、音楽的な特徴を確認できない場合は発売情報を掲載しています。</p><p>非公式のリスニングリスト。ジャケットは各権利者に帰属します。Apple Musicで直接確認できた作品を優先し、未確認作品は公式試聴・販売先とApple Musicの検索を案内します。日本での配信状況はサービス側でご確認ください。</p></details>
   <details id="recordHelp" tabindex="-1"><summary>記録・バックアップについて</summary><p>視聴済み・評価・お気に入りは作品ごとに現在のブラウザに保存され、複数のリスト間で共通です。共有URLに個人記録は含まれず、別端末への同期はありません。</p><div class="backup"><button type="button" id="export">記録を書き出す</button><label class="file-button">記録を読み込む<input id="import" type="file" accept="application/json,.json"></label></div><p>iPhoneではSafariの共有メニューから「ホーム画面に追加」できます。</p></details></footer>
 </main>
 <div class="list-bar" id="listBar" role="region" aria-label="表示中のリスト" hidden><div class="list-bar-inner">

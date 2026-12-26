@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Report Apple Music album links that no longer open (no AI/API key). Never edits albums.json."""
+"""Report Apple Music album links that no longer open (no AI/API key). Never edits the lists."""
 import argparse
 from datetime import datetime, timedelta, timezone
-import json
 from pathlib import Path
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from enrich_albums import ROOT, Client, direct_id
+from catalog import ROOT, Catalog
+from enrich_albums import Client, direct_id
 
 def collect(data):
     """One entry per distinct Apple Music album link, with every list that uses it."""
@@ -65,7 +65,7 @@ def table(items):
 def report(total, dead, unknown, today):
     lines = ["# Apple Music リンク切れチェック", "", f"最終確認日：{today}　／　確認したリンク：{total}件　／　リンク切れ：{len(dead)}件", ""]
     if dead:
-        lines += ["## リンク切れ", "", "albums.json の `url` を正しいURLに差し替えてください（`id` は変更しない）。", ""] + table(dead) + [""]
+        lines += ["## リンク切れ", "", "`data/lists/` か `data/weekly/` の該当作品の `url` を正しいURLに差し替えてください（`id` は変更しない）。", ""] + table(dead) + [""]
     else:
         lines += ["リンク切れはありません。", ""]
     if unknown:
@@ -74,11 +74,11 @@ def report(total, dead, unknown, today):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--file", type=Path, default=ROOT/"albums.json")
+    p.add_argument("--data", type=Path, default=ROOT/"data", help="Folder with lists/ and weekly/")
     p.add_argument("--report", type=Path, default=ROOT/"link_check.md")
     p.add_argument("--github-output", type=Path, help="Append dead=<count> for the workflow")
     args = p.parse_args()
-    albums = collect(json.loads(args.file.read_text(encoding="utf-8")))
+    albums = collect({"lists": Catalog(args.data).lists})
     dead, unknown = check(albums, Client())
     today = datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d")
     args.report.write_text(report(len(albums), dead, unknown, today), encoding="utf-8")

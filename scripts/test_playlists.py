@@ -22,10 +22,13 @@ class PlaylistPages(unittest.TestCase):
         self.src = Path(tmp.name)
         shutil.copytree(ROOT/"templates", self.src/"templates")
         shutil.copytree(ROOT/"fonts", self.src/"fonts")
-        for name in ("app.js", "style.css", "playlists.css", "playlist.js", "albums.json", "manifest.webmanifest", "icon.png", ".nojekyll"):
+        for name in ("app.js", "style.css", "playlists.css", "playlist.js", "manifest.webmanifest", "icon.png", ".nojekyll"):
             shutil.copy2(ROOT/name, self.src/name)
         (self.src/"data"/"playlists").mkdir(parents=True)
-        shutil.copy2(ROOT/"data"/"site.json", self.src/"data"/"site.json")
+        for name in ("site.json", "works.json"):
+            shutil.copy2(ROOT/"data"/name, self.src/"data"/name)
+        for name in ("lists", "weekly"):
+            shutil.copytree(ROOT/"data"/name, self.src/"data"/name)
         (self.src/"images"/"playlists").mkdir(parents=True)
 
     def add(self, p):

@@ -1,9 +1,21 @@
 "use strict";
 (async()=> {
-const response=await fetch("./albums.json",{cache:"no-cache"});
+// The top page and year pages show annual lists; /new/ shows weekly releases.
+const {page,root,year,years,catalog:catalogURL}=document.body.dataset;
+if(page==="top"){
+ // Links shared before the site had year pages: /?list=guardian and so on.
+ const params=new URLSearchParams(location.search),id=params.get("list")||"";
+ if(id&&id!=="home"||params.get("font-test")==="1"){
+  const suffix=/-(20\d\d)$/.exec(id)?.[1];
+  // Lists without a year in their ID (including genres) are from 2026, whatever year the top page shows.
+  location.replace(root+(id.startsWith("weekly-")?"new":!id?year:years.split(" ").includes(suffix)?suffix:"2026")+"/"+location.search);
+  return;
+ }
+}
+const response=await fetch(catalogURL);
 if(!response.ok)throw Error("アルバムデータの取得に失敗しました");
 const catalog=await response.json();
-if(!Array.isArray(catalog.lists)||!catalog.lists.some(l=>l.id==="overall-2026"))throw Error("albums.json の形式が正しくありません");
+if(!Array.isArray(catalog.lists)||!catalog.lists.length)throw Error("アルバムデータの形式が正しくありません");
 // Both motion treatments are standard; explicit demo modes remain available.
 const motionParam=new URLSearchParams(location.search).get("motion");
 const motionMode=["reveal","guide","both","none"].includes(motionParam)?motionParam:"both";
@@ -11,7 +23,10 @@ const revealEnabled=motionMode==="reveal"||motionMode==="both";
 const guideEnabled=motionMode==="guide"||motionMode==="both";
 if(motionMode)document.body.dataset.motion=motionMode;
 const lists=catalog.lists.slice();
-const overall=lists.find(l=>l.id==="overall-2026");
+// The same rows from lists on other pages: only for artwork and Apple Music links.
+const extra=catalog.extra||[];
+const baseId=l=>l.id.replace(/-20\d\d$/,"");
+const overall=page==="new"?lists.slice().sort((a,b)=>b.id.localeCompare(a.id))[0]:lists.find(l=>baseId(l)==="overall")||lists.find(l=>l.kind==="annual");
 let data=overall.rows, current=overall;
 const editorial=catalog.editorial||{}, media=catalog.media||{};
 // Keep canonical genre keys for grouping, shared URLs, and existing weekly data.
@@ -28,7 +43,7 @@ const genreLabels=Object.freeze({
 const genreLabel=genre=>genreLabels[genre]||genre;
 // Prefer a verified direct Apple Music release for the same stable work ID,
  // including when an older weekly entry still points to an alternative service.
-const appleById=new Map(lists.flatMap(l=>l.rows).filter(a=>a.service==="Apple Music").map(a=>[a.id,a.url]));
+const appleById=new Map([...lists.flatMap(l=>l.rows),...extra].filter(a=>a.service==="Apple Music").map(a=>[a.id,a.url]));
 const preferredListen=a=>{const apple=appleById.get(a.id);return apple&&a.service!=="Apple Music"?{...a,url:apple,service:"Apple Music",alternateUrl:a.url,searchUrl:undefined}:a};
 const metadata=input=>{const a=preferredListen(input);return {...a,genre:editorial[a.id]?.genre||a.genre||"未分類",artistInfo:editorial[a.id]?.artistInfo||a.artistInfo||"",albumInfo:editorial[a.id]?.albumInfo||a.albumInfo||"",noteSource:editorial[a.id]?.sourceUrl||a.noteSource||(a.albumInfo?current.sourceUrl||"":"")}};
 const allRows=(annualOnly=false)=>{const map=new Map();for(const a of lists.filter(l=>!annualOnly||l.kind==="annual").flatMap(l=>l.rows)){const old=map.get(a.id);if(!old||(!old.cover&&a.cover)||(old.service!=="Apple Music"&&a.service==="Apple Music"))map.set(a.id,a)}return [...map.values()].map(metadata)};
@@ -62,7 +77,7 @@ const mediaGroups=[
 const mediaGroupOf=p=>mediaGroups.find(g=>g.members.includes(p))||mediaGroups.at(-1);
 const publicationLabel=l=>genreLabel(l.publisher?l.label.replace(l.publisher+" · ","").replace(l.publisher,"総合"):l.label);
 const genreSourceIds={"ヒップホップ":["rap","complex-rap","hotnewhiphop"],"アンビエント／ドローン":["bandcamp-ambient"],"エレクトロニック":["electronic","resident-advisor"],"ロック／インディー":["rock"],"ポップ":["pop"]};
-let lastMedia=overall.id,lastGenre="",lastLibrary="library",lastWeekly="",lastAnnual=overall.id;
+let lastMedia=overall.id,lastGenre="",lastLibrary="library";
 // The first visit opens the media chooser without preselecting a publication.
 let homeAxis="media";
 const KEY="music-radar-v1";
@@ -108,7 +123,7 @@ function updateCard(card,a){
 // use known artwork URLs from other lists if the primary host fails.
 function artworkIndex(){
  const index=new Map();
- for(const l of lists)for(const row of l.rows){
+ for(const row of [...lists.flatMap(l=>l.rows),...extra]){
   for(const url of [row.cover,row.itunesCover]){if(typeof url!=="string"||!url.startsWith("https://"))continue;
   if(!index.has(row.id))index.set(row.id,new Set());
   index.get(row.id).add(url);}
@@ -286,7 +301,6 @@ function restoreListeningControls(requested){
 function setPressed(id,pressed){$(id).setAttribute("aria-pressed",String(pressed))}
 function renderNav(){
  const isHome=current.kind==="home",isWeekly=current.kind==="weekly",isGenre=current.kind==="genre",isLibrary=["library","consensus"].includes(current.kind),isMedia=current.kind==="annual";
- setPressed("annualMode",!isWeekly);setPressed("weeklyMode",isWeekly);
  $("annualPanel").hidden=isWeekly;$("annualAxis").hidden=false;$("weeklyPanel").hidden=!isWeekly;
  const showMedia=isMedia||isHome&&homeAxis==="media",showGenre=isGenre||isHome&&homeAxis==="genre";
  setPressed("mediaMode",showMedia);setPressed("genreMode",showGenre);setPressed("libraryMode",isLibrary);
@@ -329,7 +343,7 @@ function renderNav(){
   }
   return [section];
  }));
- const related=isGenre?(genreSourceIds[current.label]||[]).map(id=>lists.find(l=>l.id===id)).filter(Boolean):[];
+ const related=isGenre?(genreSourceIds[current.label]||[]).map(id=>annualLists().find(l=>baseId(l)===id)).filter(Boolean):[];
  $("genreSourcePanel").hidden=!related.length;
  $("genreSourceLists").replaceChildren(...related.map(l=>navButton(publisherOf(l)+" · "+(l.publisher&&l.label===l.publisher?"年間ベスト":publicationLabel(l)),false,()=>selectList(l.id),l.rows.length)));
  const weeks=weeklyLists();
@@ -346,29 +360,39 @@ function setHomeVisibility(isHome){
 function showHome(){
  current={id:"home",kind:"home",rows:[],sourceUrl:""};data=[];
  document.body.dataset.mediaTheme="neutral";$("hero").dataset.mediaTheme="neutral";
- $("heroContext").textContent="ANNUAL 2026";
- $("heroTitle").textContent="Best Albums of 2026";
+ $("heroContext").textContent="ANNUAL "+year;
+ $("heroTitle").textContent="Best Albums of "+year;
  $("heroSubtitle").textContent="音楽メディアが選んだ年間ベストを、媒体・ジャンルから探す。";
  $("heroDescription").textContent=new Set(annualLists().map(publisherOf)).size+"媒体 · "+annualRows().length+"作品";
  for(const id of ["listSource","mediaDescription","listNote","footerSourceRow","footerListNote","sourceIndex"])$(id).hidden=true;
  setHomeVisibility(true);renderNav();queueMobileNav();
 }
+// Lists live on the year pages and /new/. Going there is a normal page visit, so Back works.
+let leaving="",booting=true;
+function leave(path,id,panel){
+ const u=new URL(root+path,location.href);if(id)u.searchParams.set("list",id);
+ leaving=u.href;if(panel)u.hash=panel;
+ if(booting)location.replace(u);else location.href=u;
+}
+window.addEventListener("pageshow",ev=>{if(ev.persisted)leaving=""});
 function selectList(id,updateURL=true,preserveSort=false){
- if(!id||id==="home"){showHome();return;}
+ if((!id||id==="home")&&page!=="new"){showHome();return;}
+ const weekly=page==="new"&&(!id||id==="home")||id.startsWith("weekly-");
+ if(weekly!==(page==="new")||page==="top"){leave(weekly?"new/":year+"/",id);return;}
  setHomeVisibility(false);
  const genre=id.startsWith("genre:")?id.slice(6):null, group=genre&&genreGroups().find(([g])=>g===genre);
- current=group?{id,kind:"genre",label:genre,title:genre,sourceUrl:"",note:"同じ作品・同じ媒体は重複カウントせず、年間リストでの選出媒体数順。週次リストは集計対象外です。",rows:rankRows(group[1])}:id==="library"?{id:"library",kind:"library",label:"全作品一覧",title:"年間ベスト・毎週の新譜",sourceUrl:"",note:"年間ベストの選出媒体数が多い作品を先に表示します。週次のみの作品は選出数に含めません。",rows:libraryRows()}:id==="consensus"?{id:"consensus",kind:"consensus",label:"複数媒体選出ランキング",title:"2026 Cross-media picks",sourceUrl:"",note:"年間ベストで2媒体以上に選ばれた作品を掲載媒体数順に表示。ジャンル別リストを含め、同一媒体は1回のみ集計します。週次の新譜リストは集計対象外です。",rows:consensusRows()}:lists.find(l=>l.id===id)||overall;
+ current=group?{id,kind:"genre",label:genre,title:genre,sourceUrl:"",note:"同じ作品・同じ媒体は重複カウントせず、年間リストでの選出媒体数順。週次リストは集計対象外です。",rows:rankRows(group[1])}:id==="library"?{id:"library",kind:"library",label:"全作品一覧",title:"年間ベスト・毎週の新譜",sourceUrl:"",note:"年間ベストの選出媒体数が多い作品を先に表示します。週次のみの作品は選出数に含めません。",rows:libraryRows()}:id==="consensus"?{id:"consensus",kind:"consensus",label:"複数媒体選出ランキング",title:year+" Cross-media picks",sourceUrl:"",note:"年間ベストで2媒体以上に選ばれた作品を掲載媒体数順に表示。ジャンル別リストを含め、同一媒体は1回のみ集計します。週次の新譜リストは集計対象外です。",rows:consensusRows()}:lists.find(l=>l.id===id)||overall;
  const isWeekly=current.kind==="weekly",isGenre=current.kind==="genre",isLibrary=["library","consensus"].includes(current.kind),isMedia=current.kind==="annual";
- if(isWeekly)lastWeekly=current.id;else{lastAnnual=current.id;if(isMedia)lastMedia=current.id;else if(isGenre)lastGenre=current.id;else if(isLibrary)lastLibrary=current.id;}
+ if(isMedia)lastMedia=current.id;else if(isGenre)lastGenre=current.id;else if(isLibrary)lastLibrary=current.id;
  data=(isWeekly||current.ranked===false?rankRows(current.rows):current.rows).map(metadata);
  const publisher=publisherOf(current);
  const mediaGroup=(isMedia||isWeekly)?mediaGroupOf(publisher):null;
  const theme=mediaGroup?.id||"neutral";
  document.body.dataset.mediaTheme=theme;
  $("hero").dataset.mediaTheme=theme;
- $("heroContext").textContent=isWeekly?"WEEKLY / NEW MUSIC FRIDAY":"ANNUAL 2026 / "+(isGenre?"BY GENRE":isLibrary?"ALL ALBUMS":mediaGroup.label);
+ $("heroContext").textContent=isWeekly?"WEEKLY / NEW MUSIC FRIDAY":"ANNUAL "+year+" / "+(isGenre?"BY GENRE":isLibrary?"ALL ALBUMS":mediaGroup.label);
  $("heroTitle").textContent=isMedia||isWeekly?publisher:isGenre?genreLabel(current.label):current.kind==="consensus"?"MEDIA PICKS":"ALL ALBUMS";
- $("heroSubtitle").textContent=isGenre?"2026 Best Albums · Across Publications":current.title;
+ $("heroSubtitle").textContent=isGenre?year+" Best Albums · Across Publications":current.title;
  $("heroDescription").textContent=(isMedia&&forPublisher(publisher).length>1?publicationLabel(current)+" · ":"")+data.length+"作品";
  // Selected publication traits stay with the sticky hero, without duplication below buttons.
  $("mediaDescription").textContent=isMedia||isWeekly?media[publisher]||"":"";
@@ -380,8 +404,7 @@ function selectList(id,updateURL=true,preserveSort=false){
  const sourceNote=$("footerListNote");
  if(sourceNote){
   // Ordinary list-order information is apparent in the sort control or source link.
-  const exceptional=isMedia&&["resident-advisor","boomkat","complex-rap"].includes(current.id);
-  sourceNote.textContent=exceptional||!isMedia?current.note||"":"";
+  sourceNote.textContent=current.showNote||!isMedia?current.note||"":"";
   sourceNote.hidden=!sourceNote.textContent;
  }
  $("activeList").textContent=isMedia?(publisher+(forPublisher(publisher).length>1?" · "+publicationLabel(current):"")):isWeekly?publisher+" · "+current.label:isGenre?genreLabel(current.label):current.label;
@@ -398,7 +421,8 @@ const mobileViewport=matchMedia("(max-width: 760px)"),mobileMenu=$("mobileMenu")
 const LIST_BAR_SPACE=44;
 const scrollBehavior=()=>matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
 function jumpToAlbums(){
- if(current.kind==="home")selectList(lastLibrary);
+ if(!leaving&&current.kind==="home")selectList(lastLibrary);
+ if(leaving){location.href=leaving+"#albums";return;}
  const controls=$("albumControls"),albums=$("albums");
  // Desktop keeps its sticky filters; on mobile jump directly to the first artwork.
  (mobileViewport.matches?albums:controls).focus({preventScroll:true});
@@ -406,6 +430,7 @@ function jumpToAlbums(){
  window.scrollTo({top:Math.max(0,top),behavior:scrollBehavior()});
 }
 function jumpToPanel(id){
+ if(leaving){location.href=leaving+"#"+id;return;}
  const target=$(id);if(!target||target.hidden)return;target.focus({preventScroll:true});
  // The sticky hero is confined to this region; avoid placing chooser content behind it.
  const offset=$("browseRegion").contains(target)?$("browseHeading").getBoundingClientRect().height+8:id==="albumControls"?8:LIST_BAR_SPACE+8;
@@ -433,6 +458,7 @@ function updateMobileNav(){
 }
 function queueMobileNav(){if(!mobileNavFrame)mobileNavFrame=requestAnimationFrame(updateMobileNav)}
 function openBrowseAxis(axis,fromDock=false){
+ if(page==="new"){leave(year+"/",axis==="library"?"library":"",axis+"Panel");return;}
  // On the landing page, the tabs expose choices rather than guessing a list.
  if(current.kind==="home"&&(axis==="media"||axis==="genre")){
   homeAxis=axis;renderNav();queueMobileNav();
@@ -457,7 +483,7 @@ mobileMenu.addEventListener("close",()=>{setMenuExpanded(false);queueMobileNav()
 mobileMenu.addEventListener("click",ev=>{if(ev.target===mobileMenu){const r=mobileMenu.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)closeMobileMenu()}});
 mobileMenu.addEventListener("click",ev=>{const b=ev.target.closest("[data-mobile-action]");if(!b)return;const action=b.dataset.mobileAction;closeMobileMenu();
  if(action==="filters"){if(current.kind==="home")selectList(lastLibrary);jumpToPanel("albumControls")}
- else if(action==="weekly"){$("weeklyMode").click();jumpToPanel("weeklyPanel")}
+ else if(action==="weekly"){if(page==="new")jumpToPanel("weeklyPanel");else leave("new/")}
  else if(action==="genre")openBrowseAxis("genre",true);
  else if(action==="library"){selectList("library");jumpToPanel("libraryPanel")}
  else if(action==="consensus"){selectList("consensus");jumpToAlbums()}
@@ -474,8 +500,6 @@ if(typeof ResizeObserver==="function"){
  new ResizeObserver(queueMobileNav).observe($("browseRegion"));
 }
 $("weekList").addEventListener("change",ev=>selectList(ev.target.value));
-$("annualMode").addEventListener("click",()=>{if(current.kind==="weekly")selectList(lastAnnual)});
-$("weeklyMode").addEventListener("click",()=>{if(current.kind!=="weekly"){const week=lastWeekly||weeklyLists()[0]?.id;if(week)selectList(week)}});
 $("mediaMode").addEventListener("click",()=>openBrowseAxis("media"));
 $("genreMode").addEventListener("click",()=>openBrowseAxis("genre"));
 $("libraryMode").addEventListener("click",()=>openBrowseAxis("library"));
@@ -492,8 +516,17 @@ if(initialParams.get("font-test")==="1"){
 }
 const requested=initialParams.get("list")||(initialParams.get("font-test")==="1"?overall.id:"home");
 const returning=restoreListeningControls(requested);
+const panel=location.hash.slice(1);
+if(requested==="home"&&panel==="genrePanel")homeAxis="genre";
 selectList(requested,false,returning);
+booting=false;
+if(leaving)return;
 if(returning)queueListeningRestore();
+else if(["albums","albumControls","mediaPanel","genrePanel","libraryPanel","recordHelp"].includes(panel)){
+ // Arriving from a menu on another page: go straight to the part that was chosen.
+ history.replaceState(history.state,"",location.pathname+location.search);
+ requestAnimationFrame(()=>panel==="albums"?jumpToAlbums():jumpToPanel(panel));
+}
 })().catch(err=>{
  console.error(err);
  const notice=document.createElement("p");

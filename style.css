@@ -339,9 +339,9 @@ body[data-view="home"] footer{margin-top:24px}
 /* Browse before tracking: the time period is a quiet header control. */
 .header-actions{display:flex;align-items:center;gap:12px;margin-left:auto;flex:none}
 .header-period{display:flex;align-items:center;gap:3px;border:1px solid #424a42;border-radius:7px;background:#1c211c;padding:3px}
-.header-period button{min-width:50px;padding:5px 10px;border:0;border-radius:4px;background:transparent;color:#b7bfb5;font-size:.8125rem;font-weight:600;line-height:1.5}
-.header-period button[aria-pressed=true]{background:#303930;color:#eff5ec;box-shadow:inset 0 -2px var(--media-accent)}
-.header-period button[aria-pressed=false]:hover,.header-period button[aria-pressed=false]:focus-visible{background:#3b4738;color:var(--media-accent)}
+.header-period a{min-width:50px;text-align:center;text-decoration:none;padding:5px 10px;border:0;border-radius:4px;background:transparent;color:#b7bfb5;font-size:.8125rem;font-weight:600;line-height:1.5}
+.header-period a[aria-current]{background:#303930;color:#eff5ec;box-shadow:inset 0 -2px var(--media-accent)}
+.header-period a:not([aria-current]):hover,.header-period a:not([aria-current]):focus-visible{background:#3b4738;color:var(--media-accent)}
 .header-menu-button{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #454d44;border-radius:7px;background:transparent;color:#d7ded4;font-size:.8125rem}
 .header-menu-button:hover,.header-menu-button[aria-expanded=true]{background:#303830;color:var(--media-accent);border-color:var(--media-accent)}
 .header-menu-icon{display:block;width:16px;height:14px;background:linear-gradient(currentColor,currentColor) center 1px/16px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center 6px/16px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center 11px/16px 1.5px no-repeat}
@@ -381,7 +381,7 @@ body[data-view="home"] .nav-axis button{min-height:61px}
  .top-inner{height:54px;gap:8px}
  .header-actions{gap:6px}
  .header-period{gap:2px;padding:2px}
- .header-period button{min-width:44px;padding:5px 6px;font-size:.75rem;line-height:1.4}
+ .header-period a{min-width:44px;padding:5px 6px;font-size:.75rem;line-height:1.4}
  .header-menu-button{display:none}
  .browse-region .hero,.browse-region .hero:has(>.media-description:not([hidden])){grid-template-columns:1fr;gap:5px;padding:12px 13px}
  .browse-region .hero>.media-description{border:0;padding:0;font-size:.75rem!important;line-height:1.5;color:#bdc9b8!important}
@@ -395,7 +395,7 @@ body[data-view="home"] .nav-axis button{min-height:61px}
  body[data-view="home"] .nav-axis button{min-height:55px}
  .mobile-menu[open]{inset:auto auto calc(76px + env(safe-area-inset-bottom,0px)) 50%;transform:translateX(-50%);width:min(440px,calc(100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));max-height:calc(100dvh - 110px - env(safe-area-inset-bottom,0px));border-radius:18px}
 }
-@media(max-width:350px){.header-period button{min-width:38px;padding-inline:4px}.top-inner .brand{font-size:.875rem;gap:5px}.top-inner .brand img{width:26px;height:26px}}
+@media(max-width:350px){.header-period a{min-width:38px;padding-inline:4px}.top-inner .brand{font-size:.875rem;gap:5px}.top-inner .brand img{width:26px;height:26px}}
 
 /* Unified sticky cover and browsing routes, released at the end of the chooser. */
 .browse-heading{
@@ -565,3 +565,7 @@ body[data-view="home"] .section-banner{display:flex;align-items:center;justify-c
 .section-banner:hover{border-color:var(--green);text-decoration:none}
 .mobile-menu-links a{display:block;min-height:44px;padding:10px 13px;background:#252d24;color:#eff4eb;border:1px solid #3a4538;border-radius:6px;font-size:.875rem;font-weight:500;line-height:1.6}
 .mobile-menu-links a:hover,.mobile-menu-links a:focus-visible{border-color:var(--media-accent);color:var(--media-accent);text-decoration:none}
+/* Shown once there is more than one year. */
+.year-nav{display:flex;gap:6px;padding-block:12px}
+.year-nav a{padding:6px 12px;border:1px solid var(--border);border-radius:7px;color:var(--muted);font-size:.8125rem;font-weight:600}
+.year-nav .current{border-color:var(--green);color:var(--ink)}

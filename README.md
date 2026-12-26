@@ -12,22 +12,25 @@
 4. Actions → Update metadata and deploy MUSIC RADAR → Run workflow を実行します。初回は許可設定が必要な場合があります。リポジトリ設定で Actions の書き込み権限が許可されていることを確認してください。
 5. 更新・デプロイが完了すると公開URL（例: https://ユーザー名.github.io/music-radar/）で閲覧できます。
 
-以後、mainの albums.json を更新しpushすると、自動でメタデータを取得し、結果をコミットした上でPagesへデプロイします。ブランチ保護などでbotのpushが禁止されている場合はローカル取得方式を使用してください。同時編集時は最新mainを取得してから更新してください。
+以後、mainの `data/lists/` か `data/weekly/` を更新しpushすると、自動でメタデータを取得し、結果をコミットした上でPagesへデプロイします。ブランチ保護などでbotのpushが禁止されている場合はローカル取得方式を使用してください。同時編集時は最新mainを取得してから更新してください。
 
 公開ページは `scripts/build.py` が生成します。生成先の `_site/` はリポジトリに含めません。Settings → Pages の「Deploy from a branch」では表示できないため、必ず **GitHub Actions** を選んでください。
 
-Appleへの検索は、albums.json か enrich_albums.py を変更したときと手動実行のときだけ行います。
+Appleへの検索は、`data/lists/`、`data/weekly/`、`enrich_albums.py`、`catalog.py` のいずれかを変更したときと手動実行のときだけ行います。
 
 ## ファイル構成
 
-- `templates/`：ページのひな形（`base.html` が全ページ共通、`home.html` と `home_header.html` がトップページ）
-- `data/site.json`：サイト名、公開URL、説明文、ページタイトルに出す年間ベストの年
+- `templates/`：ページのひな形（`base.html` が全ページ共通、`albums.html` と `albums_header.html` がトップ・年別・新譜のページ）
+- `data/site.json`：サイト名、公開URL、説明文、媒体の説明、トップに出す年間ベストの年（`annualYear`）
+- `data/lists/2026.json`：年間ベスト（年ごとに1ファイル。`/2026/` に表示）
+- `data/weekly/2026.json`：毎週の新譜（年ごとに1ファイル。全年分を `/new/` に表示）
+- `data/works.json`：作品ごとのジャンルと紹介文（全年共通）
 - `scripts/build.py`：ひな形とデータから公開ページと `sitemap.xml` を `_site/` に生成
 - `data/playlists/`、`images/playlists/`：個人プレイリストの曲順とジャケット
 - `scripts/import_playlist.py`：Apple Musicの公開プレイリストから曲順の下書きを作成
 - `style.css`：既存デザイン（`playlists.css` と `playlist.js` はプレイリストのページ用）
 - `app.js`：検索・絞り込み・評価などの画面ロジック
-- `albums.json`：媒体別・週別リスト、作品、媒体概要、作品紹介・ジャンル
+- `scripts/catalog.py`：年ごとのリストの読み書きと、IDや年の誤りの検出
 - `scripts/enrich_albums.py`：iTunes Search APIによる補完
 - `unmatched.csv`：ジャケットかApple Music直接リンクが不足している作品（1作品1行）
 - `fonts/`：既存フォントとライセンス
@@ -35,7 +38,7 @@ Appleへの検索は、albums.json か enrich_albums.py を変更したときと
 
 ## アルバムを追加する
 
-albums.json の `lists` 内で対象リストの `rows` に最小限の情報を追加する。既存の作品を追加する場合は、できるだけ既存のidを使ってください。
+`data/lists/年.json` の `lists` 内で対象リストの `rows` に最小限の情報を追加する。既存の作品を追加する場合は、できるだけ既存のidを使ってください。
 
 ```json
 {
@@ -48,8 +51,32 @@ albums.json の `lists` 内で対象リストの `rows` に最小限の情報を
 - rankは媒体内順位。省略時は行順から付与。
 - 新規作品は安定したIDが生成されます。後から検索に成功しても変わりません。同じIDの作品は評価やジャケット情報を共有します。
 - `genre`、`artistInfo`、`albumInfo`、`cover`、`url`、`service` は手動でも設定できます。
-- 新譜は既存weeklyリストの形式（kind: weekly、id: weekly-YYYY-MM-DD、label、title、sourceUrl、rows）に沿って追加します。
+- 新譜は `data/weekly/年.json` に、既存リストの形式（kind: weekly、id: weekly-YYYY-MM-DD、label、title、sourceUrl、rows）に沿って追加します。
 - 年間リストの媒体情報や作品紹介に必要なメタデータは、現行の構造を維持してください。
+
+## 新しい年を追加する
+
+1. `data/lists/2027.json` を作ります。リストのIDは `guardian-2027` のように、必ず最後に年を付けます。Pitchforkの総合は `overall-2027`、ジャンル別は `rap-2027` などとします。
+
+   ```json
+   {
+     "year": 2027,
+     "lists": [
+       {
+         "id": "guardian-2027", "label": "The Guardian", "publisher": "The Guardian", "kind": "annual",
+         "title": "The 50 Best Albums of 2027", "sourceUrl": "https://…", "ranked": true, "note": "",
+         "rows": [{ "artist": "Artist Name", "album": "Album Title", "rank": 1 }]
+       }
+     ]
+   }
+   ```
+
+2. `python3 scripts/enrich_albums.py --offline` で作品IDを付け、`python3 scripts/build.py` で生成します。`/2027/` と、年を切り替えるリンクが自動でできます。ジャンルと紹介文は `data/works.json` に作品IDごとに書きます。
+3. トップを2027年に切り替えるときは、`data/site.json` の `annualYear` を `2027` にします。変えるまでトップは2026年のままです。
+
+- ジャンル別と複数媒体選出の集計は年ごとに分かれます。視聴記録は作品ごとなので、年をまたいで共通です。
+- 補足（`note`）をページ下部に表示するリストには `"showNote": true` を付けます。
+- `/?list=guardian` のような以前の共有URLは、`/2026/` か `/new/` の同じリストへ自動で移動します。2026年のリストのIDは変えないでください。
 
 ## プレイリストを追加する
 
@@ -110,8 +137,8 @@ python3 scripts/enrich_albums.py --offline
 
 ## Apple Musicのリンク切れチェック（月1回・自動）
 
-毎月1日に `.github/workflows/check-links.yml` が全Apple Musicリンクを確認し、結果を `link_check.md` に保存します。リンク切れがあるとIssueを作成して知らせます。albums.json は自動変更しません。
-正しいURLが分かったら、albums.json の該当作品の `url` を差し替えてください（`id` は視聴記録との紐づけに使うため変更しない）。
+毎月1日に `.github/workflows/check-links.yml` が全Apple Musicリンクを確認し、結果を `link_check.md` に保存します。リンク切れがあるとIssueを作成して知らせます。リストのデータは自動変更しません。
+正しいURLが分かったら、`data/lists/` か `data/weekly/` の該当作品の `url` を差し替えてください（`id` は視聴記録との紐づけに使うため変更しない）。
 
 手動実行：Actions → Check Apple Music links → Run workflow。ローカルでは次のコマンドです。
 
@@ -131,7 +158,7 @@ python3 -m http.server 8000 -d _site
 ## 移行で変わること
 
 - 既存の年間・週間リスト、媒体別、ジャンル別、全作品・複数媒体選出ランキング、検索・ソート・視聴済み・お気に入り・評価・進捗、共有URL・記録のJSON入出力、モバイルナビを維持します。
-- Cloudflare Worker/D1の動的週次登録APIとChatGPTへの専用連携（MCP）は静的GitHub Pagesへ移せません。代わりに albums.json の編集＋Python/GitHub Actionsでデータを更新します。
+- Cloudflare Worker/D1の動的週次登録APIとChatGPTへの専用連携（MCP）は静的GitHub Pagesへ移せません。代わりに `data/` のJSONの編集＋Python/GitHub Actionsでデータを更新します。
 - 視聴記録はブラウザのlocalStorage（キー：`music-radar-v1`）に保存します。サイト構造の改修時に新しく始めたため、それ以前の記録は自動では引き継ぎません。別端末への自動同期はありません。
 - ジャケット画像の表示は各提供元の応答に依存します。
 - 見た目は旧サイト（ALBUM EXPLORER）を維持し、サイト名はMUSIC RADARに統一しています。「記録を書き出す」で保存した現行形式（version 2）のJSONは読み込めます。

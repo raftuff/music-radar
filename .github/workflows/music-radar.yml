@@ -3,7 +3,6 @@ on:
   push:
     branches: [main]
     paths:
-      - 'albums.json'
       - 'templates/**'
       - 'data/**'
       - 'images/**'
@@ -49,7 +48,7 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           # Page-only changes skip the Apple search. Run it whenever in doubt.
-          if [ "$EVENT" = "push" ] && git diff --quiet "$BEFORE" HEAD -- albums.json scripts/enrich_albums.py; then
+          if [ "$EVENT" = "push" ] && git diff --quiet "$BEFORE" HEAD -- data/lists data/weekly scripts/enrich_albums.py scripts/catalog.py; then
             echo "albums=false" >> "$GITHUB_OUTPUT"
           else
             echo "albums=true" >> "$GITHUB_OUTPUT"
@@ -71,7 +70,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add albums.json unmatched.csv
+          git add data/lists data/weekly unmatched.csv
           if ! git diff --cached --quiet; then
             git commit -m "Update album artwork and Apple Music links"
             # Someone may have pushed while metadata was being fetched.

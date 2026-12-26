@@ -1,7 +1,7 @@
   <div class="header-actions">
-    <div class="header-period" role="group" aria-label="情報の種類">
-      <button type="button" id="annualMode" aria-label="年間ベスト" aria-pressed="true">年間</button>
-      <button type="button" id="weeklyMode" aria-label="毎週の新譜" aria-pressed="false">新譜</button>
-    </div>
+    <nav class="header-period" aria-label="情報の種類">
+      <a href="{{root}}{{year}}/" aria-label="年間ベスト"{{{annual_current}}}>年間</a>
+      <a href="{{root}}new/" aria-label="毎週の新譜"{{{weekly_current}}}>新譜</a>
+    </nav>
     <button type="button" class="header-menu-button" id="headerMenuButton" aria-label="メニュー" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobileMenu"><span class="header-menu-icon" aria-hidden="true"></span><span>メニュー</span></button>
   </div>
