@@ -115,6 +115,7 @@ class AlbumPages:
         weekly = sorted(self.catalog.of("weekly"), key=lambda l: l["id"], reverse=True)
         if weekly:
             self.new_releases(weekly)
+        self.about()
 
     def year_data(self, year):
         lists, weekly = self.catalog.of("annual", year), self.catalog.of("weekly", year)
@@ -229,10 +230,32 @@ class AlbumPages:
             library=self.link(f"{base}albums/", "全作品一覧", kind == "list" and path.endswith("/albums/")) + (self.link(f"{base}consensus/", "複数媒体選出ランキング", path.endswith("/consensus/")) if has_consensus else ""),
             weeks=weeks, list_hidden=hidden(is_list), active_list=active, count=len(rows), cards=self.cards(rows, mark), data=data,
             consensus_menu=f'    <a href="{base}consensus/">複数媒体選出ランキング</a>\n' if has_consensus else "",
-            annual_current="" if is_new else ' aria-current="true"', weekly_current=' aria-current="true"' if is_new else "",
+            section="new" if is_new else "annual",
             year_nav=self.year_nav(root, year) if not is_new else "",
-            playlists_banner=self.site.template("home_playlists_banner.html", root=root) if self.playlists else "",
+            playlists_banner=self.playlists_banner(kind, root),
             playlists_menu=f'    <a href="{root}playlists/">プレイリスト</a>\n' if self.playlists else "", **values)
+
+    def playlists_banner(self, kind, root):
+        """Covers of the newest playlists on the top page, a plain link on the year pages."""
+        if not self.playlists or kind not in ("top", "year"):
+            return ""
+        if kind == "year":
+            return self.site.template("home_playlists_banner.html", root=root)
+        return self.site.template("home_playlists.html", root=root, covers="".join(
+            self.site.template("home_playlist_cover.html", root=root, id=p["id"], title=p["title"], cover=self.site.cover(p, "-600")).strip() for p in self.playlists[:4]))
+
+    def about(self):
+        def items(lists):
+            return "".join(f'<li>{html.escape(publisher(l))}：<a href="{html.escape(l["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{html.escape(l["title"])}</a></li>' for l in lists)
+        sources = "".join(f'    <details{" open" if y == self.shown else ""}><summary>{y}年の年間ベスト</summary><ul>{items(self.data[y]["lists"])}</ul></details>\n' for y in self.years)
+        weekly = "、".join(dict.fromkeys(publisher(l) for l in self.catalog.of("weekly")))
+        if weekly:
+            sources += f"    <p>毎週の新譜は、{html.escape(weekly)}の新譜紹介をもとにしています。</p>\n"
+        contact = self.site.contact
+        self.site.page("about/", "about.html", page_title=f"{self.site.about_label}｜{self.config['name']}", view="about", header_actions="section_header.html",
+            description="MUSIC RADARの目的、年間ベストと新譜の参照元、ジャンル分類の考え方、視聴記録の保存について。",
+            playlists_text="    <p>運営者が年ごとに選んだ楽曲プレイリストも公開しています。</p>\n" if self.playlists else "", sources=sources,
+            contact=f'\n  <section id="contact"><h2>お問い合わせ</h2>\n    <p>掲載内容の誤りやご連絡は、<a href="{html.escape(contact)}" target="_blank" rel="noopener noreferrer">お問い合わせフォーム</a>からお願いします。</p>\n  </section>\n' if contact else "")
 
     def year_nav(self, root, year):
         if len(self.years) < 2:
@@ -254,12 +277,13 @@ class AlbumPages:
         self.home(f"{year}/", year, data["moved"], page_title=f"{year}年 年間ベストアルバム｜{name}",
             description=f"{media}の音楽メディアが選んだ{year}年の年間ベストアルバムを、媒体・ジャンル・複数媒体の選出数から探す。")
 
+        trail = [(f"{year}年 年間ベストアルバム", f"{year}/")]
         for l in data["lists"]:
             rows, who, several = self.works.rows(l), publisher(l), len(self.of_publisher(year, publisher(l))) > 1
             part, group = self.publication(l), self.group(who)
             full = who if part == "Overall" else f"{who} {part}"
             numbered = l.get("ranked") is not False
-            self.page(f"{year}/{list_slug(l)}/", kind="list", year=year, context=f"ANNUAL {year} / {group['label']}", heading=who, subtitle=l["title"],
+            self.page(f"{year}/{list_slug(l)}/", trail=trail, kind="list", year=year, context=f"ANNUAL {year} / {group['label']}", heading=who, subtitle=l["title"],
                 summary=(f"{part} · " if several else "") + f"{len(rows)}作品", theme=group["id"], source=l, media_text=self.config["media"].get(who, ""),
                 note=l.get("note", "") if l.get("showNote") else "", active=who + (f" · {part}" if several else ""), current=l,
                 rows=rows, mark=lambda r: f"{r['rank']}位" if numbered else "",
@@ -268,7 +292,7 @@ class AlbumPages:
                 description=f"{who}が選んだ{year}年の年間ベスト「{l['title']}」の{len(rows)}作品。{examples(rows)}など、ジャケットから探してApple Musicで聴く。")
 
         def combined(slug, ident, kind, axis, heading, subtitle, active, note, rows, **values):
-            self.page(f"{year}/{slug}", kind="list", year=year, axis=axis, context=f"ANNUAL {year} / {'BY GENRE' if axis == 'genre' else 'ALL ALBUMS'}",
+            self.page(f"{year}/{slug}", trail=trail, kind="list", year=year, axis=axis, context=f"ANNUAL {year} / {'BY GENRE' if axis == 'genre' else 'ALL ALBUMS'}",
                 heading=heading, subtitle=subtitle, summary=f"{len(rows)}作品", note=note, active=active, rows=rows,
                 mark=lambda r: f"{r['publicationCount']}媒体" if r.get("publicationCount") else "",
                 data=script_json("albumData", {"lists":[{"id":ident, "kind":kind, "rows":rows}]}), **values)
@@ -276,9 +300,9 @@ class AlbumPages:
         for g, rows in data["genres"].items():
             label, rows = self.genres[g]["label"], ranked(rows)
             combined(self.genre_path(g), f"genre:{g}", "genre", "genre", label, f"{year} Best Albums · Across Publications", label,
-                "同じ作品・同じ媒体は重複カウントせず、年間リストでの選出媒体数順。週次リストは集計対象外です。", rows, genre=g, indexed=len(rows) >= MIN_INDEXED,
+                "作品の選出は各媒体、ジャンルの分類はMUSIC RADAR独自です。同じ作品・同じ媒体は重複カウントせず、年間リストでの選出媒体数順。週次リストは集計対象外です。", rows, genre=g, indexed=len(rows) >= MIN_INDEXED,
                 page_title=f"{label}（{g}）{year}年 年間ベストアルバム {len(rows)}作品｜{name}" if label != g else f"{label} {year}年 年間ベストアルバム {len(rows)}作品｜{name}",
-                description=f"{media}の音楽メディアが選んだ{year}年の年間ベストから、{g}の{len(rows)}作品を選出媒体数の多い順に掲載。{examples(rows, count)}など。")
+                description=f"{media}の音楽メディアが選んだ{year}年の年間ベストから、{g}の{len(rows)}作品を選出媒体数の多い順に掲載。{examples(rows, count)}など。ジャンル分類はMUSIC RADAR独自。")
         rows = data["consensus"]
         if rows:
             combined("consensus/", "consensus", "consensus", "library", "MEDIA PICKS", f"{year} Cross-media picks", "複数媒体選出ランキング",

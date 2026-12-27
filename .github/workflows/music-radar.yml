@@ -12,6 +12,7 @@ on:
       - 'style.css'
       - 'fonts/**'
       - 'icon.png'
+      - 'share.png'
       - 'manifest.webmanifest'
       - 'scripts/**'
       - '.github/workflows/music-radar.yml'

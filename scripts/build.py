@@ -14,7 +14,7 @@ from xml.sax.saxutils import escape
 from albums import AlbumPages
 from catalog import ROOT
 # Files copied as they are. Anything else in the repository is never published.
-ASSETS = ["app.js", "style.css", "playlists.css", "playlist.js", "manifest.webmanifest", "icon.png", ".nojekyll", "fonts"]
+ASSETS = ["share.png", "app.js", "style.css", "playlists.css", "playlist.js", "manifest.webmanifest", "icon.png", ".nojekyll", "fonts"]
 PLACEHOLDER = re.compile(r"\{\{\{(\w+)\}\}\}|\{\{(\w+)\}\}")
 
 def render(template, values):
@@ -33,6 +33,11 @@ class Site:
         self.config = json.loads((source/"data"/"site.json").read_text(encoding="utf-8"))
         if not re.fullmatch(r"https://[^?#]+/", self.config["url"]):
             raise ValueError("data/site.json: url must start with https:// and end with /")
+        self.contact = self.config["contactUrl"]
+        if self.contact and not self.contact.startswith("https://"):
+            raise ValueError("data/site.json: contactUrl must start with https://, or be empty")
+        self.about_label = "About・お問い合わせ" if self.contact else "About"
+        self.has_playlists = False
         self.paths, self.indexed = [], []
 
     def template(self, name, **values):
@@ -41,22 +46,31 @@ class Site:
     def script(self, name, root):
         return f'<script defer src="{root}{name}?v={version(self.source/name)}"></script>\n'
 
-    def page(self, path, template, *, page_title, description, view, theme_color="#101210", header_actions="", styles=(), scripts=(), image="", og_type="website", body="", media_theme="neutral", indexed=True, **values):
-        """Write one page. path is "" for the top page, or e.g. "playlists/2023/"."""
+    def page(self, path, template, *, page_title, description, view, theme_color="#101210", header_actions="", styles=(), scripts=(), image="", og_type="website", body="", media_theme="neutral", indexed=True, section="", trail=(), **values):
+        """Write one page. path is "" for the top page, or e.g. "playlists/2023/".
+
+        section marks the current header link (annual, new or playlists). trail lists the pages above as (name, path)."""
         if path and not re.fullmatch(r"(?:[^/\\?#\s]+/)+", path) or ".." in path.split("/"):
             raise ValueError(f"Invalid page path: {path!r}")
         if path in self.paths:
             raise ValueError(f"Duplicate page path: {path!r}")
         root = "../" * path.count("/") or "./"
-        common = {"root": root, "site_name": self.config["name"]}
+        common = {"root": root, "site_name": self.config["name"], "home_year": self.config["annualYear"], "about_label": self.about_label}
+        current = lambda name, value: f' aria-current="{value}"' if section == name else ""
+        # A list inside a section is not the section's own page, so it is marked "true" rather than "page".
+        header_nav = self.template("header_nav.html", **common, nav_class="header-period" if header_actions == "albums_header.html" else "section-links",
+            annual_current=current("annual", "true"), weekly_current=current("new", "true"),
+            playlists_link=f'      <a class="to-playlists" href="{root}playlists/"{current("playlists", "page" if path == "playlists/" else "true")}>プレイリスト</a>\n' if self.has_playlists else "")
         page = self.template("base.html", **common, title=page_title, description=description, view=view, theme_color=theme_color, body=body, media_theme=media_theme,
             robots="" if indexed else '<meta name="robots" content="noindex">\n',
             og_type=og_type, canonical=self.config["url"] + quote(path),
             style_version=version(self.source/"style.css"),
             styles="".join(f'<link rel="stylesheet" href="{root}{name}?v={version(self.source/name)}">\n' for name in styles),
-            social_image=f'<meta property="og:image" content="{html.escape(self.config["url"] + image)}">\n' if image else "",
+            image=self.config["url"] + (image or f"share.png?v={version(self.source/'share.png')}"), card="summary" if image else "summary_large_image",
+            breadcrumbs=self.breadcrumbs([*trail, (page_title.split("｜")[0], path)]) if trail else "",
+            footer=self.template("site_footer.html", **common, playlists_link=f'    <a href="{root}playlists/">プレイリスト</a>\n' if self.has_playlists else ""),
             scripts="".join(self.script(name, root) for name in scripts),
-            header_actions=self.template(header_actions, **{**values, **common}, current=' aria-current="page"' if path.count("/") == 1 else "") if header_actions else "",
+            header_actions=self.template(header_actions, **{**values, **common}, header_nav=header_nav) if header_actions else "",
             content=self.template(template, **common, **values))
         target = self.output/path/"index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -64,6 +78,17 @@ class Site:
         self.paths.append(path)
         if indexed:
             self.indexed.append(path)
+
+    def breadcrumbs(self, trail):
+        """Tells search engines where the page sits in the site."""
+        items = [{"@type":"ListItem", "position":n, "name":name, "item":self.config["url"] + quote(path)}
+                 for n, (name, path) in enumerate([(self.config["name"], ""), *trail], 1)]
+        data = json.dumps({"@context":"https://schema.org", "@type":"BreadcrumbList", "itemListElement":items}, ensure_ascii=False)
+        return '<script type="application/ld+json">' + data.replace("<", "\\u003c") + "</script>\n"
+
+    def cover(self, p, suffix=""):
+        name = f"images/playlists/{p['id']}{suffix}.jpg"
+        return f"{name}?v={version(self.source/name)}"
 
     def copy_assets(self):
         for name in ASSETS:
@@ -84,6 +109,7 @@ class Site:
         self.output.mkdir(parents=True)
         self.copy_assets()
         playlists = self.load_playlists()
+        self.has_playlists = bool(playlists)
         AlbumPages(self, playlists).build()
         if playlists:
             self.playlists(playlists)
@@ -118,11 +144,9 @@ class Site:
         target.mkdir(parents=True)
         cards = ""
         for i, p in enumerate(playlists):
-            covers = {}
-            for key, name in (("cover", f"{p['id']}.jpg"), ("cover_small", f"{p['id']}-600.jpg")):
-                source = self.source/"images"/"playlists"/name
-                shutil.copy2(source, target/name)
-                covers[key] = f"images/playlists/{name}?v={version(source)}"
+            covers = {"cover":self.cover(p), "cover_small":self.cover(p, "-600")}
+            for name in (f"{p['id']}.jpg", f"{p['id']}-600.jpg"):
+                shutil.copy2(self.source/"images"/"playlists"/name, target/name)
             common = {"id":p["id"], "title":p["title"], "count":len(p["tracks"]), "apple_url":p["appleMusicUrl"]}
             cards += self.template("playlist_card.html", **common, loading=' loading="lazy"' if i > 2 else "",
                 **{k:"../" + v for k, v in covers.items()})
@@ -134,7 +158,7 @@ class Site:
             self.page(f"playlists/{p['id']}/", "playlist.html",
                 page_title=f"{p['title']}年のプレイリスト（{len(p['tracks'])}曲）｜{self.config['name']}",
                 description=f"MUSIC RADARが選んだ{p['title']}年のプレイリスト。全{len(p['tracks'])}曲の曲順・曲名・アーティスト・アルバムを掲載。",
-                view="playlist", theme_color="#ffffff", header_actions="section_header.html", styles=["playlists.css"], scripts=["playlist.js"], image=covers["cover"],
+                section="playlists", trail=[("年間プレイリスト", "playlists/")], view="playlist", theme_color="#ffffff", header_actions="section_header.html", styles=["playlists.css"], scripts=["playlist.js"], image=covers["cover"],
                 pager=f'  <nav class="playlist-pager" aria-label="前後の年">{links}</nav>\n' if links else "",
                 tracks="".join(self.template("track.html", **{k:t[k] for k in ("no", "title", "artist", "album")},
                     cover=f'<img src="{html.escape(t["artwork"])}" width="48" height="48" alt="" loading="lazy">' if t.get("artwork") else "") for t in p["tracks"]),
@@ -142,8 +166,8 @@ class Site:
         first = playlists[0]
         self.page("playlists/", "playlists.html", page_title=f"年間プレイリスト｜{self.config['name']}",
             description="MUSIC RADARが選んだ、年間の楽曲プレイリスト。各年のジャケットと曲順を掲載。",
-            view="playlists", theme_color="#ffffff", header_actions="section_header.html", styles=["playlists.css"],
-            image=f"images/playlists/{first['id']}.jpg?v={version(target/(first['id'] + '.jpg'))}", cards=cards)
+            section="playlists", view="playlists", theme_color="#ffffff", header_actions="section_header.html", styles=["playlists.css"],
+            image=self.cover(first), cards=cards)
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

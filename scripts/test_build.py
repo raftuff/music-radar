@@ -1,4 +1,6 @@
 from pathlib import Path
+import json
+import re
 import tempfile
 import unittest
 
@@ -25,12 +27,34 @@ class BuildTest(unittest.TestCase):
     def test_build_publishes_only_the_site(self):
         self.site.build()
         self.assertEqual({p.name for p in self.out.iterdir()} - {"playlists", "images"},
-            set(ASSETS) | {"index.html", "sitemap.xml", "new", "2026"})
+            set(ASSETS) | {"index.html", "sitemap.xml", "new", "2026", "about"})
         page = self.read("index.html")
         self.assertNotIn("{{", page)
         self.assertIn('href="./style.css?v=', page)
         self.assertIn('src="./app.js?v=', page)
         self.assertIn(f"<loc>{self.site.config['url']}</loc>", self.read("sitemap.xml"))
+
+    def test_every_page_has_the_shared_links_and_a_picture_for_sharing(self):
+        self.site.build()
+        for path in self.site.paths:
+            page = self.read(path + "index.html")
+            footer = re.search('<footer class="site-footer">.*?</footer>', page, re.S)[0]
+            links = {(self.out/path/href).resolve() for href in re.findall('href="([^"#]*)"', footer)}
+            self.assertEqual(links, {(self.out/p).resolve() for p in ("", "2026", "new", "playlists", "about")}, path)
+            picture = re.search('property="og:image" content="([^"?]*)', page)[1]
+            self.assertTrue((self.out/picture[len(self.site.config["url"]):]).is_file(), path)
+            for data in re.findall('<script type="application/ld\\+json">(.*?)</script>', page):
+                for item in json.loads(data)["itemListElement"]:
+                    self.assertIn(item["item"][len(self.site.config["url"]):], self.site.paths)
+
+    def test_contact_appears_only_once_it_is_decided(self):
+        self.site.build()
+        self.assertNotIn("お問い合わせ", self.read("about/index.html"))
+        self.site = Site(output=self.out)
+        self.site.contact, self.site.about_label = "https://forms.example/x", "About・お問い合わせ"
+        self.site.build()
+        self.assertIn('href="https://forms.example/x"', self.read("about/index.html"))
+        self.assertIn(">About・お問い合わせ</a>", self.read("index.html"))
 
     def test_rebuild_removes_stale_pages(self):
         (self.out/"old").mkdir(parents=True)

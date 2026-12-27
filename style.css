@@ -509,10 +509,8 @@ body[data-view="list"] .browse-region .hero,body[data-view="home"] .browse-regio
 .browse-heading>.hero:has(>.media-description:not([hidden])){padding-inline:0}
 
 /* Editorial and service notes are available without crowding the first visit. */
-#siteNotes{padding-top:0}
-#siteNotes summary,#recordHelp summary{color:var(--muted);font-size:.8125rem;font-weight:500}
-#siteNotes summary:hover,#recordHelp summary:hover{color:var(--ink)}
-#siteNotes[open] summary{margin-bottom:8px}
+#recordHelp summary{color:var(--muted);font-size:.8125rem;font-weight:500}
+#recordHelp summary:hover{color:var(--ink)}
 
 /* Lightweight scroll motion, with a reduced-motion fallback. */
 body[data-motion] .album.motion-enter{
@@ -534,12 +532,14 @@ body[data-motion] .album.motion-enter{
  width:12px;height:12px;display:block;
  border-right:2px solid currentColor;border-bottom:2px solid currentColor;
  transform:rotate(45deg);
- animation:scroll-hint 850ms ease-in-out 3;
+ animation:scroll-hint 1.6s ease-in-out 3;
 }
 @keyframes scroll-hint{
  0%,100%{transform:translateY(0) rotate(45deg);opacity:.75}
  50%{transform:translateY(4px) rotate(45deg);opacity:1}
 }
+/* On narrow screens the middle is full of text, so the hint sits at the edge. */
+@media(max-width:760px){.scroll-guide:not([hidden]){left:auto;right:14px;transform:none}}
 @media(prefers-reduced-motion:reduce){
  body[data-motion] .album.motion-enter,.scroll-guide i{animation:none}
 }
@@ -558,8 +558,7 @@ body[data-motion] .album.motion-enter{
 @media(max-width:540px){.list-bar-inner{--content-gutter:14px}}
 
 /* Links to the site's other sections. */
-.section-banner{display:none}
-body[data-view="home"] .section-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding:16px 18px;border:1px solid var(--border);border-radius:10px;background:var(--panel)}
+.section-banner{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding:16px 18px;border:1px solid var(--border);border-radius:10px;background:var(--panel)}
 .section-banner strong{display:block}
 .section-banner span span{color:var(--muted);font-size:.8125rem}
 .section-banner:hover{border-color:var(--green);text-decoration:none}
@@ -570,3 +569,64 @@ body[data-view="home"] .section-banner{display:flex;align-items:center;justify-c
 .year-nav a{padding:6px 12px;border:1px solid var(--border);border-radius:7px;color:var(--muted);font-size:.8125rem;font-weight:600}
 .year-nav .current{border-color:var(--green);color:var(--ink)}
 :is(.collection-buttons,.nav-axis,.genre-buttons) a:hover{text-decoration:none}
+
+/* Home page: covers of the newest playlists, below the media and genre chooser. */
+.home-playlists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px);gap:28px;align-items:center;margin-top:20px;padding:22px 24px;border:1px solid var(--border);border-radius:10px;background:var(--panel)}
+.home-playlists h2{margin:0;font-size:1.125rem;line-height:1.4}
+.home-playlists p{margin:4px 0 10px;color:var(--muted);font-size:.875rem;text-wrap:balance;word-break:auto-phrase}
+.home-playlists-text>a{display:inline-block;padding:8px 0;color:var(--green);font-size:.875rem;font-weight:600}
+.home-playlists ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.home-playlists li a{display:block;color:var(--muted);font-size:.8125rem;text-align:center}
+.home-playlists li a:hover{color:var(--ink);text-decoration:none}
+.home-playlists img{display:block;width:100%;height:auto;aspect-ratio:1;margin-bottom:8px;object-fit:cover;border-radius:5px;background:#232823;box-shadow:0 4px 12px #0006}
+@media(max-width:760px){
+ .home-playlists{grid-template-columns:1fr;gap:14px;padding:16px}
+ .home-playlists-text{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:12px}
+ .home-playlists p{grid-column:1/3;grid-row:2;margin:2px 0 0;font-size:.8125rem}
+ .home-playlists-text>a{padding:4px 0;font-size:.8125rem}
+ .home-playlists ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .home-playlists li:nth-child(n+4){display:none}
+}
+/* Playlist covers rise a little under the pointer and give slightly when pressed. */
+.lift{transition:transform .2s ease-out,box-shadow .2s ease-out}
+@media(hover:hover){
+ a.lift:hover,a:hover>img.lift{transform:translateY(-4px)}
+ a:hover>img.lift{box-shadow:0 10px 22px #0009}
+}
+a.lift:focus-visible,a:focus-visible>img.lift{transform:translateY(-4px)}
+a.lift:active,a:active>img.lift{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){.lift.lift,a>.lift.lift{transform:none!important}}
+
+/* Links between sections on pages without the album menu. */
+.section-links{display:flex;gap:4px;margin-left:auto}
+.section-links a{padding:8px 11px;border-radius:7px;color:var(--muted);font-size:.8125rem;font-weight:600;white-space:nowrap}
+.section-links a:hover{color:var(--link,var(--green));text-decoration:none}
+.section-links a[aria-current]{background:var(--panel);color:var(--ink)}
+@media(max-width:380px){.section-links a{padding:7px 8px;font-size:.75rem}}
+@media(max-width:350px){.section-links{gap:0}.section-links a{padding:6px 5px;font-size:.6875rem}}
+/* The period switch, menu button and name already fill a phone; the menu and footer link to the playlists there. */
+@media(max-width:480px){.header-period .to-playlists{display:none}}
+
+.site-footer{margin-top:40px;padding:0 0 calc(28px + env(safe-area-inset-bottom,0px))}
+.site-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px;padding-top:18px}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:0 22px;order:-1}
+.site-footer a{padding:10px 0;color:var(--ink);font-size:.875rem}
+.site-footer a:hover{color:var(--link,var(--green))}
+.site-footer .to-top{color:var(--muted)}
+.site-footer p{flex-basis:100%;margin:8px 0 0;font-size:.75rem}
+@media(max-width:760px){
+ .site-footer .wrap{display:block}
+ .site-footer nav{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+ .site-footer .to-top{display:block;margin-bottom:6px;padding:12px 0;border-bottom:1px solid var(--border);text-align:center}
+}
+
+.about-page h1{margin-top:44px;font-family:"AE Hero Cormorant","AE Inter",-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-size:clamp(2.5rem,6vw,4rem);font-weight:700;line-height:1.1;letter-spacing:-.018em}
+.about-page .about-lead{margin-top:16px;font-size:1.125rem;line-height:1.8}
+.about-page section{padding-top:30px}
+.about-page h2{margin:0 0 8px;font-size:1.125rem;line-height:1.5}
+.about-page :is(p,li){line-height:1.85}
+.about-page :is(section p,details,ul){max-width:46em;margin:0 0 10px;font-size:.9375rem;color:#cbd2c8}
+.about-page summary{padding:8px 0;color:var(--ink);cursor:pointer}
+.about-page ul{padding-left:1.3em}
+.about-page section a{color:var(--green);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+@media(max-width:760px){.about-page h1{margin-top:28px}.about-page .about-lead{font-size:1rem}}

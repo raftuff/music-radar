@@ -12,17 +12,19 @@
 <meta property="og:type" content="{{og_type}}">
 <meta property="og:url" content="{{canonical}}">
 <meta property="og:site_name" content="{{site_name}}">
-{{{robots}}}{{{social_image}}}<title>{{title}}</title>
+<meta name="twitter:card" content="{{card}}">
+{{{robots}}}<meta property="og:image" content="{{image}}">
+<title>{{title}}</title>
 <link rel="canonical" href="{{canonical}}">
 <link rel="icon" type="image/png" href="{{root}}icon.png">
 <link rel="apple-touch-icon" href="{{root}}icon.png">
 <link rel="manifest" href="{{root}}manifest.webmanifest">
 <link rel="stylesheet" href="{{root}}style.css?v={{style_version}}">
-{{{styles}}}{{{scripts}}}</head>
+{{{styles}}}{{{scripts}}}{{{breadcrumbs}}}</head>
 <body data-media-theme="{{media_theme}}" data-view="{{view}}"{{{body}}}>
-<header class="top"><div class="wrap top-inner">
+<header class="top" id="pageTop"><div class="wrap top-inner">
   <a class="brand" href="{{root}}" aria-label="MUSIC RADAR ホーム"><img src="{{root}}icon.png" alt=""><span>MUSIC RADAR</span></a>
 {{{header_actions}}}</div></header>
-{{{content}}}<div id="toast" role="status" aria-live="polite"></div>
+{{{content}}}{{{footer}}}<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

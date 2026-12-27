@@ -4,18 +4,16 @@
 body[data-view^="playlist"]{--bg:#fff;--panel:#eef0ed;--border:#dde1db;--ink:#151815;--muted:#5a6158;--faint:#6b7268;--link:#456400}
 body[data-view^="playlist"] .top{background:#fff}
 body[data-view^="playlist"] :focus-visible{outline-color:var(--link)}
-.section-links{display:flex;gap:4px;margin-left:auto}
-.section-links a{padding:8px 11px;border-radius:7px;color:var(--muted);font-size:.8125rem;font-weight:600;white-space:nowrap}
-.section-links a:hover{color:var(--link);text-decoration:none}
-.section-links .current{background:var(--panel);color:var(--ink)}
-.playlists-page{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.playlists-page{padding-bottom:16px}
 .playlists-page h1{font-family:"AE Hero Cormorant","AE Inter",-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-weight:700;letter-spacing:-.018em;line-height:1.05}
 .page-head{padding:44px 0 30px}
 .page-head h1{font-size:clamp(2.75rem,6vw,4.5rem)}
+.phrase{display:inline-block}
 .page-head p{margin:12px 0 0;color:var(--muted)}
 .playlist-cover{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px;background:var(--panel);overflow:hidden;box-shadow:0 1px 2px #15181514,0 6px 14px #15181514,0 18px 36px -8px #1518152e}
 .playlist-cover img{display:block;width:100%;height:100%;object-fit:cover}
 
+a.playlist-cover:is(:hover,:focus-visible){box-shadow:0 2px 4px #15181514,0 10px 20px #1518151a,0 26px 44px -8px #1518153d}
 .playlist-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
 .playlist-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:14px}
 .playlist-card-head h2{margin:0;font-size:1.375rem;line-height:1.3;letter-spacing:-.01em}
@@ -85,10 +83,6 @@ body[data-view="playlist"]{padding-bottom:calc(68px + env(safe-area-inset-bottom
  .track-no{line-height:48px}
  .track-artist,.track-album{grid-column:3;font-size:.8125rem}
 }
-@media(max-width:380px){.section-links a{padding:7px 8px;font-size:.75rem}}
 @media(max-width:350px){
- .top-inner{gap:6px}
- .section-links{gap:0}
- .section-links a{padding:6px 5px;font-size:.6875rem}
  .playlist-bar a{padding-inline:4px;font-size:.75rem}
 }

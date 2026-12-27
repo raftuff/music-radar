@@ -4,7 +4,7 @@ import shutil
 import tempfile
 import unittest
 
-from build import ROOT, Site
+from build import ASSETS, ROOT, Site
 from import_playlist import differences, dump, fill_artwork, parse
 
 def track(no, title=None):
@@ -22,7 +22,7 @@ class PlaylistPages(unittest.TestCase):
         self.src = Path(tmp.name)
         shutil.copytree(ROOT/"templates", self.src/"templates")
         shutil.copytree(ROOT/"fonts", self.src/"fonts")
-        for name in ("app.js", "style.css", "playlists.css", "playlist.js", "manifest.webmanifest", "icon.png", ".nojekyll"):
+        for name in ASSETS[:-1]:
             shutil.copy2(ROOT/name, self.src/name)
         (self.src/"data"/"playlists").mkdir(parents=True)
         for name in ("site.json", "works.json"):

@@ -44,7 +44,7 @@
         <details class="media-guide"><summary>各媒体の特徴</summary><div class="media-grid">{{{media_guide}}}</div></details>
       </section>
       <section id="genrePanel" class="nav-panel genre-section" tabindex="-1" aria-labelledby="genreHeading"{{{genre_hidden}}}>
-        <div class="genre-head"><div><h2 id="genreHeading">ジャンルを選択</h2><p>年間リストの作品数順</p></div><span>{{genre_total}}</span></div>
+        <div class="genre-head"><div><h2 id="genreHeading">ジャンルを選択</h2><p>年間リストの作品数順。分類はMUSIC RADAR独自です。</p></div><span>{{genre_total}}</span></div>
         <div class="genre-buttons">{{{genres}}}</div>
         <div class="publication-lists"{{{related_hidden}}}><div class="collection-label">関連する媒体別リスト</div><div class="collection-buttons">{{{related}}}</div></div>
       </section>
@@ -74,8 +74,7 @@
   </section>
   <section class="albums" id="albums"{{{list_hidden}}} tabindex="-1" aria-label="アルバム一覧">{{{cards}}}</section>
   <div class="empty" id="empty" hidden><p>該当するアルバムがありません。</p><button type="button" id="resetFilter">すべて表示</button></div>
-{{{playlists_banner}}}  <footer><p id="footerSourceRow"{{{source_hidden}}}>Source: <a id="footerSource" href="{{{source_url}}}" target="_blank" rel="noopener">{{footer_source}}</a><span id="sourceIndex"{{{index_hidden}}}> · <a id="sourceIndexLink" href="{{{index_url}}}" target="_blank" rel="noopener noreferrer">掲載順の参照先</a></span></p><p id="footerListNote"{{{footer_note_hidden}}}>{{footer_note}}</p><details id="siteNotes"><summary>掲載情報・ご利用について</summary><p>ジャンルは作品の主な音楽性による独自分類です。複数のジャンルを横断する作品も、集計上はいずれか一つに分類しています。新譜は確認できた情報から追記しています。作品紹介には、音楽的な特徴を確認できない場合は発売情報を掲載しています。</p><p>非公式のリスニングリスト。ジャケットは各権利者に帰属します。Apple Musicで直接確認できた作品を優先し、未確認作品は公式試聴・販売先とApple Musicの検索を案内します。日本での配信状況はサービス側でご確認ください。</p></details>
-  <details id="recordHelp" tabindex="-1"><summary>記録・バックアップについて</summary><p>視聴済み・評価・お気に入りは作品ごとに現在のブラウザに保存され、複数のリスト間で共通です。共有URLに個人記録は含まれず、別端末への同期はありません。</p><div class="backup"><button type="button" id="export">記録を書き出す</button><label class="file-button">記録を読み込む<input id="import" type="file" accept="application/json,.json"></label></div><p>iPhoneではSafariの共有メニューから「ホーム画面に追加」できます。</p></details></footer>
+{{{playlists_banner}}}  <footer><p id="footerSourceRow"{{{source_hidden}}}>Source: <a id="footerSource" href="{{{source_url}}}" target="_blank" rel="noopener">{{footer_source}}</a><span id="sourceIndex"{{{index_hidden}}}> · <a id="sourceIndexLink" href="{{{index_url}}}" target="_blank" rel="noopener noreferrer">掲載順の参照先</a></span></p><p id="footerListNote"{{{footer_note_hidden}}}>{{footer_note}}</p><details id="recordHelp" tabindex="-1"><summary>記録・バックアップについて</summary><p>視聴済み・評価・お気に入りは作品ごとに現在のブラウザに保存され、複数のリスト間で共通です。共有URLに個人記録は含まれず、別端末への同期はありません。</p><div class="backup"><button type="button" id="export">記録を書き出す</button><label class="file-button">記録を読み込む<input id="import" type="file" accept="application/json,.json"></label></div><p>iPhoneではSafariの共有メニューから「ホーム画面に追加」できます。</p></details></footer>
 </main>
 <div class="list-bar" id="listBar" role="region" aria-label="表示中のリスト" hidden><div class="list-bar-inner">
   <span class="list-bar-context"><strong id="barList"></strong><span id="barCount"></span></span>
