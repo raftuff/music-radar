@@ -9,6 +9,7 @@ on:
       - 'playlists.css'
       - 'playlist.js'
       - 'app.js'
+      - 'background*.webp'
       - 'style.css'
       - 'fonts/**'
       - 'icon.png'
