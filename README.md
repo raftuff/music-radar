@@ -23,6 +23,7 @@ Appleへの検索は、`data/lists/`、`data/weekly/`、`enrich_albums.py`、`ca
 - `templates/`：ページのひな形（`base.html` が全ページ共通、`albums.html` と `albums_header.html` がトップ・年別・新譜のページ）
 - `data/site.json`：サイト名、公開URL、説明文、媒体の説明と分類（`mediaGroups`）、ジャンルの英語名とURL（`genres`）、トップに出す年間ベストの年（`annualYear`）
 - `data/site.json` の `contact`：Aboutページに載せるメールアドレス。自動収集を避けるため `@` は `[アットマーク]` と書きます。空にすると問い合わせ欄を出しません
+- `data/site.json` の `analyticsId`：Google アナリティクス（GA4）の測定ID（`G-` で始まるもの）。空にすると、計測タグとAboutページの説明の両方が消えます。公開サイト以外（手元での確認など）では計測しません
 - `templates/header_nav.html`、`templates/site_footer.html`：全ページ共通の案内。`templates/about.html`：Aboutページ
 - `share.png`：SNSなどで共有したときの画像（1200×630。プレイリストはジャケットを使用）
 - `data/lists/2026.json`：年間ベスト（年ごとに1ファイル。`/2026/` に表示）

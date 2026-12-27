@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import re
 import shutil
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 from xml.sax.saxutils import escape
 
 from albums import AlbumPages
@@ -36,6 +36,10 @@ class Site:
         self.contact = self.config["contact"]
         if "@" in self.contact:
             raise ValueError("data/site.json: write [アットマーク] instead of @ in contact, so that the address is harder to collect")
+        # Empty: no measurement and no notice about it.
+        self.analytics_id = self.config["analyticsId"]
+        if not re.fullmatch(r"(G-[A-Z0-9]+)?", self.analytics_id):
+            raise ValueError("data/site.json: analyticsId must look like G-XXXXXXXXXX, or be empty")
         self.about_label = "About・お問い合わせ" if self.contact else "About"
         self.has_playlists = False
         self.paths, self.indexed = [], []
@@ -68,6 +72,7 @@ class Site:
             styles="".join(f'<link rel="stylesheet" href="{root}{name}?v={version(self.source/name)}">\n' for name in styles),
             image=self.config["url"] + (image or f"share.png?v={version(self.source/'share.png')}"), card="summary" if image else "summary_large_image",
             breadcrumbs=self.breadcrumbs([*trail, (page_title.split("｜")[0], path)]) if trail else "",
+            analytics=self.template("analytics.html", id=self.analytics_id, host=urlsplit(self.config["url"]).hostname) if self.analytics_id else "",
             footer=self.template("site_footer.html", **common, playlists_link=f'    <a href="{root}playlists/">プレイリスト</a>\n' if self.has_playlists else ""),
             scripts="".join(self.script(name, root) for name in scripts),
             header_actions=self.template(header_actions, **{**values, **common}, header_nav=header_nav) if header_actions else "",

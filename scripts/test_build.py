@@ -58,6 +58,15 @@ class BuildTest(unittest.TestCase):
         self.assertNotIn("name@example.com", self.read("about/index.html"))
         self.assertIn(">About・お問い合わせ</a>", self.read("index.html"))
 
+    def test_analytics_and_its_notice_appear_together_on_every_page(self):
+        for ident in ("", "G-TEST123"):
+            self.site = Site(output=self.out)
+            self.site.analytics_id = ident
+            self.site.build()
+            for path in self.site.paths:
+                self.assertEqual(self.read(path + "index.html").count("googletagmanager.com/gtag/js?id=G-TEST123"), int(bool(ident)), path)
+            self.assertEqual('id="analytics"' in self.read("about/index.html"), bool(ident))
+
     def test_rebuild_removes_stale_pages(self):
         (self.out/"old").mkdir(parents=True)
         self.site.build()

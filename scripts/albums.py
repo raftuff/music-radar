@@ -255,6 +255,7 @@ class AlbumPages:
         self.site.page("about/", "about.html", page_title=f"{self.site.about_label}｜{self.config['name']}", view="about", header_actions="section_header.html",
             description="MUSIC RADARの目的、年間ベストと新譜の参照元、ジャンル分類の考え方、視聴記録の保存について。",
             playlists_text="    <p>運営者が年ごとに選んだ楽曲プレイリストも公開しています。</p>\n" if self.playlists else "", sources=sources,
+            analytics=self.site.template("about_analytics.html") if self.site.analytics_id else "",
             contact=f'\n  <section id="contact"><h2>お問い合わせ</h2>\n    <p>掲載内容の誤りやご連絡は、次のメールアドレスへお願いします。</p>\n    <p class="contact-address">{html.escape(contact)}</p>\n    <p>迷惑メール対策のため、「@」を[アットマーク]と表記しています。送信の際は「@」に置き換えてください。</p>\n  </section>\n' if contact else "")
 
     def year_nav(self, root, year):
