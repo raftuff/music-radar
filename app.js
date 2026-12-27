@@ -125,12 +125,15 @@ function observeMotionCards(){
   if(!motionSeen.has(key))motionObserver.observe(card);
  }
 }
+// On a phone the top page points down to its playlists, which start below the first screen.
+function guideTarget(){
+ if(current.kind!=="home")return $("albums").firstElementChild;
+ return matchMedia("(max-width:760px)").matches?document.querySelector(".home-playlists"):null;
+}
 function updateScrollGuide(){
  if(!guideEnabled)return;
- const guide=$("scrollGuide"),first=$("albums").firstElementChild;
+ const guide=$("scrollGuide"),target=guideTarget();
  const viewport=window.visualViewport?.height||window.innerHeight;
- // On a phone the top page points down to its playlists, which start below the first screen.
- const target=current.kind==="home"?matchMedia("(max-width:760px)").matches&&document.querySelector(".home-playlists"):first;
  const canGuide=target&&$("mobileNav").hidden&&!$("mobileMenu").open&&
   target.getBoundingClientRect().top>viewport-70;
  guide.hidden=!canGuide;
@@ -277,6 +280,11 @@ function updateListBar(){
  const narrowed=[BAR_FILTERS[filter],query.trim()&&"検索中"].filter(Boolean).join("・");
  $("barCount").textContent=(narrowed?narrowed+" ":"")+$("resultCount").textContent;
 }
+$("scrollGuide").addEventListener("click",()=>{
+ const target=guideTarget();if(!target)return;
+ const offset=current.kind==="home"?document.querySelector("body>header").getBoundingClientRect().height:LIST_BAR_SPACE+8;
+ window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset),behavior:scrollBehavior()});
+});
 $("barTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:scrollBehavior()}));
 let mobileNavFrame=0;
 function updateMobileNav(){
