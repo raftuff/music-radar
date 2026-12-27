@@ -301,6 +301,7 @@ class AlbumPages:
             label, rows = self.genres[g]["label"], ranked(rows)
             combined(self.genre_path(g), f"genre:{g}", "genre", "genre", label, f"{year} Best Albums · Across Publications", label,
                 "作品の選出は各媒体、ジャンルの分類はMUSIC RADAR独自です。同じ作品・同じ媒体は重複カウントせず、年間リストでの選出媒体数順。週次リストは集計対象外です。", rows, genre=g, indexed=len(rows) >= MIN_INDEXED,
+                media_text=f"{media}の音楽メディアの年間ベストから、\n{g}の{len(rows)}作品を選出数順に。",
                 page_title=f"{label}（{g}）{year}年 年間ベストアルバム {len(rows)}作品｜{name}" if label != g else f"{label} {year}年 年間ベストアルバム {len(rows)}作品｜{name}",
                 description=f"{media}の音楽メディアが選んだ{year}年の年間ベストから、{g}の{len(rows)}作品を選出媒体数の多い順に掲載。{examples(rows, count)}など。ジャンル分類はMUSIC RADAR独自。")
         rows = data["consensus"]

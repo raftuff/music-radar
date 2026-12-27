@@ -60,6 +60,14 @@ class YearPages(unittest.TestCase):
                 self.assertTrue(target.exists(), f"{path}: {href}")
         self.assertEqual(len(titles), len(moved))
 
+    def test_every_genre_page_opens_with_a_visible_lead(self):
+        self.build()
+        for path in (self.src/"_site"/"2026"/"genre").glob("*/index.html"):
+            lead = re.search(r'<p id="mediaDescription"([^>]*)>([^<]+)</p>', path.read_text(encoding="utf-8"))
+            self.assertIsNotNone(lead, path)
+            self.assertNotIn("hidden", lead[1])
+            self.assertIn("の音楽メディアの年間ベストから", lead[2])
+
     def test_small_genres_are_not_offered_to_search_engines(self):
         self.build()
         sitemap = self.read("sitemap.xml")
