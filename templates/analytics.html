@@ -1,2 +1,17 @@
-<script>if(location.hostname!=="{{host}}")window["ga-disable-{{id}}"]=true;window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","{{id}}");</script>
+<script>
+(()=>{
+ // Opening any page with ?ga=off stops measuring this browser; ?ga=on starts again.
+ const key="music-radar-ga-off",url=new URL(location.href),choice=url.searchParams.get("ga");let off=false;
+ try{
+  if(choice==="off")localStorage.setItem(key,"1");
+  if(choice==="on")localStorage.removeItem(key);
+  off=localStorage.getItem(key)==="1";
+ }catch{off=choice==="off"}
+ if(off||location.hostname!=="{{host}}")window["ga-disable-{{id}}"]=true;
+ if(choice!=="off"&&choice!=="on")return;
+ url.searchParams.delete("ga");history.replaceState(history.state,"",url);
+ addEventListener("DOMContentLoaded",()=>{const el=document.getElementById("toast");el.textContent=off?"このブラウザからのアクセスは計測しません":"このブラウザからのアクセスを計測します";el.classList.add("show");setTimeout(()=>el.classList.remove("show"),6000)});
+})();
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","{{id}}");
+</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={{id}}"></script>
