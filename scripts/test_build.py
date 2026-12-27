@@ -48,12 +48,14 @@ class BuildTest(unittest.TestCase):
                     self.assertIn(item["item"][len(self.site.config["url"]):], self.site.paths)
 
     def test_contact_appears_only_once_it_is_decided(self):
+        self.site.contact, self.site.about_label = "", "About"
         self.site.build()
         self.assertNotIn("お問い合わせ", self.read("about/index.html"))
         self.site = Site(output=self.out)
-        self.site.contact, self.site.about_label = "https://forms.example/x", "About・お問い合わせ"
+        self.site.contact, self.site.about_label = "name[アットマーク]example.com", "About・お問い合わせ"
         self.site.build()
-        self.assertIn('href="https://forms.example/x"', self.read("about/index.html"))
+        self.assertIn("name[アットマーク]example.com", self.read("about/index.html"))
+        self.assertNotIn("name@example.com", self.read("about/index.html"))
         self.assertIn(">About・お問い合わせ</a>", self.read("index.html"))
 
     def test_rebuild_removes_stale_pages(self):

@@ -22,7 +22,7 @@ Appleへの検索は、`data/lists/`、`data/weekly/`、`enrich_albums.py`、`ca
 
 - `templates/`：ページのひな形（`base.html` が全ページ共通、`albums.html` と `albums_header.html` がトップ・年別・新譜のページ）
 - `data/site.json`：サイト名、公開URL、説明文、媒体の説明と分類（`mediaGroups`）、ジャンルの英語名とURL（`genres`）、トップに出す年間ベストの年（`annualYear`）
-- `data/site.json` の `contactUrl`：問い合わせフォームのURL（`https://` で始まるもの）。空の間は問い合わせ欄を出さず、入れるとAboutページとフッターに表示します
+- `data/site.json` の `contact`：Aboutページに載せるメールアドレス。自動収集を避けるため `@` は `[アットマーク]` と書きます。空にすると問い合わせ欄を出しません
 - `templates/header_nav.html`、`templates/site_footer.html`：全ページ共通の案内。`templates/about.html`：Aboutページ
 - `share.png`：SNSなどで共有したときの画像（1200×630。プレイリストはジャケットを使用）
 - `data/lists/2026.json`：年間ベスト（年ごとに1ファイル。`/2026/` に表示）

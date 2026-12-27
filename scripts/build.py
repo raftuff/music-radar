@@ -33,9 +33,9 @@ class Site:
         self.config = json.loads((source/"data"/"site.json").read_text(encoding="utf-8"))
         if not re.fullmatch(r"https://[^?#]+/", self.config["url"]):
             raise ValueError("data/site.json: url must start with https:// and end with /")
-        self.contact = self.config["contactUrl"]
-        if self.contact and not self.contact.startswith("https://"):
-            raise ValueError("data/site.json: contactUrl must start with https://, or be empty")
+        self.contact = self.config["contact"]
+        if "@" in self.contact:
+            raise ValueError("data/site.json: write [アットマーク] instead of @ in contact, so that the address is harder to collect")
         self.about_label = "About・お問い合わせ" if self.contact else "About"
         self.has_playlists = False
         self.paths, self.indexed = [], []

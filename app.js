@@ -129,8 +129,10 @@ function updateScrollGuide(){
  if(!guideEnabled)return;
  const guide=$("scrollGuide"),first=$("albums").firstElementChild;
  const viewport=window.visualViewport?.height||window.innerHeight;
- const canGuide=current.kind!=="home"&&first&&$("mobileNav").hidden&&!$("mobileMenu").open&&
-  first.getBoundingClientRect().top>viewport-70;
+ // On a phone the top page points down to its playlists, which start below the first screen.
+ const target=current.kind==="home"?matchMedia("(max-width:760px)").matches&&document.querySelector(".home-playlists"):first;
+ const canGuide=target&&$("mobileNav").hidden&&!$("mobileMenu").open&&
+  target.getBoundingClientRect().top>viewport-70;
  guide.hidden=!canGuide;
 }
 function render(){

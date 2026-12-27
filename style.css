@@ -604,8 +604,9 @@ a.lift:active,a:active>img.lift{transform:scale(.98)}
 .section-links a[aria-current]{background:var(--panel);color:var(--ink)}
 @media(max-width:380px){.section-links a{padding:7px 8px;font-size:.75rem}}
 @media(max-width:350px){.section-links{gap:0}.section-links a{padding:6px 5px;font-size:.6875rem}}
-/* The period switch, menu button and name already fill a phone; the menu and footer link to the playlists there. */
-@media(max-width:480px){.header-period .to-playlists{display:none}}
+/* Room for three links and the menu button beside the name on a phone. */
+@media(max-width:389px){.header-period a{min-width:0;padding-inline:5px}}
+@media(max-width:350px){.header-period{gap:0}.header-period a{padding-inline:4px;font-size:.6875rem}.header-period+.header-menu-button{padding:5px}.top-inner .brand:has(+.header-actions){font-size:.75rem}}
 
 .site-footer{margin-top:40px;padding:0 0 calc(28px + env(safe-area-inset-bottom,0px))}
 .site-footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 28px;padding-top:18px}
@@ -630,3 +631,4 @@ a.lift:active,a:active>img.lift{transform:scale(.98)}
 .about-page ul{padding-left:1.3em}
 .about-page section a{color:var(--green);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 @media(max-width:760px){.about-page h1{margin-top:28px}.about-page .about-lead{font-size:1rem}}
+.about-page .contact-address{color:var(--ink);font-size:1rem;overflow-wrap:anywhere}
