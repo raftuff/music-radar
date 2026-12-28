@@ -1,0 +1,20 @@
+{
+  "id": "2012",
+  "title": "2012",
+  "years": [
+    2012
+  ],
+  "appleMusicUrl": "https://music.apple.com/jp/playlist/2012/pl.u-5a5tVJ9MeZ",
+  "verifiedAt": "2026-12-28",
+  "tracks": [
+    {"no": 1, "title": "I Love London", "artist": "Crystal Fighters", "album": "Star of Love", "appleId": "419057148", "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/11/c4/ea/mzi.sphqiiai.jpg/160x160bb.jpg"},
+    {"no": 2, "title": "Just a Conversation", "artist": "SALU", "album": "In My Shoes (Bonus Track Version)", "appleId": "502748531", "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/2f/38/58/mzi.pokwhrdz.jpg/160x160bb.jpg"},
+    {"no": 3, "title": "shine", "artist": "Serph", "album": "Heartstrings", "appleId": "1494452861", "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/07/ba/cb/07bacbad-9bb0-5bfa-da06-b0b72a464aab/4582237821611_cover.jpg/160x160bb.jpg"},
+    {"no": 4, "title": "Lightwaves", "artist": "80KIDZ", "album": "TURBO TOWN", "appleId": "517850784", "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/ad/6a/10/ad6a1020-521b-54aa-66f0-7d86566c7c02/80_TT_P1_L.jpg/160x160bb.jpg"},
+    {"no": 5, "title": "FOSS", "artist": "FACT", "album": "burundanga", "appleId": "615312158", "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/2f/8a/96/2f8a9658-fe1c-7898-2034-862a3f201deb/MXMM-10011.jpg/160x160bb.jpg"},
+    {"no": 6, "title": "Pyramid", "artist": "Four Tet", "album": "Pink", "appleId": "1282781374", "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/8a/e8/58/8ae8588d-f906-49e0-db97-f94637fda729/5051142000255_cover.jpg/160x160bb.jpg"},
+    {"no": 7, "title": "Tiny Tortures", "artist": "フライング・ロータス", "album": "Until the Quiet Comes (Japanese Edition)", "appleId": "553435981", "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/v4/23/85/33/238533d7-6dac-375e-6a2d-e48fdd469ce7/WARP230_Packshot.jpg/160x160bb.jpg"},
+    {"no": 8, "title": "Scary Monsters and Nice Sprites (Noisa Remix)", "artist": "スクリレックス", "album": "Scary Monsters and Nice Sprites", "appleId": "409001998", "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/31/70/da/3170da66-9280-ccd2-1f97-57d8a1996f9e/075679970930.jpg/160x160bb.jpg"},
+    {"no": 9, "title": "NYC", "artist": "BURIAL", "album": "Street Halo / Kindred", "appleId": "497916410", "artwork": "https://is1-ssl.mzstatic.com/image/thumb/Music/e1/b9/ff/mzi.znfgxlie.jpg/160x160bb.jpg"}
+  ]
+}
