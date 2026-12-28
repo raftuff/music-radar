@@ -34,6 +34,7 @@ Appleへの検索は、`data/lists/`、`data/weekly/`、`enrich_albums.py`、`ca
 - `scripts/import_playlist.py`：Apple Musicの公開プレイリストから曲順の下書きを作成
 - `style.css`：既存デザイン（`playlists.css` と `playlist.js` はプレイリストのページ用）
 - `background.webp`・`background-phone.webp`：トップページだけの背景（粒子の質感のある暗い波。動きなし）。差し替えたら `style.css` の `?v=` の数字を上げます
+- `hero-grain.webp`：トップ以外の一覧ページの見出し背景（無彩色の粒子）。`style.css` で各ページのキーカラーを掛けるので、全ページでこの1枚を共用します。差し替えたら `?v=` の数字を上げます
 - `app.js`：検索・絞り込み・評価などの画面ロジック
 - `scripts/albums.py`：トップ・年別・媒体別・ジャンル別・新譜のページ作成と、選出媒体数の集計
 - `scripts/catalog.py`：年ごとのリストの読み書きと、IDや年の誤りの検出

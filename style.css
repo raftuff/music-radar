@@ -668,3 +668,13 @@ main.wrap>.home-playlists.home-playlists{
  .home-playlists .home-playlists-text h2{font-size:1.5rem}
  .home-playlists .home-playlists-text p{margin:4px 0 0}
 }
+
+/* List headings carry the top page's sand in their own key colour. One neutral picture is multiplied by the accent,
+   so moving between pages downloads nothing new. Until it loads, the heading is simply dark. */
+body:not([data-page="top"]) .browse-heading{isolation:isolate;background:#151715}
+body:not([data-page="top"]) .browse-heading::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(var(--media-accent),var(--media-accent)),url("hero-grain.webp?v=1") center/max(100%,1600px) auto #1c1c1c;
+ background-blend-mode:multiply,normal;
+}
+body:not([data-page="top"]) .browse-heading :is(.hero-text,.media-description){text-shadow:0 0 12px #0b0b0b,0 0 4px #0b0b0b}

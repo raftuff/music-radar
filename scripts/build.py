@@ -14,7 +14,7 @@ from xml.sax.saxutils import escape
 from albums import AlbumPages
 from catalog import ROOT
 # Files copied as they are. Anything else in the repository is never published.
-ASSETS = ["share.png", "app.js", "background.webp", "background-phone.webp", "style.css", "playlists.css", "playlist.js", "manifest.webmanifest", "icon.png", ".nojekyll", "fonts"]
+ASSETS = ["share.png", "app.js", "background.webp", "background-phone.webp", "hero-grain.webp", "style.css", "playlists.css", "playlist.js", "manifest.webmanifest", "icon.png", ".nojekyll", "fonts"]
 PLACEHOLDER = re.compile(r"\{\{\{(\w+)\}\}\}|\{\{(\w+)\}\}")
 
 def render(template, values):

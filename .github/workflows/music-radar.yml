@@ -10,6 +10,7 @@ on:
       - 'playlist.js'
       - 'app.js'
       - 'background*.webp'
+      - 'hero-grain.webp'
       - 'style.css'
       - 'fonts/**'
       - 'icon.png'
