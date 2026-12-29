@@ -6,6 +6,7 @@
       "label": "2026-12-19",
       "title": "WEEKLY PICKS — 2026-12-19",
       "kind": "weekly",
+      "lead": "Pitchforkの週間ベストレビューから10作品を紹介します。インディーロックを軸に、ラテンやR&B、アンビエント、映画のサウンドトラックまで、幅広い音楽が並ぶ週です。",
       "rows": [
         {
           "id": "apple:6801188705",
@@ -21,10 +22,24 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/able-baker-able-baker/"
+              "url": "https://pitchfork.com/reviews/albums/able-baker-able-baker/",
+              "reason": "メロディーの印象深さと、抑制の効いた演奏を評価しています。今年屈指のロック作の一つとも紹介しています。",
+              "reasonFrom": "Pitchforkのレビューより"
             }
           ],
-          "rank": 1
+          "rank": 1,
+          "artistNote": "米ウィスコンシン州マディソンで始まり、現在はシカゴを拠点とする4人組ロックバンド。ほとんどの曲の歌詞をボーカルのTim Andersonが書いています。",
+          "albumNote": "バンド名を冠した初のフルアルバム。シカゴとマディソンで録音し、ギターを軸に、ピアノやオルガン、チェロ、アコーディオンも加えています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://ablebaker.bandcamp.com/album/able-baker-2"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/able-baker-able-baker/"
+            }
+          ]
         },
         {
           "artist": "nowhere else to be",
@@ -39,11 +54,25 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/nowhere-else-to-be-nowhere-else-to-be/"
+              "url": "https://pitchfork.com/reviews/albums/nowhere-else-to-be-nowhere-else-to-be/",
+              "reason": "インディーの名作に連なろうとする大きな構想と、緻密な音作りを評価しています。一方で、傑作にはあと一歩とも見ています。",
+              "reasonFrom": "Pitchforkのレビューより"
             }
           ],
           "id": "apple:6818301752",
-          "rank": 2
+          "rank": 2,
+          "artistNote": "ボーカルのOscar LouisとプロデューサーのChris Vincentによる2人組。ともにトロント出身で、モントリオールを拠点に活動しています。",
+          "albumNote": "3年以上をかけて制作したデビュー作。壮大なドリームポップから、もろさのあるピアノ曲、ファズの効いたパワーポップまで、宅録のような質感と大きなスケールを行き来します。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/nowhere-else-to-be/6818301752"
+            },
+            {
+              "name": "Stereogumのインタビュー",
+              "url": "https://stereogum.com/2523683/band-to-watch-nowhere-else-to-be/interviews/band-to-watch"
+            }
+          ]
         },
         {
           "id": "apple:6818546489",
@@ -59,10 +88,20 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/oklou-rob-in-waves-original-soundtrack/"
+              "url": "https://pitchfork.com/reviews/albums/oklou-rob-in-waves-original-soundtrack/",
+              "reason": "悲しみから立ち直りへ向かう物語に寄り添う、控えめで温かい音楽を評価しています。映画を離れて聴いても味わえるとしています。",
+              "reasonFrom": "Pitchforkのレビューより"
             }
           ],
-          "rank": 3
+          "rank": 3,
+          "artistNote": "Oklouはクラシックを学んだフランスのポップアーティストで、2025年のデビューアルバム『Choke Enough』が高く評価されました。映画音楽は今回が初めてで、同じフランスのROBと共作しています。",
+          "albumNote": "AJ Dungoの自伝的グラフィックノベルを原作とする、同名アニメーション映画のサウンドトラック。スケートボーダーとサーファーの関係を描く物語に、歌のない曲を中心とした23曲を付けています。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/in-waves-original-soundtrack/6831750292"
+            }
+          ]
         },
         {
           "artist": "Vanishing Twin",
@@ -77,28 +116,54 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/vanishing-twin-archives/"
+              "url": "https://pitchfork.com/reviews/albums/vanishing-twin-archives/",
+              "reason": "離れた場所から音を送り合うという制約を強みに変え、音の幅を広げた点を評価しています。",
+              "reasonFrom": "Pitchforkのレビューより"
             }
           ],
           "id": "apple:6774158732",
-          "rank": 4
+          "rank": 4,
+          "artistNote": "Cathy Lucas、Valentina Magaletti、Susumu Mukaiの3人組。約10年にわたって活動し、全員が複数の楽器を担います。",
+          "albumNote": "フランスとロンドンに離れて暮らす3人が、曲の断片をオンラインで送り合って制作。日々の録音を聴き返し、組み替えていく手法が題名の由来です。",
+          "noteSources": [
+            {
+              "name": "Fire Records（レーベル公式）",
+              "url": "https://www.firerecords.com/product/vanishing-twin-archives/"
+            }
+          ]
         },
         {
           "artist": "Yendry",
           "album": "Como agua",
           "genre": "ラテン／ワールド",
-          "cover": "https://media.pitchfork.com/photos/6b1c17ed573f7266b23a2acb/master/w_480%2Cc_limit/Yendry%20-%20Como%20Agua.jpg",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/83/1f/bd/831fbd96-afa8-8625-226d-87a8b84888bc/196874692219.jpg/300x300bb.jpg",
           "picks": [
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/yendry-como-agua/"
+              "url": "https://pitchfork.com/reviews/albums/yendry-como-agua/",
+              "reason": "移住がもたらす自由と葛藤を、ジャンルや言語を行き来する曲で描いた点に注目しています。",
+              "reasonFrom": "Pitchforkのレビューより"
             }
           ],
           "id": "url:music-radar.local/release/85857af8f803e92642e3ce81",
           "rank": 5,
-          "url": "https://music.apple.com/jp/search?term=Yendry+Como+agua",
-          "service": "Apple Music検索"
+          "url": "https://music.apple.com/jp/album/como-agua/6803996602",
+          "service": "Apple Music",
+          "artistNote": "ドミニカ共和国のサントドミンゴに生まれ、3歳でイタリアのトリノへ移ったシンガーソングライター。YEИDRYの表記でも活動しています。",
+          "albumNote": "13曲入りのデビューアルバム。メレンゲやボレロ、ポップ、R&Bなどを取り入れ、移民としての孤独や、2つの文化の間で育った自分を見つめています。",
+          "noteSources": [
+            {
+              "name": "Remezclaのインタビュー",
+              "url": "https://remezcla.com/features/music/interview-inside-yendrys-long-awaited-debut-album-como-agua/"
+            },
+            {
+              "name": "WLRNの取材記事",
+              "url": "https://www.wlrn.org/arts-culture/2026-09-18/latin-singer-yeиdry-turns-her-immigrant-story-into-her-debut-album-como-agua"
+            }
+          ],
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/83/1f/bd/831fbd96-afa8-8625-226d-87a8b84888bc/196874692219.jpg/100x100bb.jpg",
+          "releaseDate": "2026-09-18"
         },
         {
           "artist": "Joyce Wrice",
@@ -113,11 +178,25 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/joyce-wrice-machiko/"
+              "url": "https://pitchfork.com/reviews/albums/joyce-wrice-machiko/",
+              "reason": "往年のR&Bを思わせる上品さと現代的な感覚を両立させ、自分を理解していく過程を歌った点を評価しています。",
+              "reasonFrom": "Pitchforkのレビューより"
             }
           ],
           "id": "apple:6831790559",
-          "rank": 6
+          "rank": 6,
+          "artistNote": "サンディエゴ出身で、ロサンゼルスを拠点とするR&Bシンガー。2021年に『Overgrown』でアルバムデビューしました。",
+          "albumNote": "約3年半の間に100曲以上を作り、そこからまとめた2作目。失恋ではなく、自分自身と向き合った時期に生まれた作品で、JIDやMack Keaneも参加しています。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/machiko/6831790559"
+            },
+            {
+              "name": "The Faderのインタビュー",
+              "url": "https://www.thefader.com/2026/10/08/joyce-wrice-machiko-album-interview"
+            }
+          ]
         },
         {
           "artist": "lene 3000",
@@ -132,11 +211,25 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/lene-3000-greatest-swamp-hits/"
+              "url": "https://pitchfork.com/reviews/albums/lene-3000-greatest-swamp-hits/",
+              "reason": "北欧の幻想的なエレクトロポップの流れをくみながら、いたずら心と官能性をあわせ持つ点を評価しています。",
+              "reasonFrom": "Pitchforkのレビューより"
             }
           ],
           "id": "apple:6811191562",
-          "rank": 7
+          "rank": 7,
+          "artistNote": "ノルウェー南西部のSandnes出身、Lene Talgøのソロ名義。5歳でヴァイオリンを始め、大学で電子音楽を学んでいます。",
+          "albumNote": "15歳のときに作ったプレイリストの名を付けたデビューアルバム。先行曲「Lights Off」は、不穏な静けさと脈打つクラブビートを行き来します。",
+          "noteSources": [
+            {
+              "name": "Still Listeningのインタビュー",
+              "url": "https://www.stilllisteningmagazine.com/start-listening-to/start-listening-to-lene-3000"
+            },
+            {
+              "name": "High Cloudsの紹介記事",
+              "url": "https://highclouds.org/lene-3000-debut-album-greatest-swamps-hits-lights-off-video/"
+            }
+          ]
         },
         {
           "artist": "Cameron Winter / Dave Harrington",
@@ -147,13 +240,28 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/cameron-winter-dave-harrington-heavy-metal-redux/"
+              "url": "https://pitchfork.com/reviews/albums/cameron-winter-dave-harrington-heavy-metal-redux/",
+              "reason": "冗談で終わりかねない企画を、意外なほど魅力的なダブに仕上げた点を評価しています。原曲を上回る曲も、及ばない曲もあるとしています。",
+              "reasonFrom": "Pitchforkのレビューより"
             }
           ],
           "id": "url:music-radar.local/release/5374b633c95f191f80cf7010",
           "rank": 8,
-          "url": "https://music.apple.com/jp/search?term=Cameron+Winter+%2F+Dave+Harrington+Heavy+Metal+Redux",
-          "service": "Apple Music検索"
+          "url": "https://maximumoverdub.bandcamp.com/album/heavy-metal-redux-harrington-dub",
+          "service": "Bandcamp",
+          "artistNote": "Cameron Winterは、ロックバンドGeeseのボーカルとしても知られるシンガーソングライター。Dave Harringtonは、Nicolas JaarとのデュオDarksideのギタリストです。",
+          "albumNote": "Winterのアルバム『Heavy Metal』の音源を使い、Harringtonがドラムやベース、オルガンなどを重ねて一から組み直したダブ版。曲名はWinterが考えました。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://maximumoverdub.bandcamp.com/album/heavy-metal-redux-harrington-dub"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/cameron-winter-dave-harrington-heavy-metal-redux/"
+            }
+          ],
+          "releaseDate": "2026-12-02"
         },
         {
           "artist": "Yuma Koda",
@@ -168,11 +276,21 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/yuma-koda-amid-kinos/"
+              "url": "https://pitchfork.com/reviews/albums/yuma-koda-amid-kinos/",
+              "reason": "夢とうつつの間を漂うような、美しさと不安定さが同居する音の世界を評価しています。細部に聴きどころが多いとしています。",
+              "reasonFrom": "Pitchforkのレビューより"
             }
           ],
           "id": "apple:6803308437",
-          "rank": 9
+          "rank": 9,
+          "artistNote": "1991年生まれの日本の作曲家、プロデューサー。映画やファッションショーの音楽を手がけ、映画『KONTORA』でタリン・ブラックナイト映画祭の最優秀音楽賞を受賞しました。",
+          "albumNote": "「想像上のノスタルジー」を主題にした初のフルアルバム。岡田拓郎や石若駿、Mei Semonesらの演奏と歌に、東京やポルトガルなどで録った環境音を重ねています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://yumakoda.bandcamp.com/album/amid-kinos"
+            }
+          ]
         },
         {
           "artist": "LUCY (Cooper B. Handy)",
@@ -187,11 +305,29 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/lucy-cooper-b-handy-citizens-arrest/"
+              "url": "https://pitchfork.com/reviews/albums/lucy-cooper-b-handy-citizens-arrest/",
+              "reason": "率直な感情表現と、アコースティック楽器を生かした曲作りを評価しています。一方で、終盤は曲を詰め込みすぎとも指摘しています。",
+              "reasonFrom": "Pitchforkのレビューより"
             }
           ],
           "id": "apple:6800473028",
-          "rank": 10
+          "rank": 10,
+          "artistNote": "米マサチューセッツ州ハドリーを拠点とするCooper B. Handyのソロ名義。ローファイ・ロックのTaxidermistsや、エレクトロポップのSafe Mindでも活動しています。",
+          "albumNote": "全18曲のアルバム。ギターやピアノによる静かな曲と、軽いシンセを使う従来の作風の曲が並びます。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://lucyboyma.bandcamp.com/album/citizens-arrest"
+            },
+            {
+              "name": "Stereogumの記事",
+              "url": "https://stereogum.com/2508877/lucy-cooper-b-handy-announces-new-album-citizens-arrest-hear-courtside/music"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/lucy-cooper-b-handy-citizens-arrest/"
+            }
+          ]
         }
       ]
     },
@@ -213,10 +349,20 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/happydranker-the-clean-up-crew-volume-1/"
+              "url": "https://pitchfork.com/reviews/albums/happydranker-the-clean-up-crew-volume-1/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "真情と抽象性、笑いと暗さが同居する独自の表現を評価しています。"
             }
           ],
-          "rank": 1
+          "rank": 1,
+          "artistNote": "動物のゴムマスクなどで顔を隠して活動する、米フィラデルフィアのラッパーです。",
+          "albumNote": "過去1年に発表した多数の曲から集めた全34曲で、本人はデビューアルバムと位置づけています。浮遊感のある電子的なビートに、よれたリズムのラップを重ねています。",
+          "noteSources": [
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/happydranker-the-clean-up-crew-volume-1/"
+            }
+          ]
         },
         {
           "artist": "amil raja",
@@ -231,11 +377,25 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/amil-raja-ephemera/"
+              "url": "https://pitchfork.com/reviews/albums/amil-raja-ephemera/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "サンプルを重ねて、切なさや懐かしさを呼び起こす音作りを評価しています。"
             }
           ],
           "id": "apple:6779247171",
-          "rank": 2
+          "rank": 2,
+          "artistNote": "ロンドンを拠点とするプロデューサー。Asian Paperの一員として活動しています。",
+          "albumNote": "デビュー・ミックステープ。加工したボーカルの断片に、グライム以降の電子音とアコースティックな響きを組み合わせた全10曲です。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://amilraja.bandcamp.com/album/ephemera"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/amil-raja-ephemera/"
+            }
+          ]
         },
         {
           "id": "apple:6819304599",
@@ -251,10 +411,24 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/panda-bear-pb-band-live-25-at-power-station/"
+              "url": "https://pitchfork.com/reviews/albums/panda-bear-pb-band-live-25-at-power-station/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "新しい5人編成のバンドが、近作に勢いを加え、過去の曲にも新鮮な解釈を与えた点を評価しています。"
             }
           ],
-          "rank": 3
+          "rank": 3,
+          "artistNote": "Animal CollectiveのメンバーであるNoah Lennoxのソロ名義です。",
+          "albumNote": "2025年のツアーのために組んだ初めてのバンドで、ニューヨークのスタジオPower Stationに集まって録音。『Sinister Grift』の曲と過去の代表曲を演奏した、スタジオライブ盤です。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://pandabearmusic.bandcamp.com/album/pb-band-live-25-at-power-station"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/panda-bear-pb-band-live-25-at-power-station/"
+            }
+          ]
         },
         {
           "id": "apple:6836063228",
@@ -270,10 +444,24 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/rockie-rode-babylon/"
+              "url": "https://pitchfork.com/reviews/albums/rockie-rode-babylon/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "機知と感傷、辛辣なユーモアを交えた歌詞と、前作より自信に満ちた表現を評価しています。"
             }
           ],
-          "rank": 4
+          "rank": 4,
+          "artistNote": "ニューヨークのシンガーソングライター、Cate Osborneのソロ名義です。",
+          "albumNote": "2026年に発表した2作目のアルバム。Lucinda WilliamsやEmmylou Harrisなどに触発され、カントリー色を強め、自らプロデュースしています。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6836063228"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/rockie-rode-babylon/"
+            }
+          ]
         },
         {
           "id": "apple:6780962644",
@@ -289,10 +477,24 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/eliane-radigue-occam-xiii-occam-river-xi-occam-v/"
+              "url": "https://pitchfork.com/reviews/albums/eliane-radigue-occam-xiii-occam-river-xi-occam-v/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "ごくわずかな音の変化に耳を澄ませる奥深さを評価し、2曲の二重奏を特に高く見ています。"
             }
           ],
-          "rank": 5
+          "rank": 5,
+          "artistNote": "2026年2月に亡くなったフランスの作曲家。シンセサイザーを使った電子音楽を長く手がけ、後年は演奏家との共同作業によるアコースティック作品に取り組みました。",
+          "albumNote": "楽譜を使わず、奏者との対話から作る連作「Occam」の3作品を収録。ファゴットのDafne Vicente-SandovalとチェロのCharles Curtisが、独奏と二重奏で演奏しています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://blankformseditions.bandcamp.com/album/occam-xiii-occam-river-xi-occam-v"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/eliane-radigue-occam-xiii-occam-river-xi-occam-v/"
+            }
+          ]
         },
         {
           "artist": "Team Dresch",
@@ -307,11 +509,25 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/team-dresch-furthermore/"
+              "url": "https://pitchfork.com/reviews/albums/team-dresch-furthermore/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "長い空白を感じさせない、怒りと励ましを兼ね備えた快活でメロディアスなパンクを評価しています。"
             }
           ],
           "id": "apple:6785027277",
-          "rank": 6
+          "rank": 6,
+          "artistNote": "1990年代に登場した米ポートランドのパンクバンド。クィアの視点を打ち出すクィアコアの先駆者として知られます。",
+          "albumNote": "1996年の『Captain, My Captain』以来、約30年ぶりのアルバム。クィアの存在は消せないと歌う「Growing Underground」など、全12曲です。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://teamdresch.bandcamp.com/album/furthermore"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/team-dresch-furthermore/"
+            }
+          ]
         },
         {
           "artist": "Starcleaner Reunion",
@@ -326,11 +542,25 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/album/starcleaner-reunion-umbrella/"
+              "url": "https://pitchfork.com/reviews/album/starcleaner-reunion-umbrella/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "多様な影響と多くの楽器を緻密に重ねながら、滑らかで親しみやすい作品にまとめた点を評価しています。"
             }
           ],
           "id": "apple:6779682728",
-          "rank": 7
+          "rank": 7,
+          "artistNote": "ボーカルのJo Romanら、米ニュージャージー州の高校で出会ったメンバーを中心とするインディーポップバンドです。",
+          "albumNote": "初のフルアルバム。バンド自身が録音とプロデュースを手がけ、ギターにバンジョーやクラリネット、管楽器、手作りの楽器まで加えています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://starcleanerreunion.bandcamp.com/album/umbrella"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/album/starcleaner-reunion-umbrella/"
+            }
+          ]
         },
         {
           "artist": "Ninajirachi",
@@ -345,11 +575,25 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/ninajirachi-i-love-my-computer-all-my-friends-are-inside-it/"
+              "url": "https://pitchfork.com/reviews/albums/ninajirachi-i-love-my-computer-all-my-friends-are-inside-it/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "参加者がそれぞれの個性で原曲を作り替え、インターネットとともに育った体験を広げた点を評価しています。"
             }
           ],
           "id": "apple:6834948892",
-          "rank": 8
+          "rank": 8,
+          "artistNote": "オーストラリアのプロデューサー、Nina Wilsonのソロ名義。2025年に『I Love My Computer』でアルバムデビューしました。",
+          "albumNote": "そのデビューアルバムのリミックス集。Dylan Brady、underscores、Madeon、horsegiirLらが参加した全20曲です。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6834948892"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/ninajirachi-i-love-my-computer-all-my-friends-are-inside-it/"
+            }
+          ]
         },
         {
           "artist": "Polo Perks",
@@ -360,13 +604,23 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/polo-perks-3500/"
+              "url": "https://pitchfork.com/reviews/albums/polo-perks-3500/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "多彩なスタイルを取り入れたプロダクションと、それに埋もれない力強い個性を評価しています。一方で、曲調の落差がまとまりを弱めているとも指摘しています。"
             }
           ],
           "id": "url:music-radar.local/release/7a90c556f46be3668a809153",
           "rank": 9,
           "url": "https://music.apple.com/jp/search?term=Polo+Perks+3500",
-          "service": "Apple Music検索"
+          "service": "Apple Music検索",
+          "artistNote": "ニューヨークのハーレム出身のラッパー。Surf Gangの初期メンバーで、パンクの曲を使ったドリルのミックステープでも注目されました。",
+          "albumNote": "パンクやシューゲイズのループと、各地のラップのスタイルを行き来するアルバム。成功を誇る曲と、悩みを打ち明ける曲が並びます。",
+          "noteSources": [
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/polo-perks-3500/"
+            }
+          ]
         },
         {
           "artist": "Introspekt",
@@ -381,11 +635,25 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/introspekt-mutant-transmissions-ep/"
+              "url": "https://pitchfork.com/reviews/albums/introspekt-mutant-transmissions-ep/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "初期ダブステップとUKガラージへの敬意を土台に、より荒々しく官能的な音へ踏み出した点に注目しています。"
             }
           ],
           "id": "apple:6814447169",
-          "rank": 10
+          "rank": 10,
+          "artistNote": "ロサンゼルス出身、ニューヨークを拠点とするDJ、プロデューサーのSage Huntのソロ名義です。",
+          "albumNote": "2025年のデビューアルバム『Moving the Center』に続く8曲入りEP。ハードウェア機材を使い、2000年代初めのダブステップと米国のクラブ音楽を結びつけています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://sageintrospekt.bandcamp.com/album/mutant-transmissions-ep"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/introspekt-mutant-transmissions-ep/"
+            }
+          ]
         },
         {
           "artist": "Roc Marciano",
@@ -400,11 +668,25 @@
             {
               "publisher": "Stereogum",
               "series": "Album of the Week",
-              "url": "https://stereogum.com/2530073/album-of-the-week-roc-marciano-mount-marci-ii/reviews/album-of-the-week/"
+              "url": "https://stereogum.com/2530073/album-of-the-week-roc-marciano-mount-marci-ii/reviews/album-of-the-week/",
+              "reasonFrom": "Stereogumのレビューより",
+              "reason": "確立した型の中で、複雑な言葉遊びとビートの多彩さをさらに磨いた点を評価しています。"
             }
           ],
           "id": "apple:6844252871",
-          "rank": 11
+          "rank": 11,
+          "artistNote": "米ニューヨーク州ロングアイランド出身のラッパー、プロデューサー。ドラムを抑えた簡素なビートと、静かな語り口で知られます。",
+          "albumNote": "2020年の『Mt. Marci』の続編で、2026年2作目のアルバム。予告なしに発表され、Q-TipやAction Bronson、Errol Holdenが参加しています。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6844252871"
+            },
+            {
+              "name": "Stereogumのレビュー",
+              "url": "https://stereogum.com/2530073/album-of-the-week-roc-marciano-mount-marci-ii/reviews/album-of-the-week/"
+            }
+          ]
         },
         {
           "id": "apple:6844984231",
@@ -420,10 +702,24 @@
             {
               "publisher": "Bandcamp Daily",
               "series": "Album of the Day",
-              "url": "https://daily.bandcamp.com/album-of-the-day/justice-grand-theft-auto-vi-original-score-review"
+              "url": "https://daily.bandcamp.com/album-of-the-day/justice-grand-theft-auto-vi-original-score-review",
+              "reasonFrom": "Bandcamp Dailyのレビューより",
+              "reason": "1980年代のシンセ音楽を現代的に更新し、ゲームの壮大な場面を動かす音楽として紹介しています。"
             }
           ],
-          "rank": 12
+          "rank": 12,
+          "artistNote": "Xavier de RosnayとGaspard Augéによるフランスのエレクトロニック・デュオです。",
+          "albumNote": "ゲーム『Grand Theft Auto VI』のオリジナルスコア。2人にとって初めてのスコア作品で、1980年代の映画やドラマの記憶を手がかりに作った全51曲です。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6844984231"
+            },
+            {
+              "name": "Bandcamp Dailyのレビュー",
+              "url": "https://daily.bandcamp.com/album-of-the-day/justice-grand-theft-auto-vi-original-score-review"
+            }
+          ]
         },
         {
           "artist": "Shane Butler",
@@ -438,11 +734,25 @@
             {
               "publisher": "Bandcamp Daily",
               "series": "Album of the Day",
-              "url": "https://daily.bandcamp.com/album-of-the-day/shane-butler-heavy-debt-review"
+              "url": "https://daily.bandcamp.com/album-of-the-day/shane-butler-heavy-debt-review",
+              "reasonFrom": "Bandcamp Dailyのレビューより",
+              "reason": "過去のバンドから続くフォークロックとサイケデリアを、ひとつの到達点へ導いた作品と見ています。"
             }
           ],
           "id": "apple:6810370783",
-          "rank": 13
+          "rank": 13,
+          "artistNote": "QuiltとOlden Yolkでの活動で知られる、ロサンゼルス在住のシンガーソングライターです。",
+          "albumNote": "初のソロアルバム。Olden YolkのプロデューサーでもあるJon Nellenとほぼ2人で演奏し、ギターや多彩な打楽器に木管楽器を重ねています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://shanesbutler.bandcamp.com/album/heavy-debt"
+            },
+            {
+              "name": "Bandcamp Dailyのレビュー",
+              "url": "https://daily.bandcamp.com/album-of-the-day/shane-butler-heavy-debt-review"
+            }
+          ]
         },
         {
           "artist": "PENPALS",
@@ -452,16 +762,30 @@
           "service": "Apple Music",
           "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/45/75/e2/4575e209-28d6-ce4c-cab9-4cd32439d6a0/artwork.jpg/300x300bb.jpg",
           "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/45/75/e2/4575e209-28d6-ce4c-cab9-4cd32439d6a0/artwork.jpg/100x100bb.jpg",
-          "releaseDate": "2026-12-25",
+          "releaseDate": "2026-12-09",
           "picks": [
             {
               "publisher": "Bandcamp Daily",
               "series": "Album of the Day",
-              "url": "https://daily.bandcamp.com/album-of-the-day/penpals-penp4ls-review"
+              "url": "https://daily.bandcamp.com/album-of-the-day/penpals-penp4ls-review",
+              "reasonFrom": "Bandcamp Dailyのレビューより",
+              "reason": "長年の仲間らしい掛け合いを保ちながら、言葉とビートに深みが増した点を評価しています。"
             }
           ],
           "id": "apple:6840825492",
-          "rank": 14
+          "rank": 14,
+          "artistNote": "ラッパーのRapswellとBobby Noble、プロデューサーのSQによるニューヨークのヒップホップ・グループです。",
+          "albumNote": "グループ名を冠したシリーズの4作目。ソウルやファンク、ロックのサンプルを使ったビートに、ポップカルチャーや食べ物の話題を盛り込んだラップを乗せています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://pen-pals.bandcamp.com/album/penp4ls"
+            },
+            {
+              "name": "Bandcamp Dailyのレビュー",
+              "url": "https://daily.bandcamp.com/album-of-the-day/penpals-penp4ls-review"
+            }
+          ]
         },
         {
           "artist": "Scotch Rolex",
@@ -476,13 +800,28 @@
             {
               "publisher": "Bandcamp Daily",
               "series": "Album of the Day",
-              "url": "https://daily.bandcamp.com/album-of-the-day/scotch-rolex-kuzureta-kiroku-review"
+              "url": "https://daily.bandcamp.com/album-of-the-day/scotch-rolex-kuzureta-kiroku-review",
+              "reasonFrom": "Bandcamp Dailyのレビューより",
+              "reason": "これまでの陽気な作風から一転し、日本の楽器の響きを際立たせた、厳格な音作りに注目しています。"
             }
           ],
           "id": "apple:6829827673",
-          "rank": 15
+          "rank": 15,
+          "artistNote": "DJ Scotch Eggの名でも知られるShigeru Ishiharaのソロ名義。ベルリンを拠点に、多くの共同制作を重ねてきました。",
+          "albumNote": "自身のルーツである日本に目を向けたアルバム。日本の楽器や祭りのリズム、虫や鳥の声などを、型にとらわれず組み合わせています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://svbkvlt.bandcamp.com/album/kuzureta-kiroku"
+            },
+            {
+              "name": "Bandcamp Dailyのレビュー",
+              "url": "https://daily.bandcamp.com/album-of-the-day/scotch-rolex-kuzureta-kiroku-review"
+            }
+          ]
         }
-      ]
+      ],
+      "lead": "エレクトロニックが5作品、ヒップホップが4作品の週です。約30年ぶりのアルバムを出したパンクバンドや、ゲーム音楽に挑んだJusticeも並びます。"
     },
     {
       "id": "weekly-2026-12-11",
@@ -573,10 +912,20 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/atlas-sound-thanatos/"
+              "url": "https://pitchfork.com/reviews/albums/atlas-sound-thanatos/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "衰えや死の気配を、声とまばらな音の質感で描いた作品として、不穏な世界観に注目しています。"
             }
           ],
-          "rank": 1
+          "rank": 1,
+          "artistNote": "Deerhunterを率いたBradford Coxのソロ・プロジェクトです。",
+          "albumNote": "2011年以来となる4作目。アトランタの自宅の屋根裏で、すべての楽器を1人で演奏して録音しました。マリンバやピアノなど、余韻の短い音が中心です。",
+          "noteSources": [
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/atlas-sound-thanatos/"
+            }
+          ]
         },
         {
           "id": "apple:6818244685",
@@ -592,7 +941,9 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/slayyyter-worst-man-in-america/"
+              "url": "https://pitchfork.com/reviews/albums/slayyyter-worst-man-in-america/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "前作の刺激に、柔らかく感傷的な面を加え、表現の幅を広げた点を評価しています。"
             },
             {
               "publisher": "NPR Music",
@@ -600,7 +951,19 @@
               "url": "https://www.npr.org/2026/12/04/nx-s1-6062906/new-music-friday-the-best-albums-out-dec-4"
             }
           ],
-          "rank": 2
+          "rank": 2,
+          "artistNote": "米セントルイス出身のポップシンガー。2026年3月の3作目『WOR$T GIRL IN AMERICA』で広く注目されました。",
+          "albumNote": "その3作目と対になる作品。恋人の裏切りをきっかけに作られ、怒りから過去の見つめ直しまでを、クラブ音楽やロックを交えて歌っています。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6818244685"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/slayyyter-worst-man-in-america/"
+            }
+          ]
         },
         {
           "id": "apple:6782666203",
@@ -616,10 +979,24 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/willi-carlisle-the-universal-bubba/"
+              "url": "https://pitchfork.com/reviews/albums/willi-carlisle-the-universal-bubba/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "見過ごされがちな人々を、共感とユーモア、怒りを込めて描いた点を高く評価し、これまでの最高作としています。"
             }
           ],
-          "rank": 3
+          "rank": 3,
+          "artistNote": "米カンザス州出身、アーカンソー州を拠点とするフォークシンガー、詩人です。",
+          "albumNote": "Tyler Childersがプロデュースした全17曲。Childersのバンドとニューオーリンズの仮設スタジオで録音し、カントリーやケイジャン、ファンクにも手を広げています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://willicarlislemusic.bandcamp.com/album/the-universal-bubba"
+            },
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6782666203"
+            }
+          ]
         },
         {
           "id": "apple:6796358325",
@@ -635,10 +1012,24 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/piss-you-made-me-skin-on-linen/"
+              "url": "https://pitchfork.com/reviews/albums/piss-you-made-me-skin-on-linen/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "性暴力の痛みを、怒りと連帯を込めた轟音で内側から表現した点を評価しています。"
             }
           ],
-          "rank": 4
+          "rank": 4,
+          "artistNote": "カナダ・バンクーバーの4人組。パンクに詩やサウンドコラージュ、パフォーマンスアートを組み合わせています。",
+          "albumNote": "デビューアルバム。性暴力や、社会に根づいた性別の規範を題材に、語りや叫び、日常の音の録音を織り込んだ全15曲です。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://pisstheband.bandcamp.com/album/you-made-me-skin-on-linen"
+            },
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6796358325"
+            }
+          ]
         },
         {
           "artist": "Lambchop",
@@ -653,11 +1044,25 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/lambchop-demoed-ep/"
+              "url": "https://pitchfork.com/reviews/albums/lambchop-demoed-ep/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "ほかの音楽家に歌を委ね、バンドの姿を変え続けるKurt Wagnerの試みに注目しています。"
             }
           ],
           "id": "apple:6822354788",
-          "rank": 5
+          "rank": 5,
+          "artistNote": "Kurt Wagnerを中心に、1990年代から活動する米ナッシュビルのバンドです。",
+          "albumNote": "2026年のアルバム『Punching the Clown』の曲を、MJ LendermanやCircuit des Yeux、Alan Sparhawkらが簡素な演奏で歌った7曲入りの作品です。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://lambchop.bandcamp.com/album/demoed"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/lambchop-demoed-ep/"
+            }
+          ]
         },
         {
           "id": "apple:6795766313",
@@ -673,10 +1078,24 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/josh-johnson-animative/"
+              "url": "https://pitchfork.com/reviews/albums/josh-johnson-animative/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "サックスとジャズの語法を意外な方向へ広げながら、全体のまとまりも保っている点を評価しています。"
             }
           ],
-          "rank": 6
+          "rank": 6,
+          "artistNote": "シカゴ出身、ロサンゼルス在住のサックス奏者、プロデューサー。SMLやJeff ParkerのETA IVtetにも参加しています。",
+          "albumNote": "自身の名義では3作目。サックスでサンプラーやドラムマシンを操るなど、即興演奏と電子的な加工を溶け合わせています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://intlanthem.bandcamp.com/album/animative"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/josh-johnson-animative/"
+            }
+          ]
         },
         {
           "artist": "Sheherazaad",
@@ -691,11 +1110,25 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/sheherazaad-khudgarzi/"
+              "url": "https://pitchfork.com/reviews/albums/sheherazaad-khudgarzi/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "社会から外れた女性たちを、複数の視点から繊細に、熱を込めて描いた点を評価しています。"
             }
           ],
           "id": "apple:6797494016",
-          "rank": 7
+          "rank": 7,
+          "artistNote": "米国のシンガー、作曲家。西洋クラシックと南アジアの音楽を背景に、独自のフォークやポップを作っています。",
+          "albumNote": "初のフルアルバムで、題名は「身勝手さ」の意味。身勝手と呼ばれる女性たちを主人公に、南アジアや中東の楽器と、動物や天候の録音を組み合わせています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://sheherazaad.bandcamp.com/album/khudgarzi"
+            },
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6797494016"
+            }
+          ]
         },
         {
           "artist": "Trá Pháidín",
@@ -710,11 +1143,25 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/tra-phaidin-cloch-s-clai/"
+              "url": "https://pitchfork.com/reviews/albums/tra-phaidin-cloch-s-clai/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "アイルランド語を守ろうとする思いを、遊び心と批評性のある幅広い音楽で示した点を評価しています。"
             }
           ],
           "id": "apple:6781755804",
-          "rank": 8
+          "rank": 8,
+          "artistNote": "2019年に結成されたアイルランドのバンド。伝統音楽にジャズやロックを交え、アイルランド語で歌っています。",
+          "albumNote": "Flann O'Brienの風刺小説『An Béal Bocht』に触発された作品。各地に残る石積みの壁を言語の象徴に見立て、住宅問題や観光化にも触れています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://trawfawdeen.bandcamp.com/album/cloch-s-cla"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/tra-phaidin-cloch-s-clai/"
+            }
+          ]
         },
         {
           "artist": "Real Bad Man / Fly Anakin",
@@ -725,13 +1172,28 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/real-bad-man-fly-anakin-bad-blade/"
+              "url": "https://pitchfork.com/reviews/albums/real-bad-man-fly-anakin-bad-blade/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "2人の個性がかみ合い、ゆとりのあるラップとくすんだビートが自然に流れる点を評価しています。"
             }
           ],
           "id": "url:music-radar.local/release/b827857a9f952d00482c45e1",
           "rank": 9,
-          "url": "https://music.apple.com/jp/search?term=Real+Bad+Man+%2F+Fly+Anakin+Bad+Blade",
-          "service": "Apple Music検索"
+          "url": "https://realbadman.bandcamp.com/album/bad-blade",
+          "service": "Bandcamp",
+          "artistNote": "Real Bad Manはロサンゼルスのプロデューサー、デザイナー。Fly Anakinは米バージニア州リッチモンド育ちのラッパーです。",
+          "albumNote": "2人による全13曲の共作アルバム。ソウルのループやストリングス、サックスを使ったビートに、細かな情景を連ねるラップを乗せています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://realbadman.bandcamp.com/album/bad-blade"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/real-bad-man-fly-anakin-bad-blade/"
+            }
+          ],
+          "releaseDate": "2026-11-20"
         },
         {
           "id": "url:https://boomkat.com/artists/harmony-index/releases/gltjgbyt/lights-on",
@@ -747,10 +1209,24 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/harmony-index-lights-on/"
+              "url": "https://pitchfork.com/reviews/albums/harmony-index-lights-on/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "かすみがかったクラブ音楽を、確かなポップの作曲力と意外な展開で聴かせる点を評価しています。"
             }
           ],
-          "rank": 10
+          "rank": 10,
+          "artistNote": "ロサンゼルスのソングライター、Nico Leibmanのソロ名義。Ana RoxanneやJessica Prattのツアーにも参加しています。",
+          "albumNote": "デビューアルバム。1990年代のハウスやブレイクビーツを、夢見心地のポップやR&Bと結びつけた全12曲です。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://harmonyindexmp3.bandcamp.com/album/lights-on"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/harmony-index-lights-on/"
+            }
+          ]
         },
         {
           "artist": "King Gizzard & The Lizard Wizard",
@@ -765,11 +1241,25 @@
             {
               "publisher": "Stereogum",
               "series": "Album of the Week",
-              "url": "https://stereogum.com/2523424/album-of-the-week-king-gizzard-the-lizard-wizard-entropy/reviews/album-of-the-week/"
+              "url": "https://stereogum.com/2523424/album-of-the-week-king-gizzard-the-lizard-wizard-entropy/reviews/album-of-the-week/",
+              "reasonFrom": "Stereogumのレビューより",
+              "reason": "作品ごとに姿を変え、決めた方向へ全力で踏み込むバンドの姿勢を評価しています。"
             }
           ],
           "id": "apple:6830601305",
-          "rank": 11
+          "rank": 11,
+          "artistNote": "オーストラリアの6人組ロックバンド。サイケデリックロックからメタル、ジャズまで、作品ごとに作風を変えています。",
+          "albumNote": "2026年2作目のアルバム。前作『Alien Metal』に続いてモジュラーシンセを軸にし、速いビートのダンス音楽を8曲途切れなく展開します。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6830601305"
+            },
+            {
+              "name": "Stereogumのレビュー",
+              "url": "https://stereogum.com/2523424/album-of-the-week-king-gizzard-the-lizard-wizard-entropy/reviews/album-of-the-week/"
+            }
+          ]
         },
         {
           "artist": "Yeule",
@@ -788,7 +1278,19 @@
             }
           ],
           "id": "apple:6828676997",
-          "rank": 12
+          "rank": 12,
+          "artistNote": "シンガポール出身のアーティスト、Nat Ćmielのソロ名義。電子音楽を軸にしたポップで知られます。",
+          "albumNote": "『Evangelic Girl Is a Gun』に続く5曲入りEP。終末後の世界を舞台にしたサイボーグの恋物語という設定で、歪んだシンセと速いビートを使っています。",
+          "noteSources": [
+            {
+              "name": "Stereogumの記事",
+              "url": "https://stereogum.com/2515438/yeule-hysterique/music"
+            },
+            {
+              "name": "Spectrum Cultureのレビュー",
+              "url": "https://spectrumculture.com/2026/12/10/yeule-ae-review/"
+            }
+          ]
         },
         {
           "artist": "SOAK",
@@ -807,7 +1309,15 @@
             }
           ],
           "id": "apple:6810744638",
-          "rank": 13
+          "rank": 13,
+          "artistNote": "北アイルランドのデリー出身のシンガーソングライター、Bridie Monds-Watsonのソロ名義です。",
+          "albumNote": "自己免疫の病気で声を失い、回復を経て完成させたアルバム。20代後半の喜びや痛み、家族の病、過ぎた恋を、具体的な情景とともに歌っています。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6810744638"
+            }
+          ]
         },
         {
           "artist": "Morphine",
@@ -827,11 +1337,25 @@
             {
               "publisher": "Bandcamp Daily",
               "series": "Album of the Day",
-              "url": "https://daily.bandcamp.com/album-of-the-day/morphine-cocoon-review"
+              "url": "https://daily.bandcamp.com/album-of-the-day/morphine-cocoon-review",
+              "reasonFrom": "Bandcamp Dailyのレビューより",
+              "reason": "円熟した演奏と緊密な曲作りを評価し、バンドの物語を締めくくるのにふさわしい作品としています。"
             }
           ],
           "id": "apple:6793997982",
-          "rank": 14
+          "rank": 14,
+          "artistNote": "1989年に米マサチューセッツ州で結成されたバンド。2弦ベースとサックス、ドラムによる独特の編成で知られます。1999年にボーカルのMark Sandmanが急逝し、活動を終えました。",
+          "albumNote": "1998年から99年に録音され、未発表のままだったアルバム。サックスのDana Colleyが新たな演奏を加えて完成させました。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6793997982"
+            },
+            {
+              "name": "Bandcamp Dailyのレビュー",
+              "url": "https://daily.bandcamp.com/album-of-the-day/morphine-cocoon-review"
+            }
+          ]
         },
         {
           "artist": "Damon Locks & D-Composed",
@@ -851,11 +1375,25 @@
             {
               "publisher": "Bandcamp Daily",
               "series": "Album of the Day",
-              "url": "https://daily.bandcamp.com/album-of-the-day/damon-locks-d-composed-dawning-review"
+              "url": "https://daily.bandcamp.com/album-of-the-day/damon-locks-d-composed-dawning-review",
+              "reasonFrom": "Bandcamp Dailyのレビューより",
+              "reason": "弦楽四重奏と電子音を対等に組み合わせ、予想外の形へ発展させた点を評価しています。"
             }
           ],
           "id": "apple:6804977940",
-          "rank": 15
+          "rank": 15,
+          "artistNote": "Damon Locksはシカゴの音楽家。D-Composedは、同じくシカゴで活動するブラックミュージシャンの室内楽グループです。",
+          "albumNote": "2026年4月、旧小学校を再生したシカゴの施設で録音した共演ライブ。サンプリングと語りに、即興を交えた弦楽四重奏が応えます。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://intlanthem.bandcamp.com/album/dawning"
+            },
+            {
+              "name": "Bandcamp Dailyのレビュー",
+              "url": "https://daily.bandcamp.com/album-of-the-day/damon-locks-d-composed-dawning-review"
+            }
+          ]
         },
         {
           "artist": "Various Artists",
@@ -871,11 +1409,25 @@
             {
               "publisher": "Bandcamp Daily",
               "series": "Album of the Day",
-              "url": "https://daily.bandcamp.com/album-of-the-day/various-artists-sound-city-joburg-south-africas-township-soul-1969-1981-review"
+              "url": "https://daily.bandcamp.com/album-of-the-day/various-artists-sound-city-joburg-south-africas-township-soul-1969-1981-review",
+              "reasonFrom": "Bandcamp Dailyのレビューより",
+              "reason": "アメリカのソウルと現地の音楽が結びついた、当時のダンスフロアの熱気を伝える作品として紹介しています。"
             }
           ],
           "id": "apple:6810596045",
-          "rank": 16
+          "rank": 16,
+          "artistNote": "Dudu MazibukoやThe Elite Swingstersなど、当時のヨハネスブルグの音楽を担った歌手やバンドを集めています。",
+          "albumNote": "1969年から81年の南アフリカで録音された22曲の編集盤。ソウルやファンク、ジャズが混ざり合った「タウンシップ・ソウル」を、レーベルAnalog Africaがまとめました。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://analogafrica.bandcamp.com/album/sound-city-joburg-south-africas-township-soul-1969-1981-analog-africa-nr-47"
+            },
+            {
+              "name": "Bandcamp Dailyのレビュー",
+              "url": "https://daily.bandcamp.com/album-of-the-day/various-artists-sound-city-joburg-south-africas-township-soul-1969-1981-review"
+            }
+          ]
         },
         {
           "artist": "Anton Anishchanka",
@@ -890,11 +1442,25 @@
             {
               "publisher": "Bandcamp Daily",
               "series": "Album of the Day",
-              "url": "https://daily.bandcamp.com/album-of-the-day/anton-anishchanka-imsara-review"
+              "url": "https://daily.bandcamp.com/album-of-the-day/anton-anishchanka-imsara-review",
+              "reasonFrom": "Bandcamp Dailyのレビューより",
+              "reason": "自然の音と人の演奏や語りを対話させ、とりわけ声を中心に据えた場面を高く評価しています。"
             }
           ],
           "id": "apple:6823506231",
-          "rank": 17
+          "rank": 17,
+          "artistNote": "ベラルーシのミンスクを拠点とするサウンドアーティスト。伝統音楽の研究にも取り組んでいます。",
+          "albumNote": "四季を通じてベラルーシの湿地を訪ねて制作。鳥やカエルの声、住民の語りや民謡に、ピアノやクラリネット、電子音を重ねています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://antonanishchanka.bandcamp.com/album/im-ara"
+            },
+            {
+              "name": "Bandcamp Dailyのレビュー",
+              "url": "https://daily.bandcamp.com/album-of-the-day/anton-anishchanka-imsara-review"
+            }
+          ]
         },
         {
           "artist": "Saba Lou",
@@ -909,11 +1475,25 @@
             {
               "publisher": "Bandcamp Daily",
               "series": "Album of the Day",
-              "url": "https://daily.bandcamp.com/album-of-the-day/saba-lou-nothing-but-love"
+              "url": "https://daily.bandcamp.com/album-of-the-day/saba-lou-nothing-but-love",
+              "reasonFrom": "Bandcamp Dailyのレビューより",
+              "reason": "遊び心のある歌詞と軽やかなギターに加え、後半で見せる成熟した歌を評価しています。"
             }
           ],
           "id": "apple:6802387882",
-          "rank": 18
+          "rank": 18,
+          "artistNote": "ベルリンを拠点とするシンガーソングライター。6歳で初めて録音し、10代で2枚のアルバムを発表しました。",
+          "albumNote": "2018年の前作以来となる3作目。生化学を学んだ経験や新しい恋、内面の変化を題材に、成長の過程をたどります。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://sabalou.bandcamp.com/album/nothing-but-love"
+            },
+            {
+              "name": "Bandcamp Dailyのレビュー",
+              "url": "https://daily.bandcamp.com/album-of-the-day/saba-lou-nothing-but-love"
+            }
+          ]
         },
         {
           "artist": "Fabian Almazan",
@@ -932,7 +1512,15 @@
             }
           ],
           "id": "apple:6817413952",
-          "rank": 19
+          "rank": 19,
+          "artistNote": "キューバ生まれ、米マイアミ育ちのピアニスト、作曲家。ニューヨークを拠点に活動しています。",
+          "albumNote": "初めてのソロピアノ・アルバム。約10年にわたって向き合ってきた、気候変動と環境をめぐる公正さを主題にしています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://fabianalmazan.bandcamp.com/album/a-world-of-wounds"
+            }
+          ]
         },
         {
           "id": "apple:6842594048",
@@ -951,7 +1539,15 @@
               "url": "https://www.npr.org/2026/12/04/nx-s1-6062906/new-music-friday-the-best-albums-out-dec-4"
             }
           ],
-          "rank": 20
+          "rank": 20,
+          "artistNote": "米ヒューストン出身のラッパー、シンガー、プロデューサー。Travis ScottのJACKBOYSの一員としても活動してきました。",
+          "albumNote": "『OCTANE』に続く、2026年2作目のアルバム。USHERやFKA twigs、Tame Impala、YoungBoy Never Broke Againらが参加しています。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6842594048"
+            }
+          ]
         },
         {
           "id": "apple:6823417072",
@@ -970,7 +1566,15 @@
               "url": "https://www.npr.org/2026/12/04/nx-s1-6062906/new-music-friday-the-best-albums-out-dec-4"
             }
           ],
-          "rank": 21
+          "rank": 21,
+          "artistNote": "ニューヨークとワシントンD.C.で育ったElla Mooreのソロ名義。歌と作曲を軸に、分野をまたいで活動しています。",
+          "albumNote": "2作目のアルバム『CUNTRY』の後日談にあたるEP。フォークやロック、パンクを取り入れ、生き抜くことや助け合い、アメリカンドリームの矛盾を見つめています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://cleoforshort.bandcamp.com/album/is-this-how-empires-die"
+            }
+          ]
         },
         {
           "artist": "Ninos du Brasil",
@@ -989,9 +1593,18 @@
             }
           ],
           "id": "apple:6821018261",
-          "rank": 22
+          "rank": 22,
+          "artistNote": "ブラジルの打楽器音楽バトゥカーダとテクノを組み合わせる、イタリアの2人組です。",
+          "albumNote": "キノコや菌類が地下に広げる網の目を、アンダーグラウンド文化になぞらえたアルバム。反復する打楽器に、これまで使わなかったギターを加え、歌も前面に出しています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://ninosdubrasil.bandcamp.com/album/ordem-micelial"
+            }
+          ]
         }
-      ]
+      ],
+      "lead": "3作品は2つの媒体が選出しました。ロックやジャズを中心に、南アフリカの編集盤やベラルーシの湿地で録音した作品まで、多彩な22作品が並ぶ週です。"
     },
     {
       "id": "weekly-2026-12-04",
@@ -1092,10 +1705,24 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/radie-peat-no-human-tongue-can-tell/"
+              "url": "https://pitchfork.com/reviews/albums/radie-peat-no-human-tongue-can-tell/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "深みのある歌声を中心に据え、異なる時代の歌を生き生きと結びつけた点を高く評価しています。"
             }
           ],
-          "rank": 1
+          "rank": 1,
+          "artistNote": "アイルランドのフォークバンドLankumのメンバーで、ØXNでも活動するダブリンの歌手です。",
+          "albumNote": "初のソロアルバム。アイルランドや英国、米国の古い歌を中心に、複雑な立場に置かれた女性の物語を選び、ほぼすべての楽器を1人で演奏しています。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6800850186"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/radie-peat-no-human-tongue-can-tell/"
+            }
+          ]
         },
         {
           "artist": "Chxrry",
@@ -1110,11 +1737,25 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/chxrry-u-me-and-my-ego-deluxe/"
+              "url": "https://pitchfork.com/reviews/albums/chxrry-u-me-and-my-ego-deluxe/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "2010年代のR&Bの華やかさとシンセポップを合わせ、自信に満ちた歌を聴かせる点を評価しています。"
             }
           ],
           "id": "apple:6830053681",
-          "rank": 2
+          "rank": 2,
+          "artistNote": "カナダ・トロント出身のR&Bシンガー、Lydia Habtemariamのソロ名義。The WeekndのレーベルXOが契約した初の女性アーティストです。",
+          "albumNote": "デビューアルバムに4曲を加えたデラックス版。SNSで広まった「Main Character」を収め、Mariah the ScientistやCash Cobainも参加しています。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6830053681"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/chxrry-u-me-and-my-ego-deluxe/"
+            }
+          ]
         },
         {
           "artist": "RÓIS",
@@ -1130,16 +1771,36 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/rois-mo-lean/"
+              "url": "https://pitchfork.com/reviews/albums/rois-mo-lean/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "抑え込まれてきた弔いの風習を、電子音と伝統歌を通して、悲しみを分かち合う表現としてよみがえらせた点を評価しています。"
             },
             {
               "publisher": "Bandcamp Daily",
               "series": "Album of the Day",
-              "url": "https://daily.bandcamp.com/album-of-the-day/rois-mo-lean-review"
+              "url": "https://daily.bandcamp.com/album-of-the-day/rois-mo-lean-review",
+              "reasonFrom": "Bandcamp Dailyのレビューより",
+              "reason": "忘れられかけた追悼の歌を、激しさと現代的な音で新しい世代へつないだ点を評価しています。"
             }
           ],
           "id": "apple:6807953986",
-          "rank": 3
+          "rank": 3,
+          "artistNote": "北アイルランドのファーマナ出身の歌手、作曲家、Rose Connollyのソロ名義。伝統音楽の家庭に育ち、アイルランド語の歌に電子音楽を取り入れています。",
+          "albumNote": "亡き人を悼む風習「キーニング」を題材にした2作目。2024年にアイルランドで発表され、2026年11月に1曲を加えて世界で発売されました。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://roismusicroismusic.bandcamp.com/album/mo-l-an"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/rois-mo-lean/"
+            },
+            {
+              "name": "Bandcamp Dailyのレビュー",
+              "url": "https://daily.bandcamp.com/album-of-the-day/rois-mo-lean-review"
+            }
+          ]
         },
         {
           "artist": "Nickolas Mohanna",
@@ -1154,11 +1815,25 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/nickolas-mohanna-whistler/"
+              "url": "https://pitchfork.com/reviews/albums/nickolas-mohanna-whistler/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "音の密度と余白の釣り合いがとれ、一日の感情の移ろいを感じさせる構成を評価しています。"
             }
           ],
           "id": "apple:6823024620",
-          "rank": 4
+          "rank": 4,
+          "artistNote": "ニューヨークを拠点とする音楽家、作曲家です。",
+          "albumNote": "アコースティックとエレクトリックのギターにピアノを交え、フィードバックの響きで形作った6曲。ドラムのGreg FoxとRyan Jewell、大正琴のJef Mertensが参加しています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://nickolasmohanna.bandcamp.com/album/whistler"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/nickolas-mohanna-whistler/"
+            }
+          ]
         },
         {
           "artist": "Snoh Aalegra",
@@ -1173,11 +1848,25 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/snoh-aalegra-legendary-love/"
+              "url": "https://pitchfork.com/reviews/albums/snoh-aalegra-legendary-love/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "豊かなシンセとファンクの響きで、満たされない思いを描いた点を評価し、これまでで最も意欲的な作品としています。"
             }
           ],
           "id": "apple:6819862096",
-          "rank": 5
+          "rank": 5,
+          "artistNote": "スウェーデンとイランにルーツを持つR&Bシンガー。Princeから指導を受けたことでも知られます。",
+          "albumNote": "2021年以来となる4作目。自身の恋愛をもとに、1980〜90年代のR&Bへの敬意を込めた全13曲です。Jimmy Jam & Terry LewisやNile Rodgersらが参加しています。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6819862096"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/snoh-aalegra-legendary-love/"
+            }
+          ]
         },
         {
           "artist": "Kim Deal",
@@ -1192,11 +1881,21 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/kim-deal-live-at-the-barbican/"
+              "url": "https://pitchfork.com/reviews/albums/kim-deal-live-at-the-barbican/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "管弦楽が曲に豊かさを加え、存在感のある歌声を引き立てている点を評価しています。"
             }
           ],
           "id": "apple:6815316557",
-          "rank": 6
+          "rank": 6,
+          "artistNote": "PixiesやThe Breeders、The Ampsで活動してきた米国のシンガーソングライターです。",
+          "albumNote": "ロンドンのバービカンで、13人のオーケストラや合唱と共演したライブ盤。初のソロアルバム『Nobody Loves You More』の曲を中心に、The Breedersの曲も演奏しています。",
+          "noteSources": [
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/kim-deal-live-at-the-barbican/"
+            }
+          ]
         },
         {
           "artist": "cute",
@@ -1207,13 +1906,28 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/cute-history-is-not-woven-by-innocent-hands/"
+              "url": "https://pitchfork.com/reviews/albums/cute-history-is-not-woven-by-innocent-hands/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "轟音と物語性を結びつけ、ポストハードコアとポストロックを均整のとれた形で融合した点を評価しています。"
             }
           ],
           "id": "url:music-radar.local/release/635f9acb1f39b2c7d2183f01",
           "rank": 7,
-          "url": "https://music.apple.com/jp/search?term=cute+history+is+not+woven+by+innocent+hands",
-          "service": "Apple Music検索"
+          "url": "https://acuteband.bandcamp.com/album/history-is-not-woven-by-innocent-hands",
+          "service": "Bandcamp",
+          "artistNote": "カナダ・ハミルトンの4人組。暗闇の中、ヘッドランプの明かりだけで向かい合って演奏するライブでも知られます。",
+          "albumNote": "初のアルバム。10分前後の5曲で、不穏な静けさから激しい轟音へと進みながら、社会の不安や心の混乱を描いています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://acuteband.bandcamp.com/album/history-is-not-woven-by-innocent-hands"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/cute-history-is-not-woven-by-innocent-hands/"
+            }
+          ],
+          "releaseDate": "2026-10-30"
         },
         {
           "id": "apple:6801596383",
@@ -1229,10 +1943,24 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/aaron-dilloway-no-skill-comedy-mind-reading/"
+              "url": "https://pitchfork.com/reviews/albums/aaron-dilloway-no-skill-comedy-mind-reading/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "笑いと恐怖の境目を行く、創作の幅広さを示した点に注目しています。一方で、過去作よりまとまりに欠けるとも指摘しています。"
             }
           ],
-          "rank": 8
+          "rank": 8,
+          "artistNote": "米中西部のノイズ音楽を代表する音楽家の1人。Wolf Eyesの元メンバーで、オハイオ州でレーベル兼レコード店Hanson Recordsを営んでいます。",
+          "albumNote": "2017年以来のソロアルバムで、3部作の完結編。約10年分の素材から、フィードバックや拾った音、声の即興を組み合わせています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://aarondilloway.bandcamp.com/album/no-skill-comedy-mind-reading"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/aaron-dilloway-no-skill-comedy-mind-reading/"
+            }
+          ]
         },
         {
           "artist": "Camden Malik",
@@ -1247,11 +1975,25 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/camden-malik-40-acres/"
+              "url": "https://pitchfork.com/reviews/albums/camden-malik-40-acres/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "力の抜けたラップと、簡素で冷たいビートの相性を評価しています。一方で、短さゆえに下書きのように聞こえる曲もあるとしています。"
             }
           ],
           "id": "apple:6816157297",
-          "rank": 9
+          "rank": 9,
+          "artistNote": "米サクラメント出身、ワシントンD.C.周辺を拠点とするラッパー。MIKEのレーベル10kに所属しています。",
+          "albumNote": "MIKEとSurf GangのElipropperrが制作を統括した、約20分の作品。NiontayやRockitneedspaceらが参加しています。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6816157297"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/camden-malik-40-acres/"
+            }
+          ]
         },
         {
           "artist": "Thoom",
@@ -1266,11 +2008,21 @@
             {
               "publisher": "Pitchfork",
               "series": "10 Best Reviewed Albums",
-              "url": "https://pitchfork.com/reviews/albums/thoom-everyday-everything-is-at-stake/"
+              "url": "https://pitchfork.com/reviews/albums/thoom-everyday-everything-is-at-stake/",
+              "reasonFrom": "Pitchforkのレビューより",
+              "reason": "ハイパーポップとアラブ音楽の楽器を組み合わせ、激しさと劇的な歌心を両立させた点を評価しています。"
             }
           ],
           "id": "apple:6797823317",
-          "rank": 10
+          "rank": 10,
+          "artistNote": "ベイルートからロサンゼルスへ拠点を移したZeynab Marwanのソロ名義です。",
+          "albumNote": "デビュー作。Dylan BradyやBassvictimのIke Clatemanと組み、攻撃的なクラブ音楽にウードなどの響きを重ねています。",
+          "noteSources": [
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/thoom-everyday-everything-is-at-stake/"
+            }
+          ]
         },
         {
           "artist": "Danz CM",
@@ -1285,11 +2037,25 @@
             {
               "publisher": "Stereogum",
               "series": "Album of the Week",
-              "url": "https://stereogum.com/2518002/album-of-the-week-danz-cm-the-interdimensional-extraterrestrial-time-travelers-society/reviews/album-of-the-week/"
+              "url": "https://stereogum.com/2518002/album-of-the-week-danz-cm-the-interdimensional-extraterrestrial-time-travelers-society/reviews/album-of-the-week/",
+              "reasonFrom": "Stereogumのレビューより",
+              "reason": "日常の題材を、浮遊感のあるシンセと重ねた歌で幻想的な体験に変えた点を評価しています。"
             }
           ],
           "id": "apple:6832414928",
-          "rank": 11
+          "rank": 11,
+          "artistNote": "米国の音楽家、Danielle Johnsonのソロ名義。以前はComputer Magicの名で活動し、シンセサイザーの歴史を扱う雑誌『Synth History』も創刊しました。",
+          "albumNote": "自宅スタジオで作詞作曲、録音、プロデュースを手がけたアルバム。宇宙や時間を思わせるシンセポップに、ニューウェーブ風のギターも交えています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://danzcm.bandcamp.com/album/the-interdimensional-extraterrestrial-time-travelers-society"
+            },
+            {
+              "name": "Stereogumのレビュー",
+              "url": "https://stereogum.com/2518002/album-of-the-week-danz-cm-the-interdimensional-extraterrestrial-time-travelers-society/reviews/album-of-the-week/"
+            }
+          ]
         },
         {
           "artist": "Lambchop",
@@ -1308,7 +2074,19 @@
             }
           ],
           "id": "apple:6822354788",
-          "rank": 12
+          "rank": 12,
+          "artistNote": "Kurt Wagnerを中心に、1990年代から活動する米ナッシュビルのバンドです。",
+          "albumNote": "2026年のアルバム『Punching the Clown』の曲を、MJ LendermanやCircuit des Yeux、Alan Sparhawkらが簡素な演奏で歌った7曲入りの作品です。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://lambchop.bandcamp.com/album/demoed"
+            },
+            {
+              "name": "Pitchforkのレビュー",
+              "url": "https://pitchfork.com/reviews/albums/lambchop-demoed-ep/"
+            }
+          ]
         },
         {
           "artist": "Nicole Mitchell & Joe Westerlund",
@@ -1327,7 +2105,15 @@
             }
           ],
           "id": "apple:6793695090",
-          "rank": 13
+          "rank": 13,
+          "artistNote": "Nicole Mitchellは、シカゴの前衛音楽団体AACMの代表も務めたフルート奏者、作曲家。Joe Westerlundは、ロックからジャズ、即興音楽まで手がける打楽器奏者です。",
+          "albumNote": "ノースカロライナ州の森の中のスタジオで、2日間かけて録音した共演作。音を重ね録りせず、フルートと打楽器、電子音による即興の流れを生かしています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://nicolemitchell.bandcamp.com/album/written-in-the-universe"
+            }
+          ]
         },
         {
           "artist": "Julianna Barwick and Mary Lattimore",
@@ -1346,7 +2132,19 @@
             }
           ],
           "id": "apple:6802745088",
-          "rank": 14
+          "rank": 14,
+          "artistNote": "Julianna Barwickは声とシンセ、Mary Lattimoreはハープを軸に活動する、アンビエントの音楽家です。",
+          "albumNote": "五輪メダリストのクロスカントリースキー選手、Jessie Digginsを追ったドキュメンタリーのスコア。2026年1月の『Tragic Magic』に続く2人の共作です。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://juliannabarwick.bandcamp.com/album/threshold-original-motion-picture-score"
+            },
+            {
+              "name": "Tape Opの記事",
+              "url": "https://tapeop.com/blog/2026/11/23/new-music-from-mary-lattimore-and-julianna-barwick-threshold"
+            }
+          ]
         },
         {
           "artist": "Appleseed",
@@ -1365,7 +2163,19 @@
             }
           ],
           "id": "apple:6822026639",
-          "rank": 15
+          "rank": 15,
+          "artistNote": "米ラスベガスのパンクバンドです。",
+          "albumNote": "デビューアルバム。パンクやポストハードコア、グランジを取り入れた全9曲で、先行曲「Listen to Me」では米国の医療制度への憤りを歌っています。",
+          "noteSources": [
+            {
+              "name": "Alternative Pressの記事",
+              "url": "https://www.altpress.com/appleseed-listen-to-me-video-watch/"
+            },
+            {
+              "name": "Music Existenceの記事",
+              "url": "https://musicexistence.com/2026/11/20/appleseed-releases-debut-album-morning-blue-announces-west-coast-tour/"
+            }
+          ]
         },
         {
           "artist": "Lael Neale",
@@ -1384,7 +2194,15 @@
             }
           ],
           "id": "apple:6792738942",
-          "rank": 16
+          "rank": 16,
+          "artistNote": "ロサンゼルスのシンガーソングライター。オムニコードを使った、簡素で手作り感のある録音で知られます。",
+          "albumNote": "自身のレーベルから出した初めての作品。長年組むGuy Blakesleeと、自宅のキッチンでカセットの8トラック機に録音した約28分のアルバムです。不安から希望へ向かう心の動きをたどります。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://laelneale.bandcamp.com/album/as-killers-do"
+            }
+          ]
         },
         {
           "artist": "Wayfarer",
@@ -1399,11 +2217,25 @@
             {
               "publisher": "Bandcamp Daily",
               "series": "Album of the Day",
-              "url": "https://daily.bandcamp.com/album-of-the-day/wayfarer-riders-of-the-setting-sun-review"
+              "url": "https://daily.bandcamp.com/album-of-the-day/wayfarer-riders-of-the-setting-sun-review",
+              "reasonFrom": "Bandcamp Dailyのレビューより",
+              "reason": "作風を大きく変えながらも、従来の重みを残し、耳に残るメロディーを聴かせる点を評価しています。"
             }
           ],
           "id": "apple:6808278617",
-          "rank": 17
+          "rank": 17,
+          "artistNote": "米デンバーのバンド。アメリカ西部の歴史を題材にしたブラックメタルで知られてきました。",
+          "albumNote": "ブラックメタルから離れた初めてのアルバム。アコースティックギターとカントリー調の歌を軸にした、ゴシックなアメリカーナです。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://wayfarercolorado.bandcamp.com/album/riders-of-the-setting-sun"
+            },
+            {
+              "name": "Bandcamp Dailyのレビュー",
+              "url": "https://daily.bandcamp.com/album-of-the-day/wayfarer-riders-of-the-setting-sun-review"
+            }
+          ]
         },
         {
           "artist": "Soup Activists",
@@ -1418,11 +2250,25 @@
             {
               "publisher": "Bandcamp Daily",
               "series": "Album of the Day",
-              "url": "https://daily.bandcamp.com/album-of-the-day/soup-activists-where-the-rubbish-goes-review"
+              "url": "https://daily.bandcamp.com/album-of-the-day/soup-activists-where-the-rubbish-goes-review",
+              "reasonFrom": "Bandcamp Dailyのレビューより",
+              "reason": "短い曲に詰め込まれた親しみやすいメロディーを評価し、今年屈指のノイジーなポップ作品としています。"
             }
           ],
           "id": "apple:6817371474",
-          "rank": 18
+          "rank": 18,
+          "artistNote": "米セントルイスのMartin Meyerによるプロジェクト。以前はLumpy and the Dumpersで活動していました。",
+          "albumNote": "3作目のアルバム。ケンタッキー州の古い集会所で、ほぼすべての楽器を1人で演奏しました。勢いのあるギターポップを中心に、約25分で駆け抜けます。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://soupactivists.bandcamp.com/album/where-the-rubbish-goes"
+            },
+            {
+              "name": "Bandcamp Dailyのレビュー",
+              "url": "https://daily.bandcamp.com/album-of-the-day/soup-activists-where-the-rubbish-goes-review"
+            }
+          ]
         },
         {
           "artist": "Pharaoh Overlord",
@@ -1437,11 +2283,25 @@
             {
               "publisher": "Bandcamp Daily",
               "series": "Album of the Day",
-              "url": "https://daily.bandcamp.com/album-of-the-day/pharaoh-overlord-7-review"
+              "url": "https://daily.bandcamp.com/album-of-the-day/pharaoh-overlord-7-review",
+              "reasonFrom": "Bandcamp Dailyのレビューより",
+              "reason": "輝くシンセと低いうなり声という意外な組み合わせを、自由な発想で成り立たせた点を評価しています。"
             }
           ],
           "id": "apple:6804660032",
-          "rank": 19
+          "rank": 19,
+          "artistNote": "フィンランドのバンドCircleのメンバーが2000年に始めたプロジェクト。現在はJussi LehtisaloとTomi Leppänenが中心です。",
+          "albumNote": "シンセを前面に出したロックに、Aaron Turnerのデスメタル風の歌を組み合わせた5曲。Richard Dawsonも高い裏声で参加しています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://pharaohoverlord.bandcamp.com/album/7"
+            },
+            {
+              "name": "Bandcamp Dailyのレビュー",
+              "url": "https://daily.bandcamp.com/album-of-the-day/pharaoh-overlord-7-review"
+            }
+          ]
         },
         {
           "artist": "Howlin' Rain",
@@ -1456,11 +2316,25 @@
             {
               "publisher": "Bandcamp Daily",
               "series": "Album of the Day",
-              "url": "https://daily.bandcamp.com/album-of-the-day/howlin-rain-watermelon"
+              "url": "https://daily.bandcamp.com/album-of-the-day/howlin-rain-watermelon",
+              "reasonFrom": "Bandcamp Dailyのレビューより",
+              "reason": "他者の曲と新しい顔ぶれでも、オリジナル作品に劣らない一体感がある点を評価しています。"
             }
           ],
           "id": "apple:6810826336",
-          "rank": 20
+          "rank": 20,
+          "artistNote": "Ethan Millerが率いる米カリフォルニアのロックバンド。1970年代のロックやソウル、サイケデリアを土台にしています。",
+          "albumNote": "活動20周年を記念した、初めての全曲カバーアルバム。MountainやJudee Sill、Todd Rundgrenらの曲を選び、Chris RobinsonやTy Segallをゲストに迎えています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://howlinrain.bandcamp.com/album/watermelon"
+            },
+            {
+              "name": "Bandcamp Dailyのレビュー",
+              "url": "https://daily.bandcamp.com/album-of-the-day/howlin-rain-watermelon"
+            }
+          ]
         },
         {
           "artist": "Joshua Redman",
@@ -1479,7 +2353,15 @@
             }
           ],
           "id": "apple:6808849195",
-          "rank": 21
+          "rank": 21,
+          "artistNote": "伝統に根ざした演奏で知られる、ジャズのサックス奏者です。",
+          "albumNote": "サックス奏者Sonny Rollinsに捧げた作品。Christian McBride、Marcus Gilmoreとともに、幅広い年代のレパートリーを演奏します。Cécile McLorin SalvantとGabrielle Cavassaが歌で参加しています。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6808849195"
+            }
+          ]
         },
         {
           "artist": "Various Artists",
@@ -1494,9 +2376,23 @@
           ],
           "id": "url:music-radar.local/release/307357491955023097c6eac3",
           "rank": 22,
-          "cover": "",
-          "url": "https://music.apple.com/jp/search?term=Various+Artists+Grand+Theft+Auto+VI%3A+The+Album",
-          "service": "Apple Music検索"
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5d/d3/1c/5dd31c9c-1e1c-0bbc-104f-4a42e2bb4c59/075679556424.jpg/300x300bb.jpg",
+          "url": "https://music.apple.com/jp/album/grand-theft-auto-vi-the-album/6812476961",
+          "service": "Apple Music",
+          "artistNote": "Justice、Tame Impala、SZA、Cardi B、Keith Richards、Rauw Alejandroなど、世代もジャンルも異なる顔ぶれが参加しています。",
+          "albumNote": "ゲーム『Grand Theft Auto VI』の発売に合わせて出た全34曲のアルバム。うち24曲は、このアルバムで初めて発表されました。",
+          "noteSources": [
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6812476961"
+            },
+            {
+              "name": "Anadolu Agencyの記事",
+              "url": "https://aa.com.tr/en/life/rockstar-games-releases-gta-vi-album-featuring-24-previously-unreleased-tracks/4132380"
+            }
+          ],
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5d/d3/1c/5dd31c9c-1e1c-0bbc-104f-4a42e2bb4c59/075679556424.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-20"
         },
         {
           "artist": "MPH",
@@ -1515,7 +2411,15 @@
             }
           ],
           "id": "apple:6808779769",
-          "rank": 23
+          "rank": 23,
+          "artistNote": "UKガラージを手がけるDJ、プロデューサーです。",
+          "albumNote": "UKガラージを軸にした全14曲のアルバム。SkrillexやFemi Koleoso、IRAHらが参加し、「Unconditional」では初めて自身の歌声を使っています。",
+          "noteSources": [
+            {
+              "name": "EDMTunesの記事",
+              "url": "https://www.edmtunes.com/2026/11/23/mph-enhances-emotions-in-new-album-here-forever/"
+            }
+          ]
         },
         {
           "artist": "Sheherazaad",
@@ -1534,9 +2438,22 @@
             }
           ],
           "id": "apple:6797494016",
-          "rank": 24
+          "rank": 24,
+          "artistNote": "米国のシンガー、作曲家。西洋クラシックと南アジアの音楽を背景に、独自のフォークやポップを作っています。",
+          "albumNote": "初のフルアルバムで、題名は「身勝手さ」の意味。身勝手と呼ばれる女性たちを主人公に、南アジアや中東の楽器と、動物や天候の録音を組み合わせています。",
+          "noteSources": [
+            {
+              "name": "Bandcamp（公式）",
+              "url": "https://sheherazaad.bandcamp.com/album/khudgarzi"
+            },
+            {
+              "name": "Apple Musicの作品解説",
+              "url": "https://music.apple.com/us/album/6797494016"
+            }
+          ]
         }
-      ]
+      ],
+      "lead": "ロックを中心とする24作品が並びます。アイルランドの伝統をそれぞれの形で歌う作品が2つあり、そのうちRÓISは2つの媒体が選んでいます。"
     }
   ]
 }

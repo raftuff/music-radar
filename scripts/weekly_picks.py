@@ -95,6 +95,7 @@ def merge(newsletter, picks):
     rows = {}
     for p in newsletter + picks:
         row = rows.setdefault(key(p), {"artist":p["artist"], "album":p["album"], "picks":[], "day":p["day"], "newsletter":p["publisher"] == "Pitchfork", "reissue":False})
+        row["day"] = min(row["day"], p["day"])  # New enough for one of the articles is new enough.
         row["reissue"] |= "reissue" in p.get("note", "").casefold()
         if not any(x["publisher"] == p["publisher"] and x["series"] == p["series"] for x in row["picks"]):
             row["picks"].append({"publisher":p["publisher"], "series":p["series"], "url":p["url"]})

@@ -27,7 +27,7 @@ class BuildTest(unittest.TestCase):
     def test_build_publishes_only_the_site(self):
         self.site.build()
         self.assertEqual({p.name for p in self.out.iterdir()} - {"playlists", "images"},
-            set(ASSETS) | {"index.html", "sitemap.xml", "new", "2026", "about"})
+            set(ASSETS) | {"index.html", "404.html", "sitemap.xml", "new", "2026", "about"})
         page = self.read("index.html")
         self.assertNotIn("{{", page)
         self.assertIn('href="./style.css?v=', page)

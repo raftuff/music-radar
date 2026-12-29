@@ -131,9 +131,57 @@ class YearPages(unittest.TestCase):
             self.assertIn('<span class="album-rank">2媒体</span>', page)
             self.assertIn("発売 2027.01.08", page)
             self.assertEqual(self.data(path)["lists"][0]["id"], "weekly-2027-01-09")
-        self.assertIn(f'href="../../new/{before}/"', self.read("new/2027-01-09/index.html"))
+        self.assertIn(f'<a href="../../new/{before}/">← 前の週', self.read("new/2027-01-09/index.html"))
+        self.assertNotIn("次の週", self.read("new/index.html") + self.read("new/2027-01-09/index.html"))
+        self.assertIn("次の週 01.09 →", self.read(f"new/{before}/index.html"))
+        # Lists from before WEEKLY PICKS stay reachable, but are not steps between its weeks.
+        steps = re.search(r'<span class="week-links">(.*?)</span>', self.read("new/2026-12-05/index.html"))[1]
+        self.assertNotIn("2026-12-11", steps)
+        for path in ("2026-12-11", "2026-12-04", "2026-11-21", "2027-01-09"):
+            self.assertIn(f'<a href="../new/{path}/">', self.read("new/index.html"))
         self.assertIn("NEW MUSIC FRIDAY", self.read("new/2026-12-11/index.html").upper())
         self.assertRegex(self.read("about/index.html"), "毎週の新譜は、[^<]*Stereogum[^<]*の新譜紹介")
+
+    def test_weekly_texts_stay_on_the_weekly_pages(self):
+        week = self.picks_week(lead="PitchforkとStereogumの2作品。")
+        week["rows"][0].update(artistNote="週の人物文", albumNote="週の作品文", noteSources=[{"name":"元記事", "url":"https://e.org/n"}])
+        week["rows"][0]["picks"][0].update(reason="週の選出理由", reasonFrom="元記事のレビューより")
+        known = Catalog(self.src/"data").of("annual", 2026)[0]["rows"][0]
+        week["rows"][1] = {**known, "picks":week["rows"][1]["picks"], "artistNote":"年間にない文", "noteSources":[{"name":"元記事", "url":"https://e.org/n"}]}
+        self.add(2027, [week], "weekly")
+        self.build()
+        page = self.read("new/2027-01-09/index.html")
+        for text in ("週の人物文", "週の作品文", "週の選出理由", "元記事のレビューより：", "年間にない文", "PitchforkとStereogumの2作品。", 'href="https://e.org/n"'):
+            self.assertIn(text, page)
+        for path in (self.src/"_site").glob("20*/**/index.html"):
+            for text in ("週の人物文", "週の選出理由", "年間にない文"):
+                self.assertNotIn(text, path.read_text(encoding="utf-8"), path)
+
+    def test_a_lead_names_only_what_the_week_has(self):
+        for lead in ("NMEが選んだ作品。", "ジャズを中心に紹介。", "あ" * 106):
+            with self.subTest(lead), self.assertRaises(ValueError):
+                self.add(2027, [self.picks_week(lead=lead)], "weekly")
+                self.build()
+
+    def test_old_weeks_are_folded_by_year(self):
+        self.add(2027, [{**self.picks_week(), "id":f"weekly-2027-{n:02d}-02", "label":str(n)} for n in range(1, 11)], "weekly")
+        self.build()
+        page = self.read("new/index.html")
+        index = re.search('<nav class="week-index".*?</nav>', page, re.S)[0]
+        recent, older = index.split("過去の週をすべて見る", 1)
+        self.assertEqual(recent.count("<a "), 8)
+        self.assertIn("<h3>2027年</h3>", older)
+        self.assertIn("2027-01-02", older.split("<h3>2026年</h3>")[0])
+        self.assertIn("2026-12-19", older)
+        self.assertNotIn("<details open>", index)
+        self.assertIn("<details open><summary>過去の週をすべて見る", self.read("new/2027-01-02/index.html"))
+
+    def test_missing_pages_link_back_from_any_depth(self):
+        self.build()
+        page = self.read("404.html")
+        self.assertIn('href="/music-radar/new/"', page)
+        self.assertIn('href="/music-radar/style.css', page)
+        self.assertNotIn("404", self.read("sitemap.xml"))
 
     def test_draft_weeks_are_never_published(self):
         self.add(2027, [self.picks_week(draft=True)], "weekly")
@@ -148,7 +196,7 @@ class YearPages(unittest.TestCase):
     def test_mistakes_in_picks_stop_the_build(self):
         rows = self.picks_week()["rows"]
         for bad in ([rows[0], {**rows[1], "picks":[]}], [rows[0], {**rows[1], "id":rows[0]["id"]}], [{**rows[0], "releaseDate":"2027"}],
-                    [{**rows[0], "picks":[{"publisher":"X", "series":"S", "url":"javascript:x"}]}]):
+                    [{**rows[0], "picks":[{"publisher":"X", "series":"S", "url":"javascript:x"}]}], [{**rows[0], "artistNote":"参照先がない"}]):
             with self.subTest(bad), self.assertRaises(ValueError):
                 self.add(2027, [self.picks_week(rows=bad)], "weekly")
                 self.build()

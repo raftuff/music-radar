@@ -50,7 +50,7 @@ class Site:
     def script(self, name, root):
         return f'<script defer src="{root}{name}?v={version(self.source/name)}"></script>\n'
 
-    def page(self, path, template, *, page_title, description, view, theme_color="#101210", header_actions="", styles=(), scripts=(), image="", og_type="website", body="", media_theme="neutral", indexed=True, section="", trail=(), **values):
+    def page(self, path, template, *, page_title, description, view, theme_color="#101210", header_actions="", styles=(), scripts=(), image="", og_type="website", body="", media_theme="neutral", indexed=True, section="", trail=(), root="", file="", **values):
         """Write one page. path is "" for the top page, or e.g. "playlists/2023/".
 
         section marks the current header link (annual, new or playlists). trail lists the pages above as (name, path)."""
@@ -58,7 +58,7 @@ class Site:
             raise ValueError(f"Invalid page path: {path!r}")
         if path in self.paths:
             raise ValueError(f"Duplicate page path: {path!r}")
-        root = "../" * path.count("/") or "./"
+        root = root or "../" * path.count("/") or "./"
         common = {"root": root, "site_name": self.config["name"], "home_year": self.config["annualYear"], "about_label": self.about_label}
         current = lambda name, value: f' aria-current="{value}"' if section == name else ""
         # A list inside a section is not the section's own page, so it is marked "true" rather than "page".
@@ -77,9 +77,11 @@ class Site:
             scripts="".join(self.script(name, root) for name in scripts),
             header_actions=self.template(header_actions, **{**values, **common}, header_nav=header_nav) if header_actions else "",
             content=self.template(template, **common, **values))
-        target = self.output/path/"index.html"
+        target = self.output/(file or path + "index.html")
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page, encoding="utf-8")
+        if file:
+            return
         self.paths.append(path)
         if indexed:
             self.indexed.append(path)
@@ -118,6 +120,9 @@ class Site:
         AlbumPages(self, playlists).build()
         if playlists:
             self.playlists(playlists)
+        # GitHub Pages shows this for any missing address, at any depth, so its links start from the site's root.
+        self.page("404/", "404.html", page_title=f"ページが見つかりません｜{self.config['name']}", view="about", header_actions="section_header.html", indexed=False,
+            description="お探しのページは見つかりませんでした。", root=urlsplit(self.config["url"]).path, file="404.html")
         # Articles will add their top page and detail pages here with self.page(...).
         self.sitemap()
 

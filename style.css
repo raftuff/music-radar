@@ -688,3 +688,38 @@ body:not([data-page="top"]) .browse-heading :is(.hero-text,.media-description){t
 .week-links{display:flex;gap:16px;margin-left:auto;font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
 .week-links a{padding:8px 0;white-space:nowrap}
 .media-tabs{margin-bottom:10px}
+
+/* Weekly picks: the week's introduction, why each album was chosen, and notes on the artist and the album. */
+.week-lead{margin:18px 0 20px;padding:2px 0 2px 14px;border-left:3px solid var(--media-accent)}
+.week-lead h2{margin:0 0 5px;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--media-accent)}
+.week-lead p{margin:0;max-width:35em;text-wrap:balance;font-size:15px;line-height:1.85}
+.album:has(>.album-story){row-gap:0;grid-template-rows:auto 1fr}
+.album:has(>.album-story)>.cover{grid-row:1/span 2}
+.album-story{grid-column:2;min-width:0}
+.album-story .picks{gap:10px;margin-bottom:14px}
+.reason{margin:0;padding-left:9px;border-left:2px solid var(--media-accent);font-size:14px;line-height:1.75;overflow-wrap:anywhere}
+.notes{margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
+.notes summary{padding:4px 0;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.notes p{margin:8px 0 0;font-size:14px;line-height:1.75;color:#d5dbd3;overflow-wrap:anywhere}
+.notes .editorial-label{display:block}
+.reason strong{font-weight:700;color:var(--muted)}
+.notes .note-sources{font-size:12px;color:var(--muted)}
+.note-sources a{text-decoration:underline;text-underline-offset:2px}
+.week-index{display:grid;gap:6px;margin:36px 0 0;padding-top:20px;border-top:1px solid var(--border)}
+.week-index h2,.week-index h3{margin:0;font-size:13px;color:var(--muted)}
+.week-index summary{padding:8px 0;font-size:13px;font-weight:700;color:var(--muted);cursor:pointer}
+.week-index h3{margin-top:8px;font-size:12px}
+.week-index p{display:flex;flex-wrap:wrap;gap:0 18px;margin:0;font-size:14px;font-variant-numeric:tabular-nums}
+.week-index a{padding:8px 0;text-decoration:underline;text-underline-offset:3px}
+.week-index a[aria-current]{color:var(--media-accent);font-weight:700;text-decoration:none}
+@media(max-width:620px){
+ .album-story{grid-column:1/-1;margin-top:12px}
+ .album:has(>.album-story)>.cover{grid-row:1}
+ .weekly-nav{flex-wrap:wrap}
+ .weekly-nav .week-links{flex:1 0 100%;justify-content:space-between;margin:0}
+ .week-lead p{font-size:14px;line-height:1.8}
+}
+.not-found{min-height:50vh;padding-block:64px}
+.not-found h1{font-size:28px;line-height:1.4;letter-spacing:0}
+.not-found-links{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px}
+.not-found-links a{padding:8px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px}

@@ -58,7 +58,7 @@ function updateSummary(){
 function visibleAlbums(){
  const q=query.trim().toLocaleLowerCase().normalize("NFKC");
  let a=data.filter(x=>{
-  const r=get(x.id);return (filter==="all"||filter==="unheard"&&!r.heard||filter==="heard"&&r.heard||filter==="favorite"&&r.favorite)&&(media==="all"||x.picks.some(p=>(p.publisher==="Pitchfork")===(media==="Pitchfork")))&&(!q||(x.artist+" "+x.album+" "+x.rank+" "+(x.genre||"")+" "+(x.genreLabel||"")+" "+(x.artistInfo||"")+" "+(x.albumInfo||"")+" "+(x.picks||[]).map(p=>p.publisher+" "+p.series).join(" ")).toLocaleLowerCase().normalize("NFKC").includes(q));
+  const r=get(x.id);return (filter==="all"||filter==="unheard"&&!r.heard||filter==="heard"&&r.heard||filter==="favorite"&&r.favorite)&&(media==="all"||x.picks.some(p=>(p.publisher==="Pitchfork")===(media==="Pitchfork")))&&(!q||(x.artist+" "+x.album+" "+x.rank+" "+(x.genre||"")+" "+(x.genreLabel||"")+" "+(x.artistInfo||"")+" "+(x.albumInfo||"")+" "+(x.notes?x.notes.artist+" "+x.notes.album:"")+" "+(x.picks||[]).map(p=>p.publisher+" "+p.series+" "+(p.reason||"")).join(" ")).toLocaleLowerCase().normalize("NFKC").includes(q));
  });
  return a.sort((x,y)=>sort==="rank"?x.rank-y.rank:sort==="rating"?get(y.id).rating-get(x.id).rating||x.rank-y.rank:sort==="artist"?x.artist.localeCompare(y.artist,"en",{sensitivity:"base"}):["genre","consensus","library"].includes(current.kind)?(x.publicationCount||0)-(y.publicationCount||0)||x.rank-y.rank:y.rank-x.rank);
 }
@@ -96,6 +96,16 @@ function attachArtwork(cover,a,position){
  cover.append(img,placeholder);cover.classList.add("loading");
  tryNext();
 }
+// The artist and album notes are open on wide screens and folded on phones, until the visitor chooses.
+const notesOpen=new Map();
+function makeNotes(a){
+ const box=e("details","notes");box.open=notesOpen.get(a.id)??matchMedia("(min-width:621px)").matches;
+ box.append(e("summary","","アーティスト・作品について"));
+ for(const [key,label] of [["artist","アーティスト"],["album","作品"]])if(a.notes[key]){const p=e("p");p.append(e("span","editorial-label",label),document.createTextNode(a.notes[key]));box.append(p)}
+ if(a.notes.sources.length){const p=e("p","note-sources","参照先：");a.notes.sources.forEach((s,i)=>p.append(i?"、":"",external(e("a","",s.name),s)));box.append(p)}
+ box.querySelector("summary").addEventListener("click",()=>notesOpen.set(a.id,!box.open));
+ return box;
+}
 function makeCard(a,position){
  const card=e("article","album");card.dataset.id=a.id;
  const cover=external(e("a","cover"),a);cover.setAttribute("aria-label",a.album+" を"+a.service+"で聴く");
@@ -106,14 +116,16 @@ function makeCard(a,position){
  const h=e("h2","album-title");h.append(external(e("a","",a.album),a));info.append(h);
  const tags=e("div","album-tags");if(a.genre&&a.genre!=="未分類")tags.append(e("span","genre-tag",a.genreLabel));if(tags.childNodes.length)info.append(tags);
  if(a.releaseDate||a.releaseNote){const p=e("p","release");if(a.releaseDate)p.append(e("span","release-date","発売 "+a.releaseDate.replaceAll("-",".")));if(a.releaseNote)p.append(e("span","release-note",a.releaseNote));info.append(p)}
- if(a.picks){const ul=e("ul","picks");ul.setAttribute("aria-label","選出した媒体");for(const p of a.picks){const li=e("li"),link=external(e("a"),p);link.append(e("strong","",p.publisher),e("span","",p.series));li.append(link);ul.append(li)}info.append(ul)}
+ // On weekly pages the reasons, buttons and notes sit below the cover on phones, across the whole card.
+ const story=current.picks?e("div","album-story"):info;
+ if(a.picks){const ul=e("ul","picks");ul.setAttribute("aria-label","選出した媒体");for(const p of a.picks){const li=e("li"),link=external(e("a"),p);link.append(e("strong","",p.publisher),e("span","",p.series));li.append(link);if(p.reason){const why=e("p","reason");if(p.reasonFrom)why.append(e("strong","",p.reasonFrom+"："));why.append(p.reason);li.append(why)}ul.append(li)}story.append(ul)}
  if(a.artistInfo||a.albumInfo){const editor=e("div","editorial");if(a.artistInfo){const p=e("p");p.append(e("span","editorial-label","人物"),document.createTextNode(a.artistInfo));editor.append(p)}if(a.albumInfo){const p=e("p");p.append(e("span","editorial-label","作品"),document.createTextNode(a.albumInfo));editor.append(p)}if(a.noteSource){const source=external(e("a","note-source","紹介の参照先"),{url:a.noteSource});editor.append(source)}info.append(editor)}
  if((["consensus","genre","library"].includes(current.kind))&&a.publishers?.length)info.append(e("p","publication-list",a.publishers.join(" · ")));
- const actions=e("div","actions");const link=external(e("a","listen"),a);link.append(e("span","note","♫"),document.createTextNode(a.service));const mark=action("heard","mark","",a.id),fav=action("favorite","favorite","",a.id);actions.append(link,mark,fav);info.append(actions);if(a.searchUrl||a.alternateUrl){const secondary=e("div","secondary-links");if(a.searchUrl)secondary.append(external(e("a","","Apple Musicで検索"),{url:a.searchUrl}));if(a.alternateUrl)secondary.append(external(e("a","","別の配信・販売先"),{url:a.alternateUrl}));info.append(secondary);}
+ const actions=e("div","actions");const link=external(e("a","listen"),a);link.append(e("span","note","♫"),document.createTextNode(a.service));const mark=action("heard","mark","",a.id),fav=action("favorite","favorite","",a.id);actions.append(link,mark,fav);story.append(actions);if(a.searchUrl||a.alternateUrl){const secondary=e("div","secondary-links");if(a.searchUrl)secondary.append(external(e("a","","Apple Musicで検索"),{url:a.searchUrl}));if(a.alternateUrl)secondary.append(external(e("a","","別の配信・販売先"),{url:a.alternateUrl}));story.append(secondary);}
  const rating=e("div","rating");rating.setAttribute("role","group");rating.setAttribute("aria-label",a.album+" の評価");
  for(let i=1;i<=5;i++){const b=action("rate","star","☆",a.id);b.dataset.value=i;b.setAttribute("aria-label",i+" / 5");rating.append(b)}
- const rated=e("span","rated-label");const clear=action("clear","clear","解除",a.id);clear.setAttribute("aria-label","この作品の評価を解除");rating.append(rated,clear);info.append(rating);
- card.append(cover,info);updateCard(card,a);return card
+ const rated=e("span","rated-label");const clear=action("clear","clear","解除",a.id);clear.setAttribute("aria-label","この作品の評価を解除");rating.append(rated,clear);story.append(rating);if(a.notes)story.append(makeNotes(a));
+ card.append(cover,info);if(story!==info)card.append(story);updateCard(card,a);return card
 }
 // Reveal only on entry, never hide content while waiting for the observer.
 const motionSeen=new Set();
@@ -212,7 +224,7 @@ function clearReturn(){
  if(returnFrame)cancelAnimationFrame(returnFrame);returnFrame=0;
 }
 function saveListeningReturn(ev){
- const link=ev.target.closest(".cover, .album-title a, .listen, .secondary-links a, .picks a");
+ const link=ev.target.closest(".cover, .album-title a, .listen, .secondary-links a, .picks a, .notes a");
  if(!link||!link.closest(".album")||current.kind==="home")return;
  const card=link.closest(".album");
  listeningReturn={list:current.id,id:card.dataset.id,y:window.scrollY,offset:card.getBoundingClientRect().top,

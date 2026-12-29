@@ -55,6 +55,11 @@ class Catalog:
             check(r.get("picks"), f"{r.get('album')!r} needs picks")
             for p in r["picks"]:
                 check(p.get("publisher") and p.get("series") and str(p.get("url")).startswith("https://"), f"{r.get('album')!r}: picks need publisher, series and an https url")
+                check(isinstance(p.get("reason", ""), str) and (p.get("reason") or not p.get("reasonFrom")), f"{r.get('album')!r}: reasonFrom names the source of reason, which must be text")
+            # Texts for the weekly pages only. The annual pages keep using works.json.
+            if r.get("artistNote") or r.get("albumNote"):
+                sources = r.get("noteSources") or []
+                check(sources and all(s.get("name") and str(s.get("url")).startswith("https://") for s in sources), f"{r.get('album')!r}: artistNote and albumNote need noteSources with a name and an https url")
             if r.get("releaseDate"):
                 date.fromisoformat(r["releaseDate"])
         ids = [r["id"] for r in l["rows"] if r.get("id")]
