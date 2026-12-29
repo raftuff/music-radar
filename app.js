@@ -148,10 +148,10 @@ function observeMotionCards(){
   if(!motionSeen.has(key))motionObserver.observe(card);
  }
 }
-// On a phone the top page points down to its playlists, which start below the first screen.
+// On a phone the top page points down to the new releases, which start below the first screen.
 function guideTarget(){
  if(current.kind!=="home")return $("albums").firstElementChild;
- return matchMedia("(max-width:760px)").matches?document.querySelector(".home-playlists"):null;
+ return matchMedia("(max-width:760px)").matches?document.querySelector(".home-weekly,.home-playlists"):null;
 }
 function updateScrollGuide(){
  if(!guideEnabled)return;

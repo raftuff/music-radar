@@ -142,6 +142,21 @@ class YearPages(unittest.TestCase):
         self.assertIn("NEW MUSIC FRIDAY", self.read("new/2026-12-11/index.html").upper())
         self.assertRegex(self.read("about/index.html"), "毎週の新譜は、[^<]*Stereogum[^<]*の新譜紹介")
 
+    def test_the_top_page_shows_the_newest_week(self):
+        rows = annual("x", [f"w{n}" for n in range(7)])["rows"]
+        for n, row in enumerate(rows):
+            row["cover"] = f"https://e.org/{n}.jpg" if n else ""
+        week = lambda day, rows, **more: annual(f"weekly-{day}", [], kind="weekly", **more) | {"rows":rows}
+        self.add(2026, [week("2026-12-19", rows[:2]), week("2026-12-26", rows)], "weekly")
+        self.build()
+        top, year = self.read("index.html"), self.read("2026/index.html")
+        self.assertIn('<time datetime="2026-12-26">2026.12.26</time></span>今週の注目アルバム 7作品', top)
+        self.assertEqual(re.findall(r"https://e\.org/(\d)\.jpg", top), list("12345"))
+        self.assertIn('href="#weeklyPicks"', top)
+        self.assertLess(top.index('id="mediaPanel"'), top.index('id="weeklyPicks"'))
+        self.assertLess(top.index('id="weeklyPicks"'), top.index('class="home-playlists"') if 'class="home-playlists"' in top else len(top))
+        self.assertNotIn("weeklyPicks", year)
+
     def test_weekly_texts_stay_on_the_weekly_pages(self):
         week = self.picks_week(lead="PitchforkとStereogumの2作品。")
         week["rows"][0].update(artistNote="週の人物文", albumNote="週の作品文", noteSources=[{"name":"元記事", "url":"https://e.org/n"}])

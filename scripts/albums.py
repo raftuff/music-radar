@@ -9,6 +9,7 @@ from catalog import FIRST_YEAR, Catalog
 UNSORTED = "未分類"
 RESERVED = {"albums", "consensus", "genre"}
 # Weeks linked directly below the albums. Older ones are folded by year.
+HOME_COVERS = 5  # albums of the newest week shown on the top page; phones show three
 RECENT_WEEKS = 8
 # The introduction stays within three lines of 40 characters on wide screens.
 MAX_LEAD = 105
@@ -288,8 +289,19 @@ class AlbumPages:
             consensus_menu=f'    <a href="{base}consensus/">複数媒体選出ランキング</a>\n' if has_consensus else "",
             section="new" if is_new else "annual",
             year_nav=self.year_nav(root, year) if not is_new else "",
+            weekly_link=self.home_weekly(kind, root, "home_weekly_link.html"), home_weekly=self.home_weekly(kind, root, "home_weekly.html"),
             playlists_banner=self.playlists_banner(kind, root),
             playlists_menu=f'    <a href="{root}playlists/">プレイリスト</a>\n' if self.playlists else "", **values)
+
+    def home_weekly(self, kind, root, template):
+        """The newest week on the top page: its date, how many albums, and the first covers."""
+        weekly = self.catalog.of("weekly")
+        if kind != "top" or not weekly:
+            return ""
+        newest = max(weekly, key=lambda l: l["id"])
+        date, covers = newest["id"][len("weekly-"):], [r["cover"] for r in newest["rows"] if r.get("cover")][:HOME_COVERS]
+        return self.site.template(template, root=root, date=date, day=date.replace("-", "."), count=len(newest["rows"]),
+            covers="".join(f'<img class="lift" src="{html.escape(c)}" width="300" height="300" alt="" loading="lazy">' for c in covers))
 
     def playlists_banner(self, kind, root):
         """Covers of the newest playlists on the top page, a plain link on the year pages."""
