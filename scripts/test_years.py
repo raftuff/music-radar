@@ -129,6 +129,9 @@ class YearPages(unittest.TestCase):
             self.assertIn('<h1 id="heroTitle">WEEKLY PICKS</h1>', page)
             self.assertIn('data-media="others"', page)
             self.assertNotIn("BY MEDIA", page)
+            for part in ('class="control-line second"', 'id="mobileMedia"', 'id="mobileGenre"'):
+                self.assertIn(part + " hidden", page)
+                self.assertNotIn(part + " hidden", self.read("2026/albums/index.html"))
             self.assertIn('<span class="album-rank">2媒体</span>', page)
             self.assertIn("発売 2027.01.08", page)
             self.assertEqual(self.data(path)["lists"][0]["id"], "weekly-2027-01-09")

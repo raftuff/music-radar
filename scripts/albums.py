@@ -289,7 +289,7 @@ class AlbumPages:
             library=self.link(f"{base}albums/", "全作品一覧", kind == "list" and path.endswith("/albums/")) + (self.link(f"{base}consensus/", "複数媒体選出ランキング", path.endswith("/consensus/")) if has_consensus else ""),
             weeks=weeks, week_links=week_links, media_filter=media_filter, list_hidden=hidden(is_list), active_list=active, count=len(rows), cards=self.cards(rows, mark, story), data=data, lead=lead, week_index=week_index,
             consensus_menu=f'    <a href="{base}consensus/">複数媒体選出ランキング</a>\n' if has_consensus else "",
-            section="new" if is_new else "annual",
+            section="new" if is_new else "annual", filters_label="絞り込み" if is_new else "検索・絞り込み・並び順",
             year_nav=self.year_nav(root, year) if not is_new else "",
             weekly_link=self.home_weekly(kind, root, "home_weekly_link.html"), home_weekly=self.home_weekly(kind, root, "home_weekly.html"),
             playlists_banner=self.playlists_banner(kind, root),

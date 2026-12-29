@@ -717,6 +717,9 @@ body:not([data-page="top"]) .browse-heading :is(.hero-text,.media-description){t
 .week-links a{padding:8px 0;white-space:nowrap}
 .media-tabs{margin-bottom:10px}
 
+/* The weekly pages keep only the menu in the bottom bar. */
+.mobile-nav:has(#mobileMedia[hidden]){grid-template-columns:1fr;width:132px}
+
 /* Weekly picks: the week's introduction, why each album was chosen, and notes on the artist and the album. */
 .week-lead{margin:18px 0 20px;padding:2px 0 2px 14px;border-left:3px solid var(--media-accent)}
 .week-lead h2{margin:0 0 5px;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--media-accent)}

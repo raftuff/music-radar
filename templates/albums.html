@@ -61,7 +61,7 @@
         <button type="button" data-filter="favorite" aria-pressed="false">お気に入り <span id="favN">0</span></button>
       </div>
     </div>
-    <div class="control-line second">
+    <div class="control-line second"{{{annual_hidden}}}>
       <label class="search"><span aria-hidden="true">⌕</span><input type="search" id="search" autocomplete="off" placeholder="アーティスト、作品、ジャンルを検索" aria-label="アルバム検索"></label>
       <label class="sort-wrap"><span class="sr-only">並び順</span><select id="sort"><option value="rank">1位 → 50位</option><option value="countdown">50位 → 1位</option><option value="rating">評価が高い順</option><option value="artist">アーティスト名順</option></select></label>
     </div>
@@ -77,8 +77,8 @@
 </div></div>
 <button type="button" id="scrollGuide" class="scroll-guide" aria-label="下へ進む" hidden><i aria-hidden="true"></i></button>
 <nav id="mobileNav" class="mobile-nav" aria-label="作品一覧からのナビゲーション" hidden>
-  <button type="button" id="mobileMedia" aria-controls="mediaPanel" aria-pressed="false"><span class="mobile-nav-icon nav-icon-media" aria-hidden="true"></span><span>媒体から探す</span></button>
-  <button type="button" id="mobileGenre" aria-controls="genrePanel" aria-pressed="false"><span class="mobile-nav-icon nav-icon-genre" aria-hidden="true"></span><span>ジャンルから探す</span></button>
+  <button type="button" id="mobileMedia"{{{annual_hidden}}} aria-controls="mediaPanel" aria-pressed="false"><span class="mobile-nav-icon nav-icon-media" aria-hidden="true"></span><span>媒体から探す</span></button>
+  <button type="button" id="mobileGenre"{{{annual_hidden}}} aria-controls="genrePanel" aria-pressed="false"><span class="mobile-nav-icon nav-icon-genre" aria-hidden="true"></span><span>ジャンルから探す</span></button>
   <button type="button" id="mobileMenuButton" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobileMenu"><span class="mobile-nav-icon nav-icon-menu" aria-hidden="true"></span><span>メニュー</span></button>
 </nav>
 <dialog class="mobile-menu" id="mobileMenu" aria-labelledby="mobileMenuTitle">
@@ -90,7 +90,7 @@
       <div class="progress-bottom"><span id="remaining">あと{{count}}作品</span><span id="favCount">お気に入り 0件</span></div>
     </section>
   <div class="mobile-menu-links">
-    <button type="button" data-mobile-action="filters">検索・絞り込み・並び順</button>
+    <button type="button" data-mobile-action="filters">{{filters_label}}</button>
     <a href="{{root}}new/">毎週の新譜</a>
     <button type="button" data-mobile-action="genre">ジャンルから探す</button>
     <a href="{{base}}albums/">全作品から探す</a>
