@@ -50,7 +50,7 @@ class Site:
     def script(self, name, root):
         return f'<script defer src="{root}{name}?v={version(self.source/name)}"></script>\n'
 
-    def page(self, path, template, *, page_title, description, view, theme_color="#101210", header_actions="", styles=(), scripts=(), image="", og_type="website", body="", media_theme="neutral", indexed=True, section="", trail=(), root="", file="", **values):
+    def page(self, path, template, *, page_title, description, view, theme_color="#101210", header_actions="", styles=(), scripts=(), image="", og_type="website", body="", indexed=True, section="", trail=(), root="", file="", **values):
         """Write one page. path is "" for the top page, or e.g. "playlists/2023/".
 
         section marks the current header link (annual, new or playlists). trail lists the pages above as (name, path)."""
@@ -65,7 +65,7 @@ class Site:
         header_nav = self.template("header_nav.html", **common, nav_class="header-period" if header_actions == "albums_header.html" else "section-links",
             annual_current=current("annual", "true"), weekly_current=current("new", "true"),
             playlists_link=f'      <a class="to-playlists" href="{root}playlists/"{current("playlists", "page" if path == "playlists/" else "true")}>プレイリスト</a>\n' if self.has_playlists else "")
-        page = self.template("base.html", **common, title=page_title, description=description, view=view, theme_color=theme_color, body=body, media_theme=media_theme,
+        page = self.template("base.html", **common, title=page_title, description=description, view=view, theme_color=theme_color, body=body,
             robots="" if indexed else '<meta name="robots" content="noindex">\n',
             og_type=og_type, canonical=self.config["url"] + quote(path),
             style_version=version(self.source/"style.css"),

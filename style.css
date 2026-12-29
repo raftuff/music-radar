@@ -25,10 +25,11 @@
 @media(max-width:540px){.hero{grid-template-columns:1fr;gap:16px;padding:23px 0 18px}.hero .hero-name{font-size:clamp(32px,10vw,48px)}.hero-subtitle{font-size:20px;margin-top:8px}.hero-context{font-size:12px;margin-bottom:9px}.hero .source{font-size:13px}.hero .media-description{font-size:13px!important}.nav-mode button,.nav-axis :is(button,a){padding:11px 5px;gap:4px}.nav-mode button strong,.nav-axis :is(button,a) strong{font-size:12px;letter-spacing:.02em}.nav-mode button span,.nav-axis :is(button,a) span{font-size:12px}.nav-panel,.genre-section.nav-panel{padding:12px}.nav-panel .collection-buttons :is(button,a){font-size:13px;padding:9px 11px;min-height:40px}.nav-heading h2,.genre-head h2{font-size:16px}.genre-button{font-size:13px}.resultline{gap:6px}.result-context{gap:3px 7px}.result-context strong{font-size:12px}}
 
 /* Shared editorial themes: category colors are also used as the active page accent. */
-[data-media-theme]{--media-accent:#c9fb57;--media-tint:#20291a;--media-line:#39472e;--media-ink:#19220e}
-[data-media-theme="discovery"]{--media-accent:#80afff;--media-tint:#1b2635;--media-line:#354867;--media-ink:#101d30}
-[data-media-theme="specialist"]{--media-accent:#c5a3ff;--media-tint:#282036;--media-line:#504066;--media-ink:#211731}
-[data-media-theme="other"],[data-media-theme="neutral"]{--media-accent:#c9fb57;--media-tint:#1a2018;--media-line:#394231;--media-ink:#19220e}
+/* Lime is the only accent. The headings of the publication groups alone have colours of their own. */
+:root{--media-accent:#c9fb57;--media-tint:#1a2018;--media-line:#394231;--media-ink:#19220e}
+.publisher-group[data-group="general"]{--group-color:#ffb84d}
+.publisher-group[data-group="discovery"]{--group-color:#80afff}
+.publisher-group[data-group="specialist"]{--group-color:#c5a3ff}
 .hero{margin-top:18px;padding:27px 22px;background-color:var(--media-tint);background-image:linear-gradient(110deg,transparent,#101210b0 78%);border:1px solid var(--media-line);border-radius:14px;transition:background-color .15s,border-color .15s}
 .hero-context,.hero #heroDescription,.hero .source{color:var(--media-accent);transition:color .15s}
 .hero-accent{width:50px;height:3px;border-radius:2px;background:var(--media-accent);margin-top:13px;transition:background-color .15s}
@@ -38,7 +39,7 @@
 .publisher-group{border-top:1px solid var(--border);padding-top:13px;min-width:0}
 .publisher-group:first-child{border-top:0;padding-top:0}
 .publisher-group-heading{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:0 0 9px}
-.publisher-group-heading h3{font-size:14px;line-height:1.35;color:var(--media-accent);font-weight:800;letter-spacing:.015em;margin:0;overflow-wrap:anywhere}
+.publisher-group-heading h3{font-size:14px;line-height:1.35;color:var(--group-color,var(--media-accent));font-weight:800;letter-spacing:.015em;margin:0;overflow-wrap:anywhere}
 .publisher-group-heading p{font-size:13px;color:var(--muted);margin:0;line-height:1.45}
 .publisher-group .collection-buttons :is(button,a):is([aria-pressed=true],[aria-current]){background:var(--media-accent);border-color:var(--media-accent);color:var(--media-ink);transition:background-color .15s,border-color .15s,color .15s}
 .publisher-group .collection-buttons :is(button,a):is([aria-pressed=true],[aria-current]) .nav-count{color:var(--media-ink);opacity:.8}
@@ -90,8 +91,6 @@
 .publisher-group .publisher-buttons :is(button,a):is([aria-pressed=true],[aria-current]){background:var(--media-accent);color:var(--media-ink)}
 
 .selected-media{--selected-panel:#27331f;background:var(--selected-panel);border:0;border-radius:7px;padding:10px 12px;margin-top:6px;box-shadow:0 2px 6px #0002}
-.publisher-group[data-media-theme="discovery"] .selected-media{--selected-panel:#24364b}
-.publisher-group[data-media-theme="specialist"] .selected-media{--selected-panel:#342a46}
 .selected-media-description{font-size:14px;margin:0;line-height:1.55}
 .selected-publications{margin-top:9px;padding-top:8px;border-top:1px solid var(--media-line);display:flex;align-items:center;gap:7px 12px;flex-wrap:wrap}
 .selected-publications .collection-label{margin:0;flex:none;font-size:12px}
@@ -170,7 +169,6 @@ html{overflow-anchor:none}
 
 /* Page-level controls follow the current media theme. Explicit group themes
    still override the accent for their own media buttons. */
-body[data-media-theme]{--green:var(--media-accent)}
 .brand-accent{color:#c9fb57}
 .nav-mode button[aria-pressed=true]{background:var(--media-accent);color:var(--media-ink);box-shadow:inset 0 0 0 1px var(--media-accent)}
 .nav-axis :is(button,a):is([aria-pressed=true],[aria-current]){color:var(--media-accent);background:color-mix(in srgb,var(--media-accent) 17%,#202420);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--media-accent) 65%,#263026),inset 0 -2px var(--media-accent)}
@@ -540,7 +538,7 @@ body[data-motion] .album.motion-enter{
 }
 /* On narrow screens the middle is full of text, so the hint sits at the edge. */
 @media(max-width:760px){
- .scroll-guide:not([hidden]){left:auto;right:14px;transform:none;width:46px;height:46px;color:#c9fb57;box-shadow:inset 0 0 0 1.5px #c9fb5799,0 3px 12px #0007}
+ .scroll-guide:not([hidden]){left:auto;right:14px;transform:none;width:46px;height:46px;color:var(--media-accent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--media-accent) 60%,transparent),0 3px 12px #0007}
  .scroll-guide i{width:13px;height:13px;margin-top:-5px;border-width:0 2.5px 2.5px 0}
  .scroll-guide:active{background:#2d3a1f}
 }
@@ -697,7 +695,7 @@ main.wrap>.area{width:100%;max-width:none;margin:0;padding:40px max(var(--conten
  .annual-ways strong{letter-spacing:0}
 }
 
-/* List headings carry the top page's sand in their own key colour. One neutral picture is multiplied by the accent,
+/* List headings carry the top page's sand in lime. One neutral picture is multiplied by the accent,
    so moving between pages downloads nothing new. Until it loads, the heading is simply dark. */
 body:not([data-page="top"]) .browse-heading{isolation:isolate;background:#151715}
 body:not([data-page="top"]) .browse-heading::before{

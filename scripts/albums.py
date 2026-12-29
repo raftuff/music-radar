@@ -206,7 +206,7 @@ class AlbumPages:
                 items = "".join(self.link(f"{base}{list_slug(l)}/", self.publication(l), l is current, len(l["rows"])) for l in self.of_publisher(year, active))
                 details = (f'<div class="selected-media" aria-label="{html.escape(active)}の年間リスト"><div class="selected-publications">'
                            f'<div class="collection-label">年間リスト</div><div class="collection-buttons">{items}</div></div></div>')
-            out += (f'<section class="publisher-group" data-media-theme="{g["id"]}" aria-label="{html.escape(g["label"])}"' + (' data-selected="true"' if active in members else "")
+            out += (f'<section class="publisher-group" data-group="{g["id"]}" aria-label="{html.escape(g["label"])}"' + (' data-selected="true"' if active in members else "")
                     + f'><div class="publisher-group-heading"><h3>{html.escape(g["label"])}</h3></div><div class="collection-buttons publisher-buttons">{buttons}</div>{details}</section>\n')
         guide = "".join(f'<div class="media-entry"><strong>{html.escape(n)}</strong><p>{html.escape(self.config["media"].get(n, ""))}</p></div>' for n in names)
         return out, guide, f"{len(names)}媒体"
@@ -261,7 +261,7 @@ class AlbumPages:
             text = f'<details class="notes" open><summary>アーティスト・作品について</summary>{body}' + (f'<p class="note-sources">参照先：{sources}</p>' if sources else "") + "</details>"
         return f'<div class="album-story">{self.picks(r)}{text}</div>'
 
-    def page(self, path, *, kind, year, view="list", axis="media", context, heading, subtitle, summary, theme="neutral", source=None, media_text="",
+    def page(self, path, *, kind, year, view="list", axis="media", context, heading, subtitle, summary, source=None, media_text="",
              note="", active="", rows=(), mark=lambda r: "", data="", current=None, genre=None, weeks="", week_links="", media_filter="", lead="", top_note="", week_index="", story=False, **values):
         root = "../" * path.count("/") or "./"
         base = f"{root}{year}/"
@@ -280,9 +280,9 @@ class AlbumPages:
         axes = "" if is_new else self.site.template("browse_axes.html", axes="".join(axis_link(*a) for a in (("media", "BY MEDIA", "媒体から探す"), ("genre", "BY GENRE", "ジャンルから探す"), ("library", "ALL ALBUMS", "全作品から探す"))))
         has_consensus = bool(self.data[year]["consensus"])
         link = lambda key: html.escape(source[key]) if source and source.get(key) else root
-        self.site.page(path, "albums.html", view=view, header_actions="albums_header.html", scripts=["app.js"], media_theme=theme,
+        self.site.page(path, "albums.html", view=view, header_actions="albums_header.html", scripts=["app.js"],
             body=f' data-page="{kind}" data-year="{year}" data-root="{root}"', year=year, base=base,
-            hero_theme=theme, hero_context=context, hero_title=heading, hero_subtitle=subtitle, hero_description=summary,
+            hero_context=context, hero_title=heading, hero_subtitle=subtitle, hero_description=summary,
             media_text=media_text, media_text_hidden=hidden(media_text), source_url=link("sourceUrl"), source_hidden=hidden(source and source.get("sourceUrl")),
             footer_source=f"{publisher(source)} – {source['title']}" if source else "", index_url=link("verificationUrl"), index_hidden=hidden(source and source.get("verificationUrl")),
             footer_note=note, footer_note_hidden=hidden(note), axes=axes,
@@ -380,7 +380,7 @@ class AlbumPages:
             full = who if part == "Overall" else f"{who} {part}"
             numbered = l.get("ranked") is not False
             self.page(f"{year}/{list_slug(l)}/", trail=trail, kind="list", year=year, context=f"ANNUAL {year} / {group['label']}", heading=who, subtitle=l["title"],
-                summary=(f"{part} · " if several else "") + f"{len(rows)}作品", theme=group["id"], source=l, media_text=self.config["media"].get(who, ""),
+                summary=(f"{part} · " if several else "") + f"{len(rows)}作品", source=l, media_text=self.config["media"].get(who, ""),
                 note=l.get("note", "") if l.get("showNote") else "", top_note=l.get("topNote", ""), active=who + (f" · {part}" if several else ""), current=l,
                 rows=rows, mark=lambda r: f"{r['rank']}位" if numbered else "",
                 data=script_json("albumData", {"lists":[{"id":l["id"], "kind":"annual", "ranked":numbered, "rows":rows}]}),
@@ -471,7 +471,7 @@ class AlbumPages:
             description = f"{who}が{day}の週に選んだアルバム{len(rows)}作品{told}。{examples}など。Apple Musicで聴けます。"
         else:
             who = publisher(l)
-            shown = dict(context="WEEKLY / NEW MUSIC FRIDAY", heading=who, subtitle=l["title"], theme=self.group(who)["id"], source=l, media_text=self.config["media"].get(who, ""),
+            shown = dict(context="WEEKLY / NEW MUSIC FRIDAY", heading=who, subtitle=l["title"], source=l, media_text=self.config["media"].get(who, ""),
                 note=l.get("note", ""), active=f"{who} · {l['label']}", mark=lambda r: "NEW")
             title = f"{who} {l['title']}（{len(rows)}作品）｜{name}"
             description = f"{who}が紹介した{day}の新譜{len(rows)}作品。{examples}など、ジャケットから探してApple Musicで聴く。"
