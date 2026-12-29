@@ -173,7 +173,7 @@ class YearPages(unittest.TestCase):
                 self.assertNotIn(text, path.read_text(encoding="utf-8"), path)
 
     def test_a_lead_names_only_what_the_week_has(self):
-        for lead in ("NMEが選んだ作品。", "ジャズを中心に紹介。", "あ" * 106):
+        for lead in ("NMEが選んだ作品。", "ジャズを中心に紹介。", "あ" * 201):
             with self.subTest(lead), self.assertRaises(ValueError):
                 self.add(2027, [self.picks_week(lead=lead)], "weekly")
                 self.build()

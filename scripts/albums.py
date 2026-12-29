@@ -12,7 +12,7 @@ RESERVED = {"albums", "consensus", "genre"}
 HOME_COVERS = 5  # albums of the newest week shown on the top page; phones show three
 RECENT_WEEKS = 8
 # The introduction stays within three lines of 40 characters on wide screens.
-MAX_LEAD = 105
+MAX_LEAD = 200
 # Pages with only a few albums stay reachable, but are not offered to search engines.
 MIN_INDEXED = 10
 

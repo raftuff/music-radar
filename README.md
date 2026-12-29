@@ -62,7 +62,7 @@ Appleへの検索は、`data/lists/`、`data/weekly/`、`enrich_albums.py`、`ca
 - 複数媒体から集める週（WEEKLY PICKS）は、各作品に `picks`（`publisher`・`series`・`url`）を付けます。同じ作品は1行にまとめ、媒体を並べます。`releaseDate`（YYYY-MM-DD）と、「再発」などを示す `releaseNote` は任意です。
 - `python3 scripts/weekly_picks.py 2027-01-02 newsletter.json` で、その土曜日で終わる1週の下書きを作れます。Stereogum・NPR Music・Bandcamp Dailyのフィードを読み、Apple Musicと照合します。newsletter.jsonはPitchforkの週間メルマガの作品（`artist`・`album`・`url`）で、メルマガがない週は `[]` にします。ジャンルは手で付け、「要確認」に出た作品を確かめます。
 - TOPの「毎週の注目アルバム」とヒーロー下の「新譜」リンクは、最新週の日付・作品数・先頭5枚のジャケット（スマホは3枚）を自動で表示します。
-- WEEKLY PICKSの週には、リストに `lead`（冒頭の「今週の特徴」）、`picks` の各項目に `reason`（評価・選出理由）と `reasonFrom`（「Pitchforkのレビューより」など、理由を読み取った先）、各作品に `artistNote`・`albumNote`（人物・作品の紹介）と `noteSources`（参照先の `name`・`url`。紹介文があるときは必須）を付けられます。これらは週別ページだけに表示され、年間ページは `data/works.json` の短い紹介文のままです。`lead` にその週にない媒体名やジャンル名があるか、105字を超えると、生成が止まります。
+- WEEKLY PICKSの週には、リストに `lead`（冒頭の「今週の特徴」）、`picks` の各項目に `reason`（評価・選出理由）と `reasonFrom`（「Pitchforkのレビューより」など、理由を読み取った先）、各作品に `artistNote`・`albumNote`（人物・作品の紹介）と `noteSources`（参照先の `name`・`url`。紹介文があるときは必須）を付けられます。これらは週別ページだけに表示され、年間ページは `data/works.json` の短い紹介文のままです。`lead` にその週にない媒体名やジャンル名があるか、200字を超えると、生成が止まります。
 - リストに `"draft": true` を付けた週は公開されません。`python3 scripts/build.py --drafts` で手元だけに表示し、確認後にこの行を消します。
 - 年間リストの媒体情報や作品紹介に必要なメタデータは、現行の構造を維持してください。
 

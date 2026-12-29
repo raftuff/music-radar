@@ -720,7 +720,7 @@ body:not([data-page="top"]) .browse-heading :is(.hero-text,.media-description){t
 /* Weekly picks: the week's introduction, why each album was chosen, and notes on the artist and the album. */
 .week-lead{margin:18px 0 20px;padding:2px 0 2px 14px;border-left:3px solid var(--media-accent)}
 .week-lead h2{margin:0 0 5px;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--media-accent)}
-.week-lead p{margin:0;max-width:35em;text-wrap:balance;font-size:15px;line-height:1.85}
+.week-lead p{margin:0;max-width:49em;text-wrap:balance;font-size:15px;line-height:1.85}
 .album:has(>.album-story){row-gap:0;grid-template-rows:auto 1fr}
 .album:has(>.album-story)>.cover{grid-row:1/span 2}
 .album-story{grid-column:2;min-width:0}
