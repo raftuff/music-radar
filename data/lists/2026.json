@@ -823,6 +823,7 @@
       "title": "The 30 Best Rock Albums of 2026",
       "sourceUrl": "https://pitchfork.com/story/the-30-best-rock-albums-of-2026/",
       "kind": "annual",
+      "topNote": "1位はTwisted Teensの3作品が同時に選ばれているため、30位までに32作品を掲載しています。",
       "rows": [
         {
           "id": "apple:6767652034",
@@ -1152,6 +1153,7 @@
       "title": "The 32 Best Rap Albums of 2026",
       "sourceUrl": "https://pitchfork.com/story/the-32-best-rap-albums-of-2026/",
       "kind": "annual",
+      "topNote": "11位はxaviersobasedの2作品が同時に選ばれているため、32位までに33作品を掲載しています。",
       "rows": [
         {
           "id": "apple:6802761080",
@@ -1795,8 +1797,7 @@
       "sourceUrl": "https://ra.co/features/4535",
       "kind": "annual",
       "ranked": true,
-      "note": "1位は西ベンガルのDek Bassという音楽シーンの選出（元記事を参照）。2位のPictureは2作品を掲載。",
-      "showNote": true,
+      "topNote": "元記事の1位は特定の1作ではなく、西ベンガルの音楽「Dek Bass」全体（The Collected Works of Dek Bass）です。ここでは代表として、元記事で入口に挙げられたコンピレーションを掲載しています。2位はPictureの2作品が同時に選ばれています。",
       "rows": [
         {
           "rank": 25,
@@ -2072,6 +2073,16 @@
           "service": "Apple Music",
           "alternateUrl": "https://pppicture.bandcamp.com/album/uuuuuuuu",
           "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/32/20/5e/32205ec2-9c99-090f-2a7c-808e5ad77a23/8718723326063.jpg/100x100bb.jpg"
+        },
+        {
+          "rank": 1,
+          "artist": "Various Artists",
+          "album": "Competition Sound: Dek Bass from West Bengal Vol. 1",
+          "cover": "https://f4.bcbits.com/img/a4264710779_5.jpg",
+          "id": "url:https://boomkat.com/artists/various-artists/releases/z97xqoda/competition-sound-dek-bass-from-west-bengal-vol-1",
+          "url": "https://baalti.bandcamp.com/album/competition-sound-dek-bass-from-west-bengal-vol-1",
+          "service": "Bandcamp",
+          "searchUrl": "https://music.apple.com/jp/search?term=Various%20Artists%20Competition%20Sound%3A%20Dek%20Bass%20from%20West%20Bengal%20Vol.%201"
         }
       ]
     },

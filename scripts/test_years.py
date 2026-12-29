@@ -126,7 +126,7 @@ class YearPages(unittest.TestCase):
         self.build()
         for path in ("new/", "new/2027-01-09/"):
             page = self.read(path + "index.html")
-            self.assertIn('<h1 id="heroTitle">WEEKLY PICKS</h1>', page)
+            self.assertRegex(page, r'<h1 id="heroTitle">(?s:.)*WEEKLY PICKS(?s:.)*2027\.01\.09</span></h1>')
             self.assertIn('data-media="others"', page)
             self.assertNotIn("BY MEDIA", page)
             for part in ('class="control-line second"', 'id="mobileMedia"', 'id="mobileGenre"'):
@@ -154,7 +154,7 @@ class YearPages(unittest.TestCase):
         self.add(2026, [week("2026-12-19", rows[:2]), week("2026-12-26", rows)], "weekly")
         self.build()
         top, year = self.read("index.html"), self.read("2026/index.html")
-        self.assertIn('<time datetime="2026-12-26">2026.12.26</time></span>今週の注目アルバム 7作品', top)
+        self.assertIn('<time datetime="2026-12-26">2026.12.26</time></span>最新の注目アルバム 7作品', top)
         self.assertEqual(re.findall(r"https://e\.org/(\d)\.jpg", top), list("12345"))
         self.assertIn('href="#weeklyPicks"', top)
         self.assertLess(top.index('id="mediaPanel"'), top.index('id="weeklyPicks"'))

@@ -23,9 +23,9 @@
   <section class="hero" id="hero" data-media-theme="{{hero_theme}}">
     <div class="hero-text" aria-live="polite">
       <div id="heroContext" class="hero-context sr-only">{{hero_context}}</div>
-      <h1 id="heroTitle">{{hero_title}}</h1>
-      <div class="hero-accent" aria-hidden="true"></div>
-      <div id="heroSubtitle" class="hero-subtitle">{{hero_subtitle}}</div>
+      <h1 id="heroTitle"><span class="hero-name">{{hero_title}}</span>
+        <span class="hero-accent" aria-hidden="true"></span>
+        <span id="heroSubtitle" class="hero-subtitle">{{hero_subtitle}}</span></h1>
       <div class="hero-meta"><p id="heroDescription">{{hero_description}}</p><a id="listSource"{{{source_hidden}}} class="source" href="{{{source_url}}}" target="_blank" rel="noopener noreferrer">元記事を読む</a></div>
 {{{weekly_link}}}    </div>
     <p id="mediaDescription" class="media-description" aria-live="polite"{{{media_text_hidden}}}>{{media_text}}</p>
@@ -66,7 +66,7 @@
       <label class="sort-wrap"><span class="sr-only">並び順</span><select id="sort"><option value="rank">1位 → 50位</option><option value="countdown">50位 → 1位</option><option value="rating">評価が高い順</option><option value="artist">アーティスト名順</option></select></label>
     </div>
     <div class="resultline"><span class="result-context"><strong id="activeList">{{active_list}}</strong><span id="resultCount">{{count}}作品</span></span><span id="storageStatus">この端末に自動保存</span></div>
-  </section>
+{{{top_note}}}  </section>
   <section class="albums" id="albums"{{{list_hidden}}} tabindex="-1" aria-label="アルバム一覧">{{{cards}}}</section>
   <div class="empty" id="empty" hidden><p>該当するアルバムがありません。</p><button type="button" id="resetFilter">すべて表示</button></div>
 {{{week_index}}}{{{home_weekly}}}{{{playlists_banner}}}  <footer><p id="footerSourceRow"{{{source_hidden}}}>Source: <a id="footerSource" href="{{{source_url}}}" target="_blank" rel="noopener">{{footer_source}}</a><span id="sourceIndex"{{{index_hidden}}}> · <a id="sourceIndexLink" href="{{{index_url}}}" target="_blank" rel="noopener noreferrer">掲載順の参照先</a></span></p><p id="footerListNote"{{{footer_note_hidden}}}>{{footer_note}}</p><details id="recordHelp" tabindex="-1"><summary>記録・バックアップについて</summary><p>視聴済み・評価・お気に入りは作品ごとに現在のブラウザに保存され、複数のリスト間で共通です。共有URLに個人記録は含まれず、別端末への同期はありません。</p><div class="backup"><button type="button" id="export">記録を書き出す</button><label class="file-button">記録を読み込む<input id="import" type="file" accept="application/json,.json"></label></div><p>iPhoneではSafariの共有メニューから「ホーム画面に追加」できます。</p></details></footer>

@@ -260,7 +260,7 @@ class AlbumPages:
         return f'<div class="album-story">{self.picks(r)}{text}</div>'
 
     def page(self, path, *, kind, year, view="list", axis="media", context, heading, subtitle, summary, theme="neutral", source=None, media_text="",
-             note="", active="", rows=(), mark=lambda r: "", data="", current=None, genre=None, weeks="", week_links="", media_filter="", lead="", week_index="", story=False, **values):
+             note="", active="", rows=(), mark=lambda r: "", data="", current=None, genre=None, weeks="", week_links="", media_filter="", lead="", top_note="", week_index="", story=False, **values):
         root = "../" * path.count("/") or "./"
         base = f"{root}{year}/"
         is_new, is_list = kind == "new", view == "list"
@@ -288,6 +288,7 @@ class AlbumPages:
             media_total=media_total, publishers=publishers, media_guide=guide, genre_total=genre_total, genres=genres, related=related, related_hidden=hidden(related),
             library=self.link(f"{base}albums/", "全作品一覧", kind == "list" and path.endswith("/albums/")) + (self.link(f"{base}consensus/", "複数媒体選出ランキング", path.endswith("/consensus/")) if has_consensus else ""),
             weeks=weeks, week_links=week_links, media_filter=media_filter, list_hidden=hidden(is_list), active_list=active, count=len(rows), cards=self.cards(rows, mark, story), data=data, lead=lead, week_index=week_index,
+            top_note=f'    <p class="list-note">{html.escape(top_note)}</p>\n' if top_note else "",
             consensus_menu=f'    <a href="{base}consensus/">複数媒体選出ランキング</a>\n' if has_consensus else "",
             section="new" if is_new else "annual", filters_label="絞り込み" if is_new else "検索・絞り込み・並び順",
             year_nav=self.year_nav(root, year) if not is_new else "",
@@ -356,7 +357,7 @@ class AlbumPages:
             numbered = l.get("ranked") is not False
             self.page(f"{year}/{list_slug(l)}/", trail=trail, kind="list", year=year, context=f"ANNUAL {year} / {group['label']}", heading=who, subtitle=l["title"],
                 summary=(f"{part} · " if several else "") + f"{len(rows)}作品", theme=group["id"], source=l, media_text=self.config["media"].get(who, ""),
-                note=l.get("note", "") if l.get("showNote") else "", active=who + (f" · {part}" if several else ""), current=l,
+                note=l.get("note", "") if l.get("showNote") else "", top_note=l.get("topNote", ""), active=who + (f" · {part}" if several else ""), current=l,
                 rows=rows, mark=lambda r: f"{r['rank']}位" if numbered else "",
                 data=script_json("albumData", {"lists":[{"id":l["id"], "kind":"annual", "ranked":numbered, "rows":rows}]}),
                 page_title=f"{full} {year}年 年間ベストアルバム（{len(rows)}作品）｜{name}",
@@ -377,7 +378,7 @@ class AlbumPages:
                 description=f"{media}の音楽メディアが選んだ{year}年の年間ベストから、{g}の{len(rows)}作品を選出媒体数の多い順に掲載。{examples(rows, count)}など。ジャンル分類はMUSIC RADAR独自。")
         rows = data["consensus"]
         if rows:
-            combined("consensus/", "consensus", "consensus", "library", "MEDIA PICKS", f"{year} Cross-media picks", "複数媒体選出ランキング",
+            combined("consensus/", "consensus", "consensus", "library", "MEDIA PICKS", f"{year}年 複数媒体選出ランキング", "複数媒体選出ランキング",
                 "年間ベストで2媒体以上に選ばれた作品を掲載媒体数順に表示。ジャンル別リストを含め、同一媒体は1回のみ集計します。週次の新譜リストは集計対象外です。", rows,
                 page_title=f"{year}年 年間ベスト 複数媒体選出ランキング（{len(rows)}作品）｜{name}",
                 description=f"{media}の音楽メディアの{year}年 年間ベストを横断集計。2媒体以上が選んだ{len(rows)}作品を選出媒体数順に掲載。{examples(rows, count)}など。")
@@ -436,8 +437,8 @@ class AlbumPages:
                       ("others", "その他のメディア", sum(any(p["publisher"] != "Pitchfork" for p in r["picks"]) for r in rows))]
             buttons = "".join(f'<button type="button" data-media="{v}" class="{"active" if v == "all" else ""}" aria-pressed="{str(v == "all").lower()}">{label} <span>{count}</span></button>' for v, label, count in counts)
             lead = self.check_lead(l, rows)
-            shown = dict(context="WEEKLY PICKS", heading="WEEKLY PICKS", subtitle=day, media_text="今週、音楽メディアが注目したアルバムを\nまとめてチェック。", active=f"WEEKLY PICKS · {day}", story=True,
-                lead=f'  <section class="week-lead" aria-label="今週の特徴"><h2>今週の特徴</h2><p>{html.escape(lead)}</p></section>\n' if lead else "",
+            shown = dict(context="WEEKLY PICKS", heading="WEEKLY PICKS", subtitle=day, media_text="この週に音楽メディアが注目したアルバムを\nまとめてチェック。", active=f"WEEKLY PICKS · {day}", story=True,
+                lead=f'  <section class="week-lead" aria-label="この週の特徴"><h2>この週の特徴</h2><p>{html.escape(lead)}</p></section>\n' if lead else "",
                 note="Pitchforkの週間メルマガの掲載順、続いてその他のメディアの推薦作品。メルマガの作品は発売時期を問わず、その他は記事公開前6週間以内の新作が対象です。選出理由と紹介文は、元記事などをもとにMUSIC RADARがまとめたものです。ジャンル分類はMUSIC RADAR独自です。",
                 mark=lambda r: f"{len({p['publisher'] for p in r['picks']})}媒体" if len({p["publisher"] for p in r["picks"]}) > 1 else "",
                 media_filter=f'    <div class="control-line"><div class="tabs media-tabs" role="group" aria-label="選出した媒体で絞り込み">{buttons}</div></div>\n' if all(c for _, _, c in counts) else "")
