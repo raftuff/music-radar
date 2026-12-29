@@ -650,9 +650,8 @@ main.wrap>.area{width:100%;max-width:none;margin:0;padding:40px max(var(--conten
 .area h2 a:is(:hover,:focus-visible){color:var(--green);text-decoration:none}
 .area>p{margin:10px 0 0;color:#dfe5dc;font-size:.9375rem;line-height:1.8;word-break:auto-phrase;text-wrap:pretty}
 .area-more{gap:8px;width:fit-content;min-height:46px;margin-top:24px;padding-inline:20px;font-size:.9375rem}
-/* Five covers of up to 160px; the three ways to browse above them are as wide. */
-.area-covers,.annual-ways{max-width:864px}
-.area-covers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:22px 0 0;padding:0;list-style:none}
+/* Five covers of up to 160px. */
+.area-covers{display:grid;max-width:864px;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:22px 0 0;padding:0;list-style:none}
 .area-covers :is(li,a){min-width:0;font-size:.8125rem;line-height:1.45}
 .area-covers a{display:block}
 .area-covers a:hover{text-decoration:none}
@@ -664,11 +663,11 @@ main.wrap>.area{width:100%;max-width:none;margin:0;padding:40px max(var(--conten
 .area>p>span{white-space:nowrap}
 .area .annual-facts strong{margin-right:3px;color:var(--green);font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums}
 .area .annual-facts strong+strong{margin-left:16px}
-.annual-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
-.annual-ways a{display:block;padding:12px 6px;border:1px solid #505850;border-radius:8px;background:#1e231ee6;text-align:center;transition:border-color .15s,background-color .15s}
-.annual-ways a:hover{border-color:var(--green);background:#293026;text-decoration:none}
-.annual-ways strong{display:block;color:var(--green);font-size:.9375rem;letter-spacing:.05em}
-.annual-ways span{font-size:.8125rem;white-space:nowrap}
+.annual-ways{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.annual-ways a{display:flex;align-items:baseline;gap:8px;padding:8px 14px;border:1px solid #ffffff33;border-radius:8px;color:#cbd2c8;font-size:.8125rem;line-height:1.6;transition:border-color .15s,color .15s}
+.annual-ways a:hover{border-color:var(--green);color:var(--green);text-decoration:none}
+.annual-ways strong{font-weight:600;letter-spacing:.04em}
+.annual-ways span{font-size:.75rem;white-space:nowrap}
 .area>.annual-media{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:10px;font-size:.875rem;line-height:1.5}
 .annual-media a{padding:7px 0;color:#cbd2c8;white-space:nowrap}
 .annual-media a:hover{color:var(--green)}
@@ -689,13 +688,13 @@ main.wrap>.area{width:100%;max-width:none;margin:0;padding:40px max(var(--conten
  .area-more{width:100%}
  .area-covers.area-covers{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px}
  :is(.area-weekly,.area-playlists) .area-covers li:nth-child(n+4){display:none}
- .annual-ways{gap:8px}
- .annual-ways a{padding:11px 2px}
- .annual-ways strong{font-size:.8125rem;letter-spacing:.02em}
+ .annual-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .annual-ways a{display:block;padding:7px 2px;text-align:center}
+ .annual-ways strong{display:block;font-size:.75rem;letter-spacing:.02em}
  .annual-ways span{font-size:.6875rem}
 }
 @media(max-width:350px){
- .annual-ways strong{font-size:.75rem;letter-spacing:0}
+ .annual-ways strong{letter-spacing:0}
 }
 
 /* List headings carry the top page's sand in their own key colour. One neutral picture is multiplied by the accent,
