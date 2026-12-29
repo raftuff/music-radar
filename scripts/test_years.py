@@ -80,7 +80,7 @@ class YearPages(unittest.TestCase):
         shared = Catalog(self.src/"data").of("annual")[0]["rows"][0]
         self.add(2027, [annual("overall-2027", [shared["id"], "apple:1"], publisher="Y"), annual("guardian-2027", ["apple:1"])])
         self.build()
-        self.assertIn('data-year="2026"', self.read("index.html"))
+        self.assertIn("Best Albums of 2026", self.read("index.html"))
         self.assertIn('<a href="../2027/" class="current" aria-current="true">2027</a><a href="../2026/">2026</a>', self.read("2027/index.html"))
         self.assertIn("/2027/guardian/</loc>", self.read("sitemap.xml"))
         self.assertEqual({r["id"]:r["publicationCount"] for r in self.data("2027/albums/")["lists"][0]["rows"]}, {"apple:1":2, shared["id"]:1})
@@ -126,7 +126,8 @@ class YearPages(unittest.TestCase):
         self.build()
         for path in ("new/", "new/2027-01-09/"):
             page = self.read(path + "index.html")
-            self.assertRegex(page, r'<h1 id="heroTitle">(?s:.)*WEEKLY PICKS(?s:.)*2027\.01\.09</span></h1>')
+            title = re.sub(r"<[^>]+>|\s+", " ", re.search(r'<h1 id="heroTitle">(.*?)</h1>', page, re.S)[1]).split()
+            self.assertEqual(" ".join(title), "毎週の新譜 WEEKLY PICKS 2027.01.09" if path == "new/" else "WEEKLY PICKS 2027.01.09")
             self.assertIn('data-media="others"', page)
             self.assertNotIn("BY MEDIA", page)
             for part in ('class="control-line second"', 'id="mobileMedia"', 'id="mobileGenre"'):
@@ -154,12 +155,24 @@ class YearPages(unittest.TestCase):
         self.add(2026, [week("2026-12-19", rows[:2]), week("2026-12-26", rows)], "weekly")
         self.build()
         top, year = self.read("index.html"), self.read("2026/index.html")
-        self.assertIn('<time datetime="2026-12-26">2026.12.26</time></span>最新の注目アルバム 7作品', top)
+        self.assertIn('最新 <time datetime="2026-12-26">2026.12.26</time>・7作品', top)
+        self.assertIn("7作品をすべて見る", top)
         self.assertEqual(re.findall(r"https://e\.org/(\d)\.jpg", top), list("12345"))
-        self.assertIn('href="#weeklyPicks"', top)
-        self.assertLess(top.index('id="mediaPanel"'), top.index('id="weeklyPicks"'))
-        self.assertLess(top.index('id="weeklyPicks"'), top.index('class="home-playlists"') if 'class="home-playlists"' in top else len(top))
-        self.assertNotIn("weeklyPicks", year)
+        self.assertNotIn('class="home-weekly"', year)
+
+    def test_the_top_page_leads_to_the_three_parts(self):
+        self.build()
+        top = self.read("index.html")
+        entries = re.findall(r'<section class="entry">(.*?)</section>', top, re.S)
+        self.assertEqual([re.search('class="entry-more" href="([^"]*)"', e)[1] for e in entries][:2], ["./2026/", "./new/"])
+        rows = {r["id"] for l in Catalog(self.src/"data").of("annual", 2026) for r in l["rows"]}
+        self.assertIn(f"媒体・{len(rows)}作品", entries[0])
+        for href in re.findall(r'href="\./([^"?#]*)', entries[0]):
+            self.assertTrue((self.src/"_site"/href/"index.html").is_file(), href)
+        self.assertIn('id="genrePanel"', self.read("2026/index.html"))
+        # The media and genre chooser belongs to the year's page.
+        self.assertNotIn('id="mediaPanel"', top)
+        self.assertNotIn("aria-current", top)
 
     def test_weekly_texts_stay_on_the_weekly_pages(self):
         week = self.picks_week(lead="PitchforkとStereogumの2作品。")

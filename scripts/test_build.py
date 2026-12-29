@@ -31,7 +31,7 @@ class BuildTest(unittest.TestCase):
         page = self.read("index.html")
         self.assertNotIn("{{", page)
         self.assertIn('href="./style.css?v=', page)
-        self.assertIn('src="./app.js?v=', page)
+        self.assertIn('src="../app.js?v=', self.read("2026/index.html"))
         self.assertIn(f"<loc>{self.site.config['url']}</loc>", self.read("sitemap.xml"))
 
     def test_every_page_has_the_shared_links_and_a_picture_for_sharing(self):

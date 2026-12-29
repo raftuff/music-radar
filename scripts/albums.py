@@ -139,7 +139,7 @@ class AlbumPages:
         # The top page shows the chosen year. Lists shared before the year pages are from the first year.
         moved = {k:v for y in self.years for k, v in self.data[y]["moved"].items() if ":" not in k and k not in RESERVED | {"library"}}
         moved.update({k:v for k, v in self.data.get(FIRST_YEAR, self.data[self.shown])["moved"].items()})
-        self.home("", self.shown, moved, page_title=f"{self.config['name']}｜{self.shown}年 年間ベストアルバム・新譜まとめ", description=self.config["description"])
+        self.top(moved)
         for y in self.years:
             self.year(y)
         weekly = sorted(self.catalog.of("weekly"), key=lambda l: l["id"], reverse=True)
@@ -292,28 +292,40 @@ class AlbumPages:
             consensus_menu=f'    <a href="{base}consensus/">複数媒体選出ランキング</a>\n' if has_consensus else "",
             section="new" if is_new else "annual", filters_label="絞り込み" if is_new else "検索・絞り込み・並び順",
             year_nav=self.year_nav(root, year) if not is_new else "",
-            weekly_link=self.home_weekly(kind, root, "home_weekly_link.html"), home_weekly=self.home_weekly(kind, root, "home_weekly.html"),
-            playlists_banner=self.playlists_banner(kind, root),
+            playlists_banner=self.site.template("home_playlists_banner.html", root=root) if self.playlists and kind == "year" else "",
             playlists_menu=f'    <a href="{root}playlists/">プレイリスト</a>\n' if self.playlists else "", **values)
 
-    def home_weekly(self, kind, root, template):
-        """The newest week on the top page: its date, how many albums, and the first covers."""
-        weekly = self.catalog.of("weekly")
-        if kind != "top" or not weekly:
-            return ""
-        newest = max(weekly, key=lambda l: l["id"])
-        date, covers = newest["id"][len("weekly-"):], [r["cover"] for r in newest["rows"] if r.get("cover")][:HOME_COVERS]
-        return self.site.template(template, root=root, date=date, day=date.replace("-", "."), count=len(newest["rows"]),
-            covers="".join(f'<img class="lift" src="{html.escape(c)}" width="300" height="300" alt="" loading="lazy">' for c in covers))
-
-    def playlists_banner(self, kind, root):
-        """Covers of the newest playlists on the top page, a plain link on the year pages."""
-        if not self.playlists or kind not in ("top", "year"):
-            return ""
-        if kind == "year":
-            return self.site.template("home_playlists_banner.html", root=root)
-        return self.site.template("home_playlists.html", root=root, covers="".join(
-            self.site.template("home_playlist_cover.html", root=root, id=p["id"], title=p["title"], cover=self.site.cover(p, "-600")).strip() for p in self.playlists[:4]))
+    def top(self, moved):
+        """The way in to the three parts of the site. Every number and date comes from the data."""
+        year, data, root = self.shown, self.data[self.shown], "./"
+        entry = lambda **values: self.site.template("top_entry.html", **{"links":"", **values})
+        lists = self.of_publisher(year, "Pitchfork")
+        links = [(f"{year}/{list_slug(lists[0])}/", "Pitchfork")] if lists else []
+        links.append((f"{year}/#genrePanel", "ジャンル別"))
+        if data["consensus"]:
+            links.append((f"{year}/consensus/", "複数媒体が選んだ作品"))
+        entries = entry(title="年間ベスト", label=f"Best Albums of {year}", href=f"{root}{year}/", more="年間ベストを見る",
+            facts=f"{len({publisher(l) for l in data['lists']})}媒体・{len(data['chosen'])}作品",
+            text='<span class="wide">海外メディアが選んだアルバムを、</span>媒体・ジャンルから探す。',
+            links='      <ul class="entry-links">' + "".join(f'<li><a href="{root}{path}">{name}</a></li>' for path, name in links) + "</ul>\n")
+        weekly, covers = self.catalog.of("weekly"), ""
+        if weekly:
+            newest = max(weekly, key=lambda l: l["id"])
+            date, count = newest["id"][len("weekly-"):], len(newest["rows"])
+            day = date.replace("-", ".")
+            entries += entry(title="毎週の新譜", label="WEEKLY PICKS", href=f"{root}new/", more="最新の新譜を見る",
+                facts=f'最新 <time datetime="{date}">{day}</time>・{count}作品', text="海外の音楽メディアの注目作を、毎週チェック。")
+            covers = self.site.template("home_weekly.html", root=root, date=date, day=day, count=count, covers="".join(
+                self.site.template("home_weekly_cover.html", root=root, cover=r["cover"], album=r["album"], artist=r["artist"]).strip()
+                for r in [r for r in newest["rows"] if r.get("cover")][:HOME_COVERS]))
+        if self.playlists:
+            years = [y for p in self.playlists for y in p["years"]]
+            entries += entry(title="MUSIC&nbsp;RADAR<wbr>年別プレイリスト", label="Playlists", href=f"{root}playlists/", more="プレイリストを見る",
+                facts=f"{min(years)}–{max(years)}年・{len(self.playlists)}本", text="年ごとに選んだ、ジャンルレスな楽曲集。")
+        self.site.page("", "top.html", page_title=f"{self.config['name']}｜海外メディアの年間ベストアルバム・新譜・プレイリスト", description=self.config["description"],
+            view="top", body=' data-page="top"', header_actions="section_header.html", entries=entries, weekly=covers, moved=script_json("movedLists", moved),
+            playlist_covers=self.site.template("home_playlists.html", root=root, covers="".join(
+                self.site.template("home_playlist_cover.html", root=root, id=p["id"], title=p["title"], cover=self.site.cover(p, "-600")).strip() for p in self.playlists[:4])) if self.playlists else "")
 
     def about(self):
         def items(lists):
@@ -337,7 +349,7 @@ class AlbumPages:
 
     def home(self, path, year, moved, **values):
         data = self.data[year]
-        self.page(path, kind="year" if path else "top", year=year, view="home", context=f"ANNUAL {year}", heading=f"Best Albums of {year}",
+        self.page(path, kind="year", year=year, view="home", context=f"ANNUAL {year}", heading=f"Best Albums of {year}",
             subtitle="音楽メディアが選んだ年間ベストを、媒体・ジャンルから探す。", summary=f"{len({publisher(l) for l in data['lists']})}媒体 · {len(data['chosen'])}作品",
             data=script_json("movedLists", moved), **values)
 
@@ -437,7 +449,7 @@ class AlbumPages:
                       ("others", "その他のメディア", sum(any(p["publisher"] != "Pitchfork" for p in r["picks"]) for r in rows))]
             buttons = "".join(f'<button type="button" data-media="{v}" class="{"active" if v == "all" else ""}" aria-pressed="{str(v == "all").lower()}">{label} <span>{count}</span></button>' for v, label, count in counts)
             lead = self.check_lead(l, rows)
-            shown = dict(context="WEEKLY PICKS", heading="WEEKLY PICKS", subtitle=day, media_text="この週に音楽メディアが注目したアルバムを\nまとめてチェック。", active=f"WEEKLY PICKS · {day}", story=True,
+            shown = dict(context="WEEKLY PICKS", heading="WEEKLY PICKS", subtitle=day, media_text="海外の音楽メディアがこの週に取り上げたアルバムを紹介。新作のほか、過去の作品や再発盤も含みます。", active=f"WEEKLY PICKS · {day}", story=True,
                 lead=f'  <section class="week-lead" aria-label="この週の特徴"><h2>この週の特徴</h2><p>{html.escape(lead)}</p></section>\n' if lead else "",
                 note="Pitchforkの週間メルマガの掲載順、続いてその他のメディアの推薦作品。メルマガの作品は発売時期を問わず、その他は記事公開前6週間以内の新作が対象です。選出理由と紹介文は、元記事などをもとにMUSIC RADARがまとめたものです。ジャンル分類はMUSIC RADAR独自です。",
                 mark=lambda r: f"{len({p['publisher'] for p in r['picks']})}媒体" if len({p["publisher"] for p in r["picks"]}) > 1 else "",
@@ -452,8 +464,10 @@ class AlbumPages:
             title = f"{who} {l['title']}（{len(rows)}作品）｜{name}"
             description = f"{who}が紹介した{day}の新譜{len(rows)}作品。{examples}など、ジャケットから探してApple Musicで聴く。"
         if newest:
+            if is_picks(l):  # The section's own page, unlike the page of the same week.
+                shown.update(heading="毎週の新譜", subtitle=f"WEEKLY PICKS {day}")
             title = f"毎週の新譜・おすすめアルバム｜海外メディアが選ぶWEEKLY PICKS｜{name}"
-            description = "Pitchforkをはじめ、海外の音楽メディアが注目したアルバムを毎週紹介。新作を中心に、再発や過去の作品も。選出理由と作品の特徴を読んで、Apple Musicで聴けます。"
+            description = "Pitchforkをはじめ、海外の音楽メディアが注目したアルバムを毎週紹介。新作のほか、過去の作品や再発盤も含みます。選出理由と作品の特徴を読んで、Apple Musicで聴けます。"
         self.page(path, kind="new", year=self.shown, summary=f"{len(rows)}作品", rows=rows, **shown,
             data=script_json("albumData", {"lists":[{"id":l["id"], "kind":"weekly", "picks":is_picks(l), "rows":rows}]}),
             weeks="".join(f'<option value="{w["id"]}"{" selected" if w is l else ""}>{html.escape(w["label"])} · {len(w["rows"])}枚</option>' for w in weekly),

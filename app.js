@@ -148,11 +148,7 @@ function observeMotionCards(){
   if(!motionSeen.has(key))motionObserver.observe(card);
  }
 }
-// On a phone the top page points down to the new releases, which start below the first screen.
-function guideTarget(){
- if(current.kind!=="home")return $("albums").firstElementChild;
- return matchMedia("(max-width:760px)").matches?document.querySelector(".home-weekly,.home-playlists"):null;
-}
+function guideTarget(){return current.kind==="home"?null:$("albums").firstElementChild}
 function updateScrollGuide(){
  if(!guideEnabled)return;
  const guide=$("scrollGuide"),target=guideTarget();
@@ -297,8 +293,7 @@ function updateListBar(){
 }
 $("scrollGuide").addEventListener("click",()=>{
  const target=guideTarget();if(!target)return;
- const offset=current.kind==="home"?document.querySelector("body>header").getBoundingClientRect().height:LIST_BAR_SPACE+8;
- window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset),behavior:scrollBehavior()});
+ window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-LIST_BAR_SPACE-8),behavior:scrollBehavior()});
 });
 $("barTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:scrollBehavior()}));
 let mobileNavFrame=0;
@@ -331,8 +326,16 @@ mobileMenu.addEventListener("click",ev=>{const b=ev.target.closest("[data-mobile
  if(action==="filters"){if(current.kind==="home")location.href=root+year+"/albums/#albumControls";else jumpToPanel("albumControls")}
  else if(action==="genre")openBrowseAxis("genre",true);
  else if(action==="top")window.scrollTo({top:0,behavior:scrollBehavior()});
- else if(action==="backup"){$("recordHelp").open=true;jumpToPanel("recordHelp")}
+ else if(action==="backup")openRecords();
 });
+function openRecords(){$("recordHelp").open=true;jumpToPanel("recordHelp")}
+// The link in every page's footer; on this very page it only changes the hash.
+function followRecordsLink(){
+ if(location.hash!=="#recordHelp")return false;
+ history.replaceState(history.state,"",location.pathname+location.search);
+ requestAnimationFrame(openRecords);return true;
+}
+window.addEventListener("hashchange",followRecordsLink);
 window.addEventListener("scroll",queueMobileNav,{passive:true});
 window.addEventListener("resize",queueMobileNav,{passive:true});
 if(typeof ResizeObserver==="function"){
@@ -357,7 +360,8 @@ if(initialParams.get("font-test")==="1"){
 const returning=restoreListeningControls();
 showSort();render();queueMobileNav();
 const panel=location.hash.slice(1);
-if(returning)queueListeningRestore();
+if(followRecordsLink()){}
+else if(returning)queueListeningRestore();
 else if(["albumControls","mediaPanel","genrePanel"].includes(panel)){
  // Arriving from a menu on another page: go straight to the part that was chosen.
  if(panel!=="albumControls")showPanel(panel.replace("Panel",""));
