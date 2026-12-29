@@ -271,9 +271,11 @@ class AlbumPages:
             return "" if show else " hidden"
         def axis_link(name, label, text):
             inner = f"<strong>{label}</strong><span>{text}</span>"
-            if is_new or name == "library" and axis != "library":
-                return f'<a href="{base}{"albums/" if name == "library" else f"#{name}Panel"}">{inner}</a>'
+            if name == "library" and axis != "library":
+                return f'<a href="{base}albums/">{inner}</a>'
             return f'<button type="button" data-axis="{name}" aria-pressed="{str(name == panel).lower()}">{inner}</button>'
+        # These browse the annual lists, so the weekly pages do without them.
+        axes = "" if is_new else self.site.template("browse_axes.html", axes="".join(axis_link(*a) for a in (("media", "BY MEDIA", "媒体から探す"), ("genre", "BY GENRE", "ジャンルから探す"), ("library", "ALL ALBUMS", "全作品から探す"))))
         has_consensus = bool(self.data[year]["consensus"])
         link = lambda key: html.escape(source[key]) if source and source.get(key) else root
         self.site.page(path, "albums.html", view=view, header_actions="albums_header.html", scripts=["app.js"], media_theme=theme,
@@ -281,7 +283,7 @@ class AlbumPages:
             hero_theme=theme, hero_context=context, hero_title=heading, hero_subtitle=subtitle, hero_description=summary,
             media_text=media_text, media_text_hidden=hidden(media_text), source_url=link("sourceUrl"), source_hidden=hidden(source and source.get("sourceUrl")),
             footer_source=f"{publisher(source)} – {source['title']}" if source else "", index_url=link("verificationUrl"), index_hidden=hidden(source and source.get("verificationUrl")),
-            footer_note=note, footer_note_hidden=hidden(note), axes="".join(axis_link(*a) for a in (("media", "BY MEDIA", "媒体から探す"), ("genre", "BY GENRE", "ジャンルから探す"), ("library", "ALL ALBUMS", "全作品から探す"))),
+            footer_note=note, footer_note_hidden=hidden(note), axes=axes,
             annual_hidden=hidden(not is_new), weekly_hidden=hidden(is_new), media_hidden=hidden(panel == "media"), genre_hidden=hidden(panel == "genre"), library_hidden=hidden(panel == "library"),
             media_total=media_total, publishers=publishers, media_guide=guide, genre_total=genre_total, genres=genres, related=related, related_hidden=hidden(related),
             library=self.link(f"{base}albums/", "全作品一覧", kind == "list" and path.endswith("/albums/")) + (self.link(f"{base}consensus/", "複数媒体選出ランキング", path.endswith("/consensus/")) if has_consensus else ""),
