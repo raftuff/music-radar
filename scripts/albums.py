@@ -150,10 +150,8 @@ class AlbumPages:
         self.about()
 
     def year_data(self, year):
-        lists, weekly = self.catalog.of("annual", year), self.catalog.of("weekly", year)
+        lists = self.catalog.of("annual", year)
         chosen = self.works.chosen(lists)
-        ids = {r["id"] for r in chosen}
-        others = sorted((r for i, r in self.works.unique(lists + weekly).items() if i not in ids), key=by_name)
         genres = {}
         for r in chosen:
             genres.setdefault(r["genre"], []).append(r)
@@ -163,7 +161,7 @@ class AlbumPages:
             if list_slug(l) in RESERVED or list_slug(l) in slugs:
                 raise ValueError(f"list {l['id']}: the page /{year}/{list_slug(l)}/ already exists")
             slugs[list_slug(l)] = l
-        data = {"lists":lists, "chosen":chosen, "all":ranked(chosen + others), "genres":genres,
+        data = {"lists":lists, "chosen":chosen, "all":ranked(chosen), "genres":genres,
                 "consensus":ranked([r for r in chosen if r["publicationCount"] > 1])}
         data["moved"] = {**{l["id"]:f"{year}/{slug}/" for slug, l in slugs.items()}, **{f"genre:{g}":f"{year}/{self.genre_path(g)}" for g in genres},
                          "library":f"{year}/albums/", **({"consensus":f"{year}/consensus/"} if data["consensus"] else {})}
@@ -272,10 +270,13 @@ class AlbumPages:
         def hidden(show):
             return "" if show else " hidden"
         def axis_link(name, label, text):
+            """Each way to browse starts afresh: from a list it leads back to the year's own page, which switches in place."""
             inner = f"<strong>{label}</strong><span>{text}</span>"
-            if name == "library" and axis != "library":
-                return f'<a href="{base}albums/">{inner}</a>'
-            return f'<button type="button" data-axis="{name}" aria-pressed="{str(name == panel).lower()}">{inner}</button>'
+            if name == "library" or kind != "year":
+                current = ' aria-current="true"' if name == panel else ""
+                return f'<a href="{base}{"albums/" if name == "library" else f"#{name}"}"{current}>{inner}</a>'
+            words = "".join(f' data-{key}="{html.escape(value)}"' for key, value in self.intro(year, name).items())
+            return f'<button type="button" data-axis="{name}" aria-pressed="{str(name == panel).lower()}"{words}>{inner}</button>'
         # These browse the annual lists, so the weekly pages do without them.
         axes = "" if is_new else self.site.template("browse_axes.html", axes="".join(axis_link(*a) for a in (("media", "BY MEDIA", "媒体から探す"), ("genre", "BY GENRE", "ジャンルから探す"), ("library", "ALL ALBUMS", "全作品から探す"))))
         has_consensus = bool(self.data[year]["consensus"])
@@ -294,7 +295,6 @@ class AlbumPages:
             consensus_menu=f'    <a href="{base}consensus/">複数媒体選出ランキング</a>\n' if has_consensus else "",
             section="new" if is_new else "annual", filters_label="絞り込み" if is_new else "検索・絞り込み・並び順",
             year_nav=self.year_nav(root, year) if not is_new else "",
-            playlists_banner=self.site.template("home_playlists_banner.html", root=root) if self.playlists and kind == "year" else "",
             playlists_menu=f'    <a href="{root}playlists/">プレイリスト</a>\n' if self.playlists else "", **values)
 
     def album_cover(self, row):
@@ -322,7 +322,7 @@ class AlbumPages:
         some = [n for n in TOP_MEDIA if n in names] or names[:len(TOP_MEDIA)]
         jumps = [("annual", "年間ベスト")]
         areas = {"annual":self.site.template("home_annual.html", root=root, year=year, media=len(names), works=len(data["chosen"]),
-            names="".join(f'<a href="{root}{year}/{list_slug(self.of_publisher(year, n)[0])}/">{html.escape(n)}</a>' for n in some) + (f'<a href="{root}{year}/#mediaPanel">ほか{len(names) - len(some)}媒体</a>' if len(names) > len(some) else ""),
+            names="".join(f'<a href="{root}{year}/{list_slug(self.of_publisher(year, n)[0])}/">{html.escape(n)}</a>' for n in some) + (f'<a href="{root}{year}/#media">ほか{len(names) - len(some)}媒体</a>' if len(names) > len(some) else ""),
             covers="".join(f'<li><a href="{root}{year}/">{self.album_cover(r)}</a></li>' for r in self.example_albums(year)))}
         weekly = self.catalog.of("weekly")
         if weekly:
@@ -359,10 +359,20 @@ class AlbumPages:
         links = "".join(f'<a href="{root}{y}/"' + (' class="current" aria-current="true"' if y == year else "") + f">{y}</a>" for y in self.years)
         return f'  <nav class="year-nav" aria-label="年を選択">{links}</nav>\n'
 
-    def home(self, path, year, moved, **values):
+    def intro(self, year, axis):
+        """What the heading of the year's page says for each way to browse."""
         data = self.data[year]
+        media, works = len({publisher(l) for l in data["lists"]}), len(data["chosen"])
+        genres = sum(g != UNSORTED for g in data["genres"])
+        return {"media":{"subtitle":"音楽メディアの年間ベストを、媒体から探す。", "summary":f"{media}媒体 · {works}作品",
+                         "text":f"総合誌からインディー、ジャンル特化型まで、\n{media}媒体の年間リストを個別に見られます。"},
+                "genre":{"subtitle":"音楽メディアの年間ベストを、ジャンルから探す。", "summary":f"{genres}ジャンル · {works}作品",
+                         "text":f"{media}媒体が選んだ作品を{genres}ジャンルに分け、\n選出した媒体の多い順に並べています。"}}[axis]
+
+    def home(self, path, year, moved, **values):
+        data, intro = self.data[year], self.intro(year, "media")
         self.page(path, kind="year", year=year, view="home", context=f"ANNUAL {year}", heading=f"Best Albums of {year}",
-            subtitle="音楽メディアが選んだ年間ベストを、媒体・ジャンルから探す。", summary=f"{len({publisher(l) for l in data['lists']})}媒体 · {len(data['chosen'])}作品",
+            subtitle=intro["subtitle"], summary=intro["summary"], media_text=intro["text"],
             data=script_json("movedLists", moved), **values)
 
     def year(self, year):
@@ -404,13 +414,15 @@ class AlbumPages:
         if rows:
             combined("consensus/", "consensus", "consensus", "library", "MEDIA PICKS", f"{year}年 複数媒体選出ランキング", "複数媒体選出ランキング",
                 "年間ベストで2媒体以上に選ばれた作品を掲載媒体数順に表示。ジャンル別リストを含め、同一媒体は1回のみ集計します。週次の新譜リストは集計対象外です。", rows,
+                media_text=f"2媒体以上が年間ベストに選んだ{len(rows)}作品を、\n選出した媒体の多い順に掲載。",
                 page_title=f"{year}年 年間ベスト 複数媒体選出ランキング（{len(rows)}作品）｜{name}",
                 description=f"{media}の音楽メディアの{year}年 年間ベストを横断集計。2媒体以上が選んだ{len(rows)}作品を選出媒体数順に掲載。{examples(rows, count)}など。")
         rows = data["all"]
-        combined("albums/", "library", "library", "library", "ALL ALBUMS", "年間ベスト・毎週の新譜", "全作品一覧",
-            "年間ベストの選出媒体数が多い作品を先に表示します。週次のみの作品は選出数に含めません。", rows,
-            page_title=f"{year}年 年間ベスト・新譜 全作品一覧（{len(rows)}作品）｜{name}",
-            description=f"{media}の音楽メディアが選んだ{year}年の年間ベストと毎週の新譜、全{len(rows)}作品。アーティスト・作品・ジャンルで検索してApple Musicで聴く。")
+        combined("albums/", "library", "library", "library", "ALL ALBUMS", f"{year}年 年間ベスト 全作品一覧", "全作品一覧",
+            "年間ベストに入った全作品を、選出媒体数の多い順に表示します。同じ媒体は1回のみ数えます。週次の新譜リストは含みません。", rows,
+            media_text=f"{media}媒体の年間ベストに入った{len(rows)}作品を、\n選出した媒体の多い順に掲載。",
+            page_title=f"{year}年 年間ベスト 全作品一覧（{len(rows)}作品）｜{name}",
+            description=f"{media}の音楽メディアが選んだ{year}年の年間ベスト、全{len(rows)}作品。アーティスト・作品・ジャンルで検索してApple Musicで聴く。")
 
     def new_releases(self, weekly):
         """One page per week, newest first. /new/ shows the newest week."""
@@ -482,6 +494,6 @@ class AlbumPages:
             description = "Pitchforkをはじめ、海外の音楽メディアが注目したアルバムを毎週紹介。新作のほか、過去の作品や再発盤も含みます。選出理由と作品の特徴を読んで、Apple Musicで聴けます。"
         self.page(path, kind="new", year=self.shown, summary=f"{len(rows)}作品", rows=rows, **shown,
             data=script_json("albumData", {"lists":[{"id":l["id"], "kind":"weekly", "picks":is_picks(l), "rows":rows}]}),
-            weeks="".join(f'<option value="{w["id"]}"{" selected" if w is l else ""}>{html.escape(w["label"])} · {len(w["rows"])}枚</option>' for w in weekly),
+            weeks="".join(f'<option value="{w["id"]}"{" selected" if w is l else ""}>{w["id"][len("weekly-"):].replace("-", ".")} · {len(w["rows"])}作品</option>' for w in weekly),
             week_links=neighbour(n + 1, "← 前の週 {}") + neighbour(n - 1, "次の週 {} →"), week_index=self.week_index(root, weekly, None if newest else l),
             page_title=title, description=description, **values)

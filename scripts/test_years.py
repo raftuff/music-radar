@@ -120,6 +120,24 @@ class YearPages(unittest.TestCase):
             r.update(releaseDate="2027-01-08", picks=[{"publisher":n, "series":"Album of the Week", "url":"https://e.org/"} for n in names])
         return {**week, **changes}
 
+    def test_ways_to_browse_start_from_the_years_page(self):
+        self.build()
+        def ways(path):
+            return re.search(r'id="annualAxis".*?</nav>', self.read(path), re.S)[0]
+        for path, base, current in (("2026/pitchfork/index.html", "../../2026/", "#media"), ("2026/genre/hip-hop/index.html", "../../../2026/", "#genre"),
+                                    ("2026/albums/index.html", "../../2026/", "albums/"), ("2026/consensus/index.html", "../../2026/", "albums/")):
+            self.assertEqual(re.findall('href="([^"]*)"', ways(path)), [base + p for p in ("#media", "#genre", "albums/")])
+            self.assertEqual(re.findall('href="([^"]*)" aria-current', ways(path)), [base + current])
+        year = self.read("2026/index.html")
+        self.assertEqual(ways("2026/index.html").count("data-subtitle="), 2)
+        self.assertIn(re.search(r'data-axis="media"[^>]* data-text="([^"]*)"', year)[1], re.search(r'<p id="mediaDescription"[^>]*>([^<]*)</p>', year)[1])
+
+    def test_all_albums_are_those_of_the_annual_lists(self):
+        self.add(2026, [self.picks_week(id="weekly-2026-12-26")], "weekly")
+        self.build()
+        annual = {r["id"] for l in Catalog(self.src/"data").of("annual", 2026) for r in l["rows"]}
+        self.assertEqual({r["id"] for r in self.data("2026/albums/")["lists"][0]["rows"]}, annual)
+
     def test_each_week_has_a_page_and_new_shows_the_newest(self):
         before = max(l["id"] for l in Catalog(self.src/"data", drafts=False).of("weekly"))[len("weekly-"):]
         self.add(2027, [self.picks_week()], "weekly")
@@ -169,11 +187,11 @@ class YearPages(unittest.TestCase):
         # Each part of the annual area opens its own page; there is no site header.
         annual_area = re.search(r'<section class="area" id="annual".*?</section>', top, re.S)[0]
         links = re.findall('<a [^>]*href="([^"]*)"', annual_area)
-        self.assertEqual(links[:5], ["./2026/", "./2026/#mediaPanel", "./2026/#genrePanel", "./2026/albums/", "./2026/pitchfork/"])
+        self.assertEqual(links[:5], ["./2026/", "./2026/#media", "./2026/#genre", "./2026/albums/", "./2026/pitchfork/"])
         self.assertEqual(links[-6:], ["./2026/"] * 6)
         for link in links:
             page, _, part = link.partition("#")
-            self.assertIn(f'id="{part}"' if part else "<h1", self.read(page + "index.html"))
+            self.assertIn(f'data-axis="{part}"' if part else "<h1", self.read(page + "index.html"))
         self.assertNotIn('<header class="top">', top)
         self.assertIn('<header class="top">', self.read("new/index.html"))
         rows = {r["id"] for l in Catalog(self.src/"data").of("annual", 2026) for r in l["rows"]}

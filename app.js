@@ -267,10 +267,16 @@ function showSort(){
  $("sort").options[1].textContent=ranked?last+"位 → "+first+"位":crossMedia?"選出媒体数が少ない順":"逆順";
  $("sort").value=sort;
 }
-// Switches the chooser without leaving the list being read.
+// On the year's own page: switches the chooser and what the heading says about it.
+// The address remembers the choice, so that Back returns to it.
 function showPanel(axis){
- for(const name of ["media","genre","library"])$(name+"Panel").hidden=name!==axis;
- document.querySelectorAll("[data-axis]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.axis===axis)));
+ for(const name of ["media","genre"])$(name+"Panel").hidden=name!==axis;
+ document.querySelectorAll("[data-axis]").forEach(b=>{
+  b.setAttribute("aria-pressed",String(b.dataset.axis===axis));
+  if(b.dataset.axis!==axis)return;
+  $("heroSubtitle").textContent=b.dataset.subtitle;$("heroDescription").textContent=b.dataset.summary;$("mediaDescription").textContent=b.dataset.text;
+ });
+ history.replaceState(history.state,"",location.pathname+location.search+(axis==="media"?"":"#"+axis));
 }
 // Mobile shortcuts navigate to the original controls; no duplicate lists or state.
 const mobileViewport=matchMedia("(max-width: 760px)"),mobileMenu=$("mobileMenu"),mobileMenuButton=$("mobileMenuButton"),headerMenuButton=$("headerMenuButton");
@@ -307,24 +313,23 @@ function updateMobileNav(){
  }
 }
 function queueMobileNav(){if(!mobileNavFrame)mobileNavFrame=requestAnimationFrame(updateMobileNav)}
-function openBrowseAxis(axis,fromDock=false){
- if(page==="new"){location.href=root+year+"/#"+axis+"Panel";return;}
- const wasBrowsing=$("browseHeading").getBoundingClientRect().top<=1&&current.kind!=="home";
- showPanel(axis);queueMobileNav();
- if(fromDock||wasBrowsing)jumpToPanel(axis+"Panel");
+// Every way to browse starts from the year's page, with no list chosen.
+function openBrowseAxis(axis){
+ if(current.kind!=="home"){location.href=root+year+"/#"+axis;return;}
+ showPanel(axis);window.scrollTo({top:0,behavior:scrollBehavior()});
 }
 function setMenuExpanded(expanded){for(const b of [mobileMenuButton,headerMenuButton])b.setAttribute("aria-expanded",String(expanded))}
 function closeMobileMenu(){if(mobileMenu.open)mobileMenu.close();setMenuExpanded(false)}
 function toggleMenu(){if(!mobileMenu.open){mobileMenu.showModal();setMenuExpanded(true)}else closeMobileMenu();queueMobileNav()}
-$("mobileMedia").addEventListener("click",()=>{closeMobileMenu();openBrowseAxis("media",true)});
-$("mobileGenre").addEventListener("click",()=>{closeMobileMenu();openBrowseAxis("genre",true)});
+$("mobileMedia").addEventListener("click",()=>{closeMobileMenu();openBrowseAxis("media")});
+$("mobileGenre").addEventListener("click",()=>{closeMobileMenu();openBrowseAxis("genre")});
 mobileMenuButton.addEventListener("click",toggleMenu);headerMenuButton.addEventListener("click",toggleMenu);
 $("mobileMenuClose").addEventListener("click",closeMobileMenu);
 mobileMenu.addEventListener("close",()=>{setMenuExpanded(false);queueMobileNav()});
 mobileMenu.addEventListener("click",ev=>{if(ev.target===mobileMenu){const r=mobileMenu.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)closeMobileMenu()}});
 mobileMenu.addEventListener("click",ev=>{const b=ev.target.closest("[data-mobile-action]");if(!b)return;const action=b.dataset.mobileAction;closeMobileMenu();
  if(action==="filters"){if(current.kind==="home")location.href=root+year+"/albums/#albumControls";else jumpToPanel("albumControls")}
- else if(action==="genre")openBrowseAxis("genre",true);
+ else if(action==="genre")openBrowseAxis("genre");
  else if(action==="top")window.scrollTo({top:0,behavior:scrollBehavior()});
  else if(action==="backup")openRecords();
 });
@@ -362,9 +367,13 @@ showSort();render();queueMobileNav();
 const panel=location.hash.slice(1);
 if(followRecordsLink()){}
 else if(returning)queueListeningRestore();
-else if(["albumControls","mediaPanel","genrePanel"].includes(panel)){
- // Arriving from a menu on another page: go straight to the part that was chosen.
- if(panel!=="albumControls")showPanel(panel.replace("Panel",""));
+else if(current.kind==="home"&&["media","genre","mediaPanel","genrePanel"].includes(panel)){
+ // Arriving from another page: the heading says what was chosen, so stay at the top.
+ // #genre names no element, so the browser does not scroll. Links shared before used #genrePanel, which it does scroll to.
+ showPanel(panel.replace("Panel",""));
+ if(panel.endsWith("Panel"))window.addEventListener("load",()=>setTimeout(()=>window.scrollTo({top:0,behavior:"instant"})));
+}
+else if(panel==="albumControls"){
  history.replaceState(history.state,"",location.pathname+location.search);
  requestAnimationFrame(()=>jumpToPanel(panel));
 }

@@ -170,15 +170,15 @@ class Site:
             self.page(f"playlists/{p['id']}/", "playlist.html",
                 page_title=f"{p['title']}年のプレイリスト（{len(p['tracks'])}曲）｜{self.config['name']}",
                 description=f"MUSIC RADARが独自に選んだ{p['title']}年のプレイリスト、全{len(p['tracks'])}曲。{artists}など、ジャンルを横断して選曲。作業中や移動中など、さまざまなシーンのBGMに。全曲の曲順を掲載、Apple Musicで聴ける。",
-                section="playlists", trail=[("年間プレイリスト", "playlists/")], view="playlist", theme_color="#ffffff", header_actions="section_header.html", styles=["playlists.css"], scripts=["playlist.js"], image=covers["cover"],
+                section="playlists", trail=[("年別プレイリスト", "playlists/")], view="playlist", theme_color="#ffffff", header_actions="section_header.html", styles=["playlists.css"], scripts=["playlist.js"], image=covers["cover"],
                 pager=f'  <nav class="playlist-pager" aria-label="前後の年">{links}</nav>\n' if links else "",
                 tracks="".join(self.template("track.html", **{k:t[k] for k in ("no", "title", "artist", "album")},
                     cover=f'<img src="{html.escape(t["artwork"])}" width="48" height="48" alt="" loading="lazy">' if t.get("artwork") else "") for t in p["tracks"]),
                 cover="../../" + covers["cover"], **common)
         first = playlists[0]
         years = [y for p in playlists for y in p["years"]]
-        self.page("playlists/", "playlists.html", page_title=f"年間プレイリスト｜{self.config['name']}",
-            description=f"MUSIC RADARが独自に選んだ{min(years)}年から{max(years)}年の年間プレイリスト。ヒップホップ、R&B、インディーロック、エレクトロニック、アンビエント、実験音楽、日本の音楽までジャンルを横断。作業中や移動中など、さまざまなシーンのBGMに。",
+        self.page("playlists/", "playlists.html", page_title=f"年別プレイリスト｜{self.config['name']}",
+            description=f"MUSIC RADARが独自に選んだ{min(years)}年から{max(years)}年の年別プレイリスト。ヒップホップ、R&B、インディーロック、エレクトロニック、アンビエント、実験音楽、日本の音楽までジャンルを横断。作業中や移動中など、さまざまなシーンのBGMに。",
             section="playlists", view="playlists", theme_color="#ffffff", header_actions="section_header.html", styles=["playlists.css"],
             image=self.cover(first), cards=cards)
 
