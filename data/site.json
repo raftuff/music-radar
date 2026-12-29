@@ -2,9 +2,12 @@
   "name": "MUSIC RADAR",
   "url": "https://raftuff.github.io/music-radar/",
   "annualYear": 2026,
+  "topAlbums": {
+    "2026": ["apple:6789739137", "apple:1889992111", "apple:6781051268", "apple:1878382378", "apple:1871258329"]
+  },
   "analyticsId": "G-D5YDXD2RNG",
   "contact": "raftuff.drama.radar[アットマーク]gmail.com",
-  "description": "海外の音楽メディアが選ぶ年間ベストアルバム、毎週の新譜、独自の年別プレイリストを紹介。Pitchfork、Rolling Stone、NMEなどのリストを媒体・ジャンルから横断して探し、Apple Musicなどで聴けます。",
+  "description": "世界の音楽メディアが選ぶ年間ベストアルバム、毎週の新譜、独自の年別プレイリストを紹介。Pitchfork、Rolling Stone、NMEなどのリストを媒体・ジャンルから横断して探し、Apple Musicなどで聴けます。",
   "media": {
     "Pitchfork": "インディーからポップ、ラップまで、\n批評性と革新性を重視する米国の音楽誌。",
     "Rolling Stone": "ロックからポップ、ヒップホップまで、\n大衆文化とスターの動向に強い老舗誌。",

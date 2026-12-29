@@ -1,4 +1,6 @@
-  <section class="home-weekly" aria-labelledby="homeWeekly">
-    <div class="home-weekly-text"><h2 id="homeWeekly"><span>LATEST｜<time datetime="{{date}}">{{day}}</time></span>最新のWEEKLY&nbsp;PICKS</h2><a href="{{root}}new/">{{count}}作品をすべて見る <span aria-hidden="true">→</span></a></div>
-    <ul class="home-weekly-covers">{{{covers}}}</ul>
+  <section class="area area-row area-weekly" id="weekly" aria-labelledby="homeWeekly">
+    <div class="area-text"><h2 id="homeWeekly">Weekly Picks</h2>
+      <p><span class="area-latest">最新：<time datetime="{{date}}">{{day}}</time>｜</span>海外の音楽メディアがその週に取り上げた最新アルバムを紹介。新作のほか、過去の作品や再発盤も含みます。</p>
+      <a class="area-more" href="{{root}}new/">最新の{{count}}作品を見る <span aria-hidden="true">→</span></a></div>
+    <ul class="area-covers">{{{covers}}}</ul>
   </section>

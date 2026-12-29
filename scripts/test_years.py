@@ -127,7 +127,7 @@ class YearPages(unittest.TestCase):
         for path in ("new/", "new/2027-01-09/"):
             page = self.read(path + "index.html")
             title = re.sub(r"<[^>]+>|\s+", " ", re.search(r'<h1 id="heroTitle">(.*?)</h1>', page, re.S)[1]).split()
-            self.assertEqual(" ".join(title), "毎週の新譜 WEEKLY PICKS 2027.01.09" if path == "new/" else "WEEKLY PICKS 2027.01.09")
+            self.assertEqual(" ".join(title), "Weekly Picks 毎週の新譜・注目アルバム 2027.01.09" if path == "new/" else "Weekly Picks 2027.01.09")
             self.assertIn('data-media="others"', page)
             self.assertNotIn("BY MEDIA", page)
             for part in ('class="control-line second"', 'id="mobileMedia"', 'id="mobileGenre"'):
@@ -155,24 +155,43 @@ class YearPages(unittest.TestCase):
         self.add(2026, [week("2026-12-19", rows[:2]), week("2026-12-26", rows)], "weekly")
         self.build()
         top, year = self.read("index.html"), self.read("2026/index.html")
-        self.assertIn('最新 <time datetime="2026-12-26">2026.12.26</time>・7作品', top)
-        self.assertIn("7作品をすべて見る", top)
+        self.assertIn('最新：<time datetime="2026-12-26">2026.12.26</time>', top)
+        self.assertIn("最新の7作品を見る", top)
         self.assertEqual(re.findall(r"https://e\.org/(\d)\.jpg", top), list("12345"))
-        self.assertNotIn('class="home-weekly"', year)
+        self.assertNotIn('id="weekly"', year)
 
     def test_the_top_page_leads_to_the_three_parts(self):
         self.build()
         top = self.read("index.html")
-        entries = re.findall(r'<section class="entry">(.*?)</section>', top, re.S)
-        self.assertEqual([re.search('class="entry-more" href="([^"]*)"', e)[1] for e in entries][:2], ["./2026/", "./new/"])
+        self.assertEqual([re.sub("<[^>]+>", "", h) for h in re.findall(r"<h2[^>]*>(.*?)</h2>", top)][:2], ["Best Albums of 2026", "Weekly Picks"])
+        for ident in re.findall(r'href="#(\w+)"', re.search('<nav class="top-jumps".*?</nav>', top, re.S)[0]):
+            self.assertRegex(top, f'<section class="area[^"]*" id="{ident}"')
+        # The whole annual area is one link, and there is no site header.
+        annual_area = re.search(r'<section class="area" id="annual".*?</section>', top, re.S)[0]
+        self.assertEqual(re.findall('<a [^>]*href="([^"]*)"', annual_area), ["./2026/"])
+        self.assertNotIn("<button", annual_area)
+        self.assertNotIn('<header class="top">', top)
+        self.assertIn('<header class="top">', self.read("new/index.html"))
         rows = {r["id"] for l in Catalog(self.src/"data").of("annual", 2026) for r in l["rows"]}
-        self.assertIn(f"媒体・{len(rows)}作品", entries[0])
-        for href in re.findall(r'href="\./([^"?#]*)', entries[0]):
-            self.assertTrue((self.src/"_site"/href/"index.html").is_file(), href)
-        self.assertIn('id="genrePanel"', self.read("2026/index.html"))
-        # The media and genre chooser belongs to the year's page.
-        self.assertNotIn('id="mediaPanel"', top)
-        self.assertNotIn("aria-current", top)
+        self.assertIn(f"<strong>{len(rows)}</strong>作品", annual_area)
+        self.assertEqual(re.findall('alt="" loading="lazy"><strong>(.*?)</strong>', annual_area),
+            ["Popstar", "you seem pretty sad for a girl so in love", "Lost Weekend", "U", "OCTANE"])
+
+    def test_the_example_albums_follow_the_year(self):
+        path = self.src/"data"/"site.json"
+        config = json.loads(path.read_text(encoding="utf-8"))
+        rows = annual("overall-2027", ["apple:1"], publisher="Y")
+        rows["rows"][0]["cover"] = "https://e.org/new.jpg"
+        self.add(2027, [rows])
+        path.write_text(json.dumps({**config, "annualYear":2027}), encoding="utf-8")
+        self.build()
+        top = self.read("index.html")
+        self.assertIn("<span>最新は2027年版です。</span>", top)
+        self.assertIn("https://e.org/new.jpg", top)
+        self.assertNotIn("Best Albums of 2026", top)
+        path.write_text(json.dumps({**config, "topAlbums":{"2026":["apple:0"]}}), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            self.build()
 
     def test_weekly_texts_stay_on_the_weekly_pages(self):
         week = self.picks_week(lead="PitchforkとStereogumの2作品。")

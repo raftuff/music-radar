@@ -59,10 +59,10 @@ Appleへの検索は、`data/lists/`、`data/weekly/`、`enrich_albums.py`、`ca
 - 新規作品は安定したIDが生成されます。後から検索に成功しても変わりません。同じIDの作品は評価やジャケット情報を共有します。
 - `genre`、`artistInfo`、`albumInfo`、`cover`、`url`、`service` は手動でも設定できます。
 - 新譜は `data/weekly/年.json` に、既存リストの形式（kind: weekly、id: weekly-YYYY-MM-DD、label、title、rows）に沿って追加します。1週ごとに `/new/YYYY-MM-DD/` ができ、`/new/` は最新の週を表示します。以前の `/new/?list=weekly-…` は各週のページへ移動します。
-- 複数媒体から集める週（WEEKLY PICKS）は、各作品に `picks`（`publisher`・`series`・`url`）を付けます。同じ作品は1行にまとめ、媒体を並べます。`releaseDate`（YYYY-MM-DD）と、「再発」などを示す `releaseNote` は任意です。
+- 複数媒体から集める週（Weekly Picks）は、各作品に `picks`（`publisher`・`series`・`url`）を付けます。同じ作品は1行にまとめ、媒体を並べます。`releaseDate`（YYYY-MM-DD）と、「再発」などを示す `releaseNote` は任意です。
 - `python3 scripts/weekly_picks.py 2027-01-02 newsletter.json` で、その土曜日で終わる1週の下書きを作れます。Stereogum・NPR Music・Bandcamp Dailyのフィードを読み、Apple Musicと照合します。newsletter.jsonはPitchforkの週間メルマガの作品（`artist`・`album`・`url`）で、メルマガがない週は `[]` にします。ジャンルは手で付け、「要確認」に出た作品を確かめます。
-- TOPの「毎週の新譜」カードと「最新のWEEKLY PICKS」は、最新週の日付・作品数・先頭5枚のジャケット（スマホは3枚）を自動で表示します。年間ベストとプレイリストの数・年も、データから自動で入ります。
-- WEEKLY PICKSの週には、リストに `lead`（冒頭の「この週の特徴」）、`picks` の各項目に `reason`（評価・選出理由）と `reasonFrom`（「Pitchforkのレビューより」など、理由を読み取った先）、各作品に `artistNote`・`albumNote`（人物・作品の紹介）と `noteSources`（参照先の `name`・`url`。紹介文があるときは必須）を付けられます。これらは週別ページだけに表示され、年間ページは `data/works.json` の短い紹介文のままです。`lead` にその週にない媒体名やジャンル名があるか、200字を超えると、生成が止まります。
+- TOPの「Weekly Picks」は、最新週の日付・作品数・先頭5枚のジャケット（スマホは3枚）を自動で表示します。年間ベストの年・媒体数・作品数と、年別プレイリストの新しい4枚（スマホは3枚）も、データから自動で入ります。
+- Weekly Picksの週には、リストに `lead`（冒頭の「この週の特徴」）、`picks` の各項目に `reason`（評価・選出理由）と `reasonFrom`（「Pitchforkのレビューより」など、理由を読み取った先）、各作品に `artistNote`・`albumNote`（人物・作品の紹介）と `noteSources`（参照先の `name`・`url`。紹介文があるときは必須）を付けられます。これらは週別ページだけに表示され、年間ページは `data/works.json` の短い紹介文のままです。`lead` にその週にない媒体名やジャンル名があるか、200字を超えると、生成が止まります。
 - リストに `"draft": true` を付けた週は公開されません。`python3 scripts/build.py --drafts` で手元だけに表示し、確認後にこの行を消します。
 - 年間リストの媒体情報や作品紹介に必要なメタデータは、現行の構造を維持してください。
 
@@ -85,6 +85,7 @@ Appleへの検索は、`data/lists/`、`data/weekly/`、`enrich_albums.py`、`ca
 
 2. `python3 scripts/enrich_albums.py --offline` で作品IDを付け、`python3 scripts/build.py` で生成します。`/2027/` と、年を切り替えるリンクが自動でできます。ジャンルと紹介文は `data/works.json` に作品IDごとに書きます。
 3. トップを2027年に切り替えるときは、`data/site.json` の `annualYear` を `2027` にします。変えるまで、トップの年間ベストとヘッダーのリンクは2026年のままです。
+   トップの「掲載作品の一例」は、`topAlbums` に年ごとの作品IDを並べて選びます。その年の指定がなければ、選出媒体数の多い5作品を自動で表示します。
 
 - ページは自動で分かれます：`/2027/guardian/`（媒体別。リストのIDから年を除いた名前。Pitchforkは `pitchfork` と `pitchfork-rap` など）、`/2027/genre/hip-hop/`、`/2027/consensus/`、`/2027/albums/`。
 - 新しいジャンルを使うときは、`data/site.json` の `genres` に英語名（`label`）とURL用の名前（`slug`）を足します。公開後の `slug` は変えないでください。

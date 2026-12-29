@@ -2,11 +2,10 @@
   <header class="top-hero">
     <h1><span class="top-name">{{site_name}}</span>
       <span class="top-catch">音楽探索、良作紹介。</span></h1>
-    <p>海外の音楽メディアが選ぶ年間ベスト、毎週の新譜、<br>独自のプレイリストを紹介するWebメディアです。</p>
+    <p>世界の音楽メディアが選ぶ年間ベスト、毎週の新譜、<br>独自のプレイリストを紹介するWebメディアです。</p>
+    <nav class="top-jumps" aria-label="ページ内の案内">{{{jumps}}}</nav>
   </header>
-  <div class="entries">
-{{{entries}}}  </div>
-{{{weekly}}}{{{playlist_covers}}}</main>
+{{{annual}}}{{{weekly}}}{{{playlists}}}</main>
 {{{moved}}}<script>
 (()=>{
  // Links shared before every list had its own page: /?list=guardian, /?list=genre:… and so on.
@@ -17,8 +16,5 @@
   location.replace("./"+(weekly?"new/":moved[id])+(String(params)?"?"+params:""));
   return;
  }
- // The header leaves the name to the large one below it until that has scrolled away.
- const header=document.querySelector("header.top");
- new IntersectionObserver(([name])=>header.classList.toggle("named",!name.isIntersecting),{rootMargin:"-60px 0px 0px"}).observe(document.querySelector(".top-name"));
 })();
 </script>

@@ -17,7 +17,7 @@ class BuildTest(unittest.TestCase):
         return (self.out/path).read_text(encoding="utf-8")
 
     def sub_page(self, path):
-        self.site.page(path, "playlists.html", page_title="A & B", description="d", view="test", cards="")
+        self.site.page(path, "playlists.html", page_title="A & B", description="d", view="test", header_actions="section_header.html", cards="")
 
     def test_render_escapes_and_rejects_unknown_names(self):
         self.assertEqual(render("{{a}} {{{a}}}", {"a":"<b>"}), "&lt;b&gt; <b>")

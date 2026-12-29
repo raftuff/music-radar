@@ -75,7 +75,8 @@ class Site:
             analytics=self.template("analytics.html", id=self.analytics_id, host=urlsplit(self.config["url"]).hostname) if self.analytics_id else "",
             footer=self.template("site_footer.html", **common, playlists_link=f'    <a href="{root}playlists/">プレイリスト</a>\n' if self.has_playlists else ""),
             scripts="".join(self.script(name, root) for name in scripts),
-            header_actions=self.template(header_actions, **{**values, **common}, header_nav=header_nav) if header_actions else "",
+            # The top page has none: it starts with its own large name and links.
+            site_header=self.template("site_header.html", **common, header_actions=self.template(header_actions, **{**values, **common}, header_nav=header_nav)) if header_actions else "",
             content=self.template(template, **common, **values))
         target = self.output/(file or path + "index.html")
         target.parent.mkdir(parents=True, exist_ok=True)
