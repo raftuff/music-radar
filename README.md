@@ -27,7 +27,7 @@ Appleへの検索は、`data/lists/`、`data/weekly/`、`enrich_albums.py`、`ca
 - `templates/header_nav.html`、`templates/site_footer.html`：全ページ共通の案内。`templates/about.html`：Aboutページ
 - `share.png`：SNSなどで共有したときの画像（1200×630。プレイリストはジャケットを使用）
 - `data/lists/2026.json`：年間ベスト（年ごとに1ファイル。`/2026/` に表示）
-- `data/weekly/2026.json`：毎週の新譜（年ごとに1ファイル。全年分を `/new/` に表示）
+- `data/weekly/2026.json`：毎週の新譜（年ごとに1ファイル。週ごとに `/new/YYYY-MM-DD/` に表示）
 - `data/works.json`：作品ごとのジャンルと紹介文（全年共通）
 - `scripts/build.py`：ひな形とデータから公開ページと `sitemap.xml` を `_site/` に生成
 - `data/playlists/`、`images/playlists/`：個人プレイリストの曲順とジャケット
@@ -58,7 +58,9 @@ Appleへの検索は、`data/lists/`、`data/weekly/`、`enrich_albums.py`、`ca
 - rankは媒体内順位。省略時は行順から付与。
 - 新規作品は安定したIDが生成されます。後から検索に成功しても変わりません。同じIDの作品は評価やジャケット情報を共有します。
 - `genre`、`artistInfo`、`albumInfo`、`cover`、`url`、`service` は手動でも設定できます。
-- 新譜は `data/weekly/年.json` に、既存リストの形式（kind: weekly、id: weekly-YYYY-MM-DD、label、title、sourceUrl、rows）に沿って追加します。
+- 新譜は `data/weekly/年.json` に、既存リストの形式（kind: weekly、id: weekly-YYYY-MM-DD、label、title、rows）に沿って追加します。1週ごとに `/new/YYYY-MM-DD/` ができ、`/new/` は最新の週を表示します。以前の `/new/?list=weekly-…` は各週のページへ移動します。
+- 複数媒体から集める週（WEEKLY PICKS）は、各作品に `picks`（`publisher`・`series`・`url`）を付けます。同じ作品は1行にまとめ、媒体を並べます。`releaseDate`（YYYY-MM-DD）と、「再発」などを示す `releaseNote` は任意です。
+- リストに `"draft": true` を付けた週は公開されません。`python3 scripts/build.py --drafts` で手元だけに表示し、確認後にこの行を消します。
 - 年間リストの媒体情報や作品紹介に必要なメタデータは、現行の構造を維持してください。
 
 ## 新しい年を追加する

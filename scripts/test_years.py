@@ -114,6 +114,45 @@ class YearPages(unittest.TestCase):
                 self.build()
             (self.src/"data"/folder/"2027.json").unlink()
 
+    def picks_week(self, **changes):
+        week = annual("weekly-2027-01-09", ["apple:1", "apple:2"], kind="weekly", label="2027-01-09")
+        for r, names in zip(week["rows"], (["Pitchfork", "Stereogum"], ["Stereogum"])):
+            r.update(releaseDate="2027-01-08", picks=[{"publisher":n, "series":"Album of the Week", "url":"https://e.org/"} for n in names])
+        return {**week, **changes}
+
+    def test_each_week_has_a_page_and_new_shows_the_newest(self):
+        before = max(l["id"] for l in Catalog(self.src/"data", drafts=False).of("weekly"))[len("weekly-"):]
+        self.add(2027, [self.picks_week()], "weekly")
+        self.build()
+        for path in ("new/", "new/2027-01-09/"):
+            page = self.read(path + "index.html")
+            self.assertIn('<h1 id="heroTitle">WEEKLY PICKS</h1>', page)
+            self.assertIn('data-media="others"', page)
+            self.assertIn('<span class="album-rank">2媒体</span>', page)
+            self.assertIn("発売 2027.01.08", page)
+            self.assertEqual(self.data(path)["lists"][0]["id"], "weekly-2027-01-09")
+        self.assertIn(f'href="../../new/{before}/"', self.read("new/2027-01-09/index.html"))
+        self.assertIn("NEW MUSIC FRIDAY", self.read("new/2026-12-11/index.html").upper())
+        self.assertRegex(self.read("about/index.html"), "毎週の新譜は、[^<]*Stereogum[^<]*の新譜紹介")
+
+    def test_draft_weeks_are_never_published(self):
+        self.add(2027, [self.picks_week(draft=True)], "weekly")
+        self.build()
+        self.assertFalse((self.src/"_site"/"new"/"2027-01-09").exists())
+        self.assertNotIn("2027-01-09", self.read("new/index.html") + self.read("sitemap.xml"))
+        self.assertNotIn("apple:2", {r["id"] for r in self.data("2026/albums/")["lists"][0]["rows"]})
+        Site(self.src, drafts=True).build()
+        self.assertTrue((self.src/"_site"/"new"/"2027-01-09"/"index.html").exists())
+        self.assertIn("weekly-2027-01-09", [l["id"] for l in Catalog(self.src/"data").of("weekly")])
+
+    def test_mistakes_in_picks_stop_the_build(self):
+        rows = self.picks_week()["rows"]
+        for bad in ([rows[0], {**rows[1], "picks":[]}], [rows[0], {**rows[1], "id":rows[0]["id"]}], [{**rows[0], "releaseDate":"2027"}],
+                    [{**rows[0], "picks":[{"publisher":"X", "series":"S", "url":"javascript:x"}]}]):
+            with self.subTest(bad), self.assertRaises(ValueError):
+                self.add(2027, [self.picks_week(rows=bad)], "weekly")
+                self.build()
+
     def test_the_shown_year_needs_lists(self):
         config = json.loads((self.src/"data"/"site.json").read_text(encoding="utf-8"))
         (self.src/"data"/"site.json").write_text(json.dumps({**config, "annualYear":2030}), encoding="utf-8")

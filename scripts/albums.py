@@ -14,6 +14,16 @@ MIN_INDEXED = 10
 def publisher(l):
     return l.get("publisher", "Pitchfork")
 
+def is_picks(l):
+    """A week gathered from several publications, rather than one publication's list."""
+    return any(r.get("picks") for r in l["rows"])
+
+def publishers_of(l):
+    return [p["publisher"] for r in l["rows"] for p in r["picks"]] if is_picks(l) else [publisher(l)]
+
+def week_path(l):
+    return f"new/{l['id'][len('weekly-'):]}/"
+
 def base_id(l):
     return re.sub(r"-20\d\d$", "", l["id"])
 
@@ -60,7 +70,7 @@ class Works:
         genre = note.get("genre") or r.get("genre") or UNSORTED
         if genre not in self.genres:
             raise ValueError(f"{r['id']}: add the genre {genre!r} to data/site.json")
-        out = {k:r[k] for k in ("id", "rank", "artist", "album", "url", "service", "alternateUrl", "searchUrl") if r.get(k)}
+        out = {k:r[k] for k in ("id", "rank", "artist", "album", "url", "service", "alternateUrl", "searchUrl", "picks", "releaseDate", "releaseNote") if r.get(k)}
         if r["service"] != "Apple Music" and r["id"] in self.apple:
             out.update(url=self.apple[r["id"]], service="Apple Music", alternateUrl=r["url"])
             out.pop("searchUrl", None)
@@ -97,7 +107,7 @@ class Works:
 class AlbumPages:
     def __init__(self, site, playlists=()):
         self.site, self.config, self.playlists = site, site.config, playlists
-        self.catalog = Catalog(site.source/"data")
+        self.catalog = Catalog(site.source/"data", site.drafts)
         self.genres, self.groups = self.config["genres"], self.config["mediaGroups"]
         self.works = Works(self.catalog.lists, json.loads((site.source/"data"/"works.json").read_text(encoding="utf-8")), self.genres)
         self.years, self.shown = self.catalog.years, self.config["annualYear"]
@@ -198,12 +208,20 @@ class AlbumPages:
             label = mark(r)
             out += self.site.template("album_card.html", artist=r["artist"], album=r["album"], url=r["url"],
                 rank=f'<span class="album-rank">{html.escape(label)}</span>' if label else "",
-                tags=f'<div class="album-tags"><span class="genre-tag">{html.escape(r["genreLabel"])}</span></div>' if r["genre"] != UNSORTED else "",
+                tags=f'<div class="album-tags"><span class="genre-tag">{html.escape(r["genreLabel"])}</span></div>' if r["genre"] != UNSORTED else "", picks=self.picks(r),
                 notes="".join(f'<p><span class="editorial-label">{name}</span>{html.escape(r[key])}</p>' for key, name in (("artistInfo", "人物"), ("albumInfo", "作品")) if r.get(key)))
         return out
 
+    @staticmethod
+    def picks(r):
+        """When the album came out, and which publications chose it."""
+        released = "".join([f'<span class="release-date">発売 {r["releaseDate"].replace("-", ".")}</span>' if r.get("releaseDate") else "",
+            f'<span class="release-note">{html.escape(r["releaseNote"])}</span>' if r.get("releaseNote") else ""])
+        links = "".join(f'<li><a href="{html.escape(p["url"])}" target="_blank" rel="noopener noreferrer"><strong>{html.escape(p["publisher"])}</strong><span>{html.escape(p["series"])}</span></a></li>' for p in r.get("picks", ()))
+        return (f'<p class="release">{released}</p>' if released else "") + (f'<ul class="picks" aria-label="選出した媒体">{links}</ul>' if links else "")
+
     def page(self, path, *, kind, year, view="list", axis="media", context, heading, subtitle, summary, theme="neutral", source=None, media_text="",
-             note="", active="", rows=(), mark=lambda r: "", data="", current=None, genre=None, weeks="", **values):
+             note="", active="", rows=(), mark=lambda r: "", data="", current=None, genre=None, weeks="", week_links="", media_filter="", **values):
         root = "../" * path.count("/") or "./"
         base = f"{root}{year}/"
         is_new, is_list = kind == "new", view == "list"
@@ -228,7 +246,7 @@ class AlbumPages:
             annual_hidden=hidden(not is_new), weekly_hidden=hidden(is_new), media_hidden=hidden(panel == "media"), genre_hidden=hidden(panel == "genre"), library_hidden=hidden(panel == "library"),
             media_total=media_total, publishers=publishers, media_guide=guide, genre_total=genre_total, genres=genres, related=related, related_hidden=hidden(related),
             library=self.link(f"{base}albums/", "全作品一覧", kind == "list" and path.endswith("/albums/")) + (self.link(f"{base}consensus/", "複数媒体選出ランキング", path.endswith("/consensus/")) if has_consensus else ""),
-            weeks=weeks, list_hidden=hidden(is_list), active_list=active, count=len(rows), cards=self.cards(rows, mark), data=data,
+            weeks=weeks, week_links=week_links, media_filter=media_filter, list_hidden=hidden(is_list), active_list=active, count=len(rows), cards=self.cards(rows, mark), data=data,
             consensus_menu=f'    <a href="{base}consensus/">複数媒体選出ランキング</a>\n' if has_consensus else "",
             section="new" if is_new else "annual",
             year_nav=self.year_nav(root, year) if not is_new else "",
@@ -248,7 +266,7 @@ class AlbumPages:
         def items(lists):
             return "".join(f'<li>{html.escape(publisher(l))}：<a href="{html.escape(l["sourceUrl"])}" target="_blank" rel="noopener noreferrer">{html.escape(l["title"])}</a></li>' for l in lists)
         sources = "".join(f'    <details{" open" if y == self.shown else ""}><summary>{y}年の年間ベスト</summary><ul>{items(self.data[y]["lists"])}</ul></details>\n' for y in self.years)
-        weekly = "、".join(dict.fromkeys(publisher(l) for l in self.catalog.of("weekly")))
+        weekly = "、".join(dict.fromkeys(p for l in self.catalog.of("weekly") for p in publishers_of(l)))
         if weekly:
             sources += f"    <p>毎週の新譜は、{html.escape(weekly)}の新譜紹介をもとにしています。</p>\n"
         contact = self.site.contact
@@ -318,14 +336,36 @@ class AlbumPages:
             description=f"{media}の音楽メディアが選んだ{year}年の年間ベストと毎週の新譜、全{len(rows)}作品。アーティスト・作品・ジャンルで検索してApple Musicで聴く。")
 
     def new_releases(self, weekly):
-        lists = []
-        for l in weekly:
+        """One page per week, newest first. /new/ shows the newest week."""
+        for n, l in enumerate(weekly):
+            self.week(week_path(l), weekly, n, trail=[("毎週の新譜", "new/")])
+        self.week("new/", weekly, 0)
+
+    def week(self, path, weekly, n, **values):
+        l, root, name = weekly[n], "../" * path.count("/"), self.config["name"]
+        rows, day = self.works.rows(l), l["id"][len("weekly-"):].replace("-", ".")
+        def neighbour(i, text):
+            return f'<a href="{root}{week_path(weekly[i])}">{text.format(weekly[i]["id"][-5:].replace("-", "."))}</a>' if 0 <= i < len(weekly) else ""
+        if is_picks(l):
+            who = list(dict.fromkeys(publishers_of(l)))
+            counts = [("all", "全媒体", len(rows)), ("Pitchfork", "Pitchfork", sum(any(p["publisher"] == "Pitchfork" for p in r["picks"]) for r in rows)),
+                      ("others", "その他のメディア", sum(any(p["publisher"] != "Pitchfork" for p in r["picks"]) for r in rows))]
+            buttons = "".join(f'<button type="button" data-media="{v}" class="{"active" if v == "all" else ""}" aria-pressed="{str(v == "all").lower()}">{label} <span>{count}</span></button>' for v, label, count in counts)
+            shown = dict(context="WEEKLY PICKS", heading="WEEKLY PICKS", subtitle=day, media_text="今週、音楽メディアが注目したアルバムを\nまとめてチェック。", active=f"WEEKLY PICKS · {day}",
+                note="Pitchforkの週間メルマガの掲載順、続いてその他のメディアの推薦作品。メルマガの作品は発売時期を問わず、その他は記事公開前6週間以内の新作が対象です。ジャンル分類はMUSIC RADAR独自です。",
+                mark=lambda r: f"{len({p['publisher'] for p in r['picks']})}媒体" if len({p["publisher"] for p in r["picks"]}) > 1 else "",
+                media_filter=f'    <div class="control-line"><div class="tabs media-tabs" role="group" aria-label="選出した媒体で絞り込み">{buttons}</div></div>\n' if all(c for _, _, c in counts) else "")
+            title, description = f"WEEKLY PICKS {day}", f"{'、'.join(who)}が{day}の週に選んだアルバム{len(rows)}作品。"
+        else:
             who = publisher(l)
-            lists.append({**{k:l.get(k, "") for k in ("id", "kind", "title", "sourceUrl", "note")}, "publisher":who, "active":f"{who} · {l['label']}",
-                          "theme":self.group(who)["id"], "mediaText":self.config["media"].get(who, ""), "rows":self.works.rows(l)})
-        first = lists[0]
-        self.page("new/", kind="new", year=self.shown, context="WEEKLY / NEW MUSIC FRIDAY", heading=first["publisher"], subtitle=first["title"],
-            summary=f"{len(first['rows'])}作品", theme=first["theme"], source=first, media_text=first["mediaText"], note=first["note"], active=first["active"],
-            rows=first["rows"], mark=lambda r: "NEW", data=script_json("albumData", {"lists":lists}),
-            weeks="".join(f'<option value="{l["id"]}">{html.escape(l["label"])} · {len(l["rows"])}枚</option>' for l in weekly),
-            page_title=f"毎週の新譜｜{self.config['name']}", description="音楽メディアが毎週紹介する注目の新譜を、ジャケットから探してApple Musicで聴く。")
+            shown = dict(context="WEEKLY / NEW MUSIC FRIDAY", heading=who, subtitle=l["title"], theme=self.group(who)["id"], source=l, media_text=self.config["media"].get(who, ""),
+                note=l.get("note", ""), active=f"{who} · {l['label']}", mark=lambda r: "NEW")
+            title, description = f"{who} {l['title']}", f"{who}が紹介した{day}の新譜{len(rows)}作品。"
+        examples = "、".join(f"{r['artist']}『{r['album']}』" for r in rows[:3])
+        newest = path == "new/"
+        self.page(path, kind="new", year=self.shown, summary=f"{len(rows)}作品", rows=rows, **shown,
+            data=script_json("albumData", {"lists":[{"id":l["id"], "kind":"weekly", "picks":is_picks(l), "rows":rows}]}),
+            weeks="".join(f'<option value="{w["id"]}"{" selected" if w is l else ""}>{html.escape(w["label"])} · {len(w["rows"])}枚</option>' for w in weekly),
+            week_links=neighbour(n + 1, "← {}") + neighbour(n - 1, "{} →"),
+            page_title=f"毎週の新譜｜{name}" if newest else f"{title}（{len(rows)}作品）｜{name}",
+            description="音楽メディアが毎週紹介する注目のアルバムを、ジャケットから探してApple Musicで聴く。" if newest else f"{description}{examples}など、ジャケットから探してApple Musicで聴く。", **values)

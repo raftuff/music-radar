@@ -678,3 +678,13 @@ body:not([data-page="top"]) .browse-heading::before{
  background-blend-mode:multiply,normal;
 }
 body:not([data-page="top"]) .browse-heading :is(.hero-text,.media-description){text-shadow:0 0 12px #0b0b0b,0 0 4px #0b0b0b}
+
+/* Weekly picks: when an album came out and which publications chose it. */
+.release{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 0 9px;font-size:12px;line-height:1.5;color:var(--muted);font-variant-numeric:tabular-nums}
+.release-note{padding:1px 6px;border:1px solid var(--border);border-radius:4px;color:var(--ink)}
+.picks{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:5px}
+.picks a{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 7px;padding:4px 0 4px 9px;border-left:2px solid var(--media-accent);font-size:12px;line-height:1.45}
+.picks strong{font-weight:750}.picks span{color:var(--muted);overflow-wrap:anywhere}
+.week-links{display:flex;gap:16px;margin-left:auto;font-size:13px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.week-links a{padding:8px 0;white-space:nowrap}
+.media-tabs{margin-bottom:10px}

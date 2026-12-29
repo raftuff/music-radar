@@ -2,6 +2,489 @@
   "year": 2026,
   "lists": [
     {
+      "id": "weekly-2026-12-19",
+      "label": "2026-12-19",
+      "title": "WEEKLY PICKS — 2026-12-19",
+      "kind": "weekly",
+      "rows": [
+        {
+          "id": "apple:6801188705",
+          "artist": "Able Baker",
+          "album": "Able Baker",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/able-baker/6801188705",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e1/60/17/e1601700-2881-1d27-d33f-1fb6dbfeaf3f/205521.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e1/60/17/e1601700-2881-1d27-d33f-1fb6dbfeaf3f/205521.jpg/100x100bb.jpg",
+          "releaseDate": "2026-10-02",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/able-baker-able-baker/"
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "artist": "nowhere else to be",
+          "album": "nowhere else to be",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/nowhere-else-to-be/6818301752",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b1/b7/0d/b1b70da2-0e6e-dba6-4860-2559b4c8bf9d/885288626209.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b1/b7/0d/b1b70da2-0e6e-dba6-4860-2559b4c8bf9d/885288626209.jpg/100x100bb.jpg",
+          "releaseDate": "2026-12-04",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/nowhere-else-to-be-nowhere-else-to-be/"
+            }
+          ],
+          "id": "apple:6818301752",
+          "rank": 2
+        },
+        {
+          "id": "apple:6818546489",
+          "artist": "Oklou / ROB",
+          "album": "In Waves (Original Soundtrack)",
+          "genre": "サウンドトラック",
+          "url": "https://music.apple.com/jp/album/in-waves-original-soundtrack/6831750292",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8f/a8/41/8fa8415b-7765-2f67-d4a7-c2fc21e289ea/075679551658.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/8f/a8/41/8fa8415b-7765-2f67-d4a7-c2fc21e289ea/075679551658.jpg/100x100bb.jpg",
+          "releaseDate": "2026-12-11",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/oklou-rob-in-waves-original-soundtrack/"
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "artist": "Vanishing Twin",
+          "album": "Archives",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/archives/6774158732",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ae/30/8a/ae308ac7-2399-08e0-3e6a-094547a40e1c/809236006127_cover.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ae/30/8a/ae308ac7-2399-08e0-3e6a-094547a40e1c/809236006127_cover.jpg/100x100bb.jpg",
+          "releaseDate": "2026-10-02",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/vanishing-twin-archives/"
+            }
+          ],
+          "id": "apple:6774158732",
+          "rank": 4
+        },
+        {
+          "artist": "Yendry",
+          "album": "Como agua",
+          "genre": "ラテン／ワールド",
+          "cover": "https://media.pitchfork.com/photos/6b1c17ed573f7266b23a2acb/master/w_480%2Cc_limit/Yendry%20-%20Como%20Agua.jpg",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/yendry-como-agua/"
+            }
+          ],
+          "id": "url:music-radar.local/release/85857af8f803e92642e3ce81",
+          "rank": 5,
+          "url": "https://music.apple.com/jp/search?term=Yendry+Como+agua",
+          "service": "Apple Music検索"
+        },
+        {
+          "artist": "Joyce Wrice",
+          "album": "MACHIKO",
+          "genre": "R&B／ソウル",
+          "url": "https://music.apple.com/jp/album/machiko/6831790559",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7a/5d/fa/7a5dfa50-e168-35a3-ae9d-1faeedd55b87/4099964306286.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/7a/5d/fa/7a5dfa50-e168-35a3-ae9d-1faeedd55b87/4099964306286.jpg/100x100bb.jpg",
+          "releaseDate": "2026-10-07",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/joyce-wrice-machiko/"
+            }
+          ],
+          "id": "apple:6831790559",
+          "rank": 6
+        },
+        {
+          "artist": "lene 3000",
+          "album": "Greatest swamp hits",
+          "genre": "エレクトロニック",
+          "url": "https://music.apple.com/jp/album/greatest-swamp-hits/6811191562",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fc/db/a2/fcdba2f4-8cb1-6248-8d4c-1f4c8a7499bb/075679556677.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fc/db/a2/fcdba2f4-8cb1-6248-8d4c-1f4c8a7499bb/075679556677.jpg/100x100bb.jpg",
+          "releaseDate": "2026-10-02",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/lene-3000-greatest-swamp-hits/"
+            }
+          ],
+          "id": "apple:6811191562",
+          "rank": 7
+        },
+        {
+          "artist": "Cameron Winter / Dave Harrington",
+          "album": "Heavy Metal Redux",
+          "genre": "実験音楽",
+          "cover": "https://media.pitchfork.com/photos/6b23dd427625c8d9c8ae577b/master/w_480%2Cc_limit/Cameron%20Winter%20+%20Dave%20Harrington%20-%20Heavy%20Metal%20Redux.jpg",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/cameron-winter-dave-harrington-heavy-metal-redux/"
+            }
+          ],
+          "id": "url:music-radar.local/release/5374b633c95f191f80cf7010",
+          "rank": 8,
+          "url": "https://music.apple.com/jp/search?term=Cameron+Winter+%2F+Dave+Harrington+Heavy+Metal+Redux",
+          "service": "Apple Music検索"
+        },
+        {
+          "artist": "Yuma Koda",
+          "album": "Amid Kinos",
+          "genre": "アンビエント／ドローン",
+          "url": "https://music.apple.com/jp/album/amid-kinos/6803308437",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/40/cf/18/40cf1899-d6c1-863c-68b7-0053907e8346/4580789784729.png/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/40/cf/18/40cf1899-d6c1-863c-68b7-0053907e8346/4580789784729.png/100x100bb.jpg",
+          "releaseDate": "2026-10-02",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/yuma-koda-amid-kinos/"
+            }
+          ],
+          "id": "apple:6803308437",
+          "rank": 9
+        },
+        {
+          "artist": "LUCY (Cooper B. Handy)",
+          "album": "CITIZEN'S ARREST",
+          "genre": "ポップ",
+          "url": "https://music.apple.com/jp/album/citizens-arrest/6800473028",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f1/32/07/f13207ba-bfdd-63e4-08f0-d960e22f7102/885288274493.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f1/32/07/f13207ba-bfdd-63e4-08f0-d960e22f7102/885288274493.jpg/100x100bb.jpg",
+          "releaseDate": "2026-10-09",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/lucy-cooper-b-handy-citizens-arrest/"
+            }
+          ],
+          "id": "apple:6800473028",
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "id": "weekly-2026-12-12",
+      "label": "2026-12-12",
+      "title": "WEEKLY PICKS — 2026-12-12",
+      "kind": "weekly",
+      "rows": [
+        {
+          "id": "url:soundcloud.com/lordpolefrmda9/sets/the-clean-up-crew-volume-1",
+          "artist": "HappyDranker",
+          "album": "The Clean Up Crew - Volume 1",
+          "genre": "ヒップホップ",
+          "url": "https://soundcloud.com/lordpolefrmda9/sets/the-clean-up-crew-volume-1",
+          "service": "SoundCloud",
+          "cover": "https://media.pitchfork.com/photos/6b11f2d4534d653c69fef62a/master/w_480%2Cc_limit/HappyDranker%3A%2520The%2520Clean%2520Up%2520Crew%2520-%2520Volume%25201.jpg",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/happydranker-the-clean-up-crew-volume-1/"
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "artist": "amil raja",
+          "album": "ephemera",
+          "genre": "エレクトロニック",
+          "url": "https://music.apple.com/jp/album/ephemera/6779247171",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/38/6a/8e/386a8ee7-704a-dc83-7639-08e7c0125fdd/artwork.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/38/6a/8e/386a8ee7-704a-dc83-7639-08e7c0125fdd/artwork.jpg/100x100bb.jpg",
+          "releaseDate": "2026-06-19",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/amil-raja-ephemera/"
+            }
+          ],
+          "id": "apple:6779247171",
+          "rank": 2
+        },
+        {
+          "id": "apple:6819304599",
+          "artist": "Panda Bear",
+          "album": "pb band live 25 at power station",
+          "genre": "エレクトロニック",
+          "url": "https://music.apple.com/jp/album/pb-band-live-25-at-power-station/6819304599",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7c/33/96/7c33965c-f44e-c80e-b952-9c71f355abf8/191508000668.png/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7c/33/96/7c33965c-f44e-c80e-b952-9c71f355abf8/191508000668.png/100x100bb.jpg",
+          "releaseDate": "2026-12-11",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/panda-bear-pb-band-live-25-at-power-station/"
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "id": "apple:6836063228",
+          "artist": "Rockie Rode",
+          "album": "Babylon",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/babylon/6836063228",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dd/72/95/dd729599-cb9a-ad9f-9e1e-d94aba567026/823375603245_Cover.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/dd/72/95/dd729599-cb9a-ad9f-9e1e-d94aba567026/823375603245_Cover.jpg/100x100bb.jpg",
+          "releaseDate": "2026-12-03",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/rockie-rode-babylon/"
+            }
+          ],
+          "rank": 4
+        },
+        {
+          "id": "apple:6780962644",
+          "artist": "Éliane Radigue",
+          "album": "Occam XIII, Occam River XI, Occam V",
+          "genre": "実験音楽",
+          "url": "https://music.apple.com/jp/album/occam-xiii-occam-river-xi-occam-v/6780962644",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7e/a8/24/7ea82441-a84f-5f61-9840-365a6676ad2c/66751.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/7e/a8/24/7ea82441-a84f-5f61-9840-365a6676ad2c/66751.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-06",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/eliane-radigue-occam-xiii-occam-river-xi-occam-v/"
+            }
+          ],
+          "rank": 5
+        },
+        {
+          "artist": "Team Dresch",
+          "album": "Furthermore",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/furthermore/6785027277",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/77/28/eb/7728ebba-6b40-da34-6656-7f77dd1a5412/128197.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/77/28/eb/7728ebba-6b40-da34-6656-7f77dd1a5412/128197.jpg/100x100bb.jpg",
+          "releaseDate": "2026-09-18",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/team-dresch-furthermore/"
+            }
+          ],
+          "id": "apple:6785027277",
+          "rank": 6
+        },
+        {
+          "artist": "Starcleaner Reunion",
+          "album": "Umbrella",
+          "genre": "ポップ",
+          "url": "https://music.apple.com/jp/album/umbrella/6779682728",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e4/48/fb/e448fb2c-1bcd-6927-1a00-cebe42ab2e9b/66685.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e4/48/fb/e448fb2c-1bcd-6927-1a00-cebe42ab2e9b/66685.jpg/100x100bb.jpg",
+          "releaseDate": "2026-09-25",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/album/starcleaner-reunion-umbrella/"
+            }
+          ],
+          "id": "apple:6779682728",
+          "rank": 7
+        },
+        {
+          "artist": "Ninajirachi",
+          "album": "I Love My Computer, All My Friends Are Inside It",
+          "genre": "エレクトロニック",
+          "url": "https://music.apple.com/jp/album/i-love-my-computer-all-my-friends-are-inside-it/6834948892",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/e1/de/71e1de47-f3db-1d0c-ed44-03997ba16ee6/885288075922.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/71/e1/de/71e1de47-f3db-1d0c-ed44-03997ba16ee6/885288075922.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-25",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/ninajirachi-i-love-my-computer-all-my-friends-are-inside-it/"
+            }
+          ],
+          "id": "apple:6834948892",
+          "rank": 8
+        },
+        {
+          "artist": "Polo Perks",
+          "album": "3500",
+          "genre": "ヒップホップ",
+          "cover": "https://media.pitchfork.com/photos/6b180cae51c0da93673ef27f/master/w_480%2Cc_limit/Polo%20Perks-3500.jpg",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/polo-perks-3500/"
+            }
+          ],
+          "id": "url:music-radar.local/release/7a90c556f46be3668a809153",
+          "rank": 9,
+          "url": "https://music.apple.com/jp/search?term=Polo+Perks+3500",
+          "service": "Apple Music検索"
+        },
+        {
+          "artist": "Introspekt",
+          "album": "Mutant Transmissions",
+          "genre": "エレクトロニック",
+          "url": "https://music.apple.com/jp/album/mutant-transmissions/6814447169",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/77/23/5b7723af-3bdf-d1c5-35a8-d3da7902daf1/885288616293.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5b/77/23/5b7723af-3bdf-d1c5-35a8-d3da7902daf1/885288616293.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-13",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/introspekt-mutant-transmissions-ep/"
+            }
+          ],
+          "id": "apple:6814447169",
+          "rank": 10
+        },
+        {
+          "artist": "Roc Marciano",
+          "album": "Mount Marci II",
+          "genre": "ヒップホップ",
+          "url": "https://music.apple.com/jp/album/mount-marci-ii/6844252871",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d4/af/76/d4af7680-e41a-1b92-4ee3-b1ba9aab422b/8721741170778.png/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d4/af/76/d4af7680-e41a-1b92-4ee3-b1ba9aab422b/8721741170778.png/100x100bb.jpg",
+          "releaseDate": "2026-12-05",
+          "picks": [
+            {
+              "publisher": "Stereogum",
+              "series": "Album of the Week",
+              "url": "https://stereogum.com/2530073/album-of-the-week-roc-marciano-mount-marci-ii/reviews/album-of-the-week/"
+            }
+          ],
+          "id": "apple:6844252871",
+          "rank": 11
+        },
+        {
+          "id": "apple:6844984231",
+          "artist": "Justice",
+          "album": "Grand Theft Auto VI: Original Score",
+          "genre": "サウンドトラック",
+          "url": "https://music.apple.com/jp/album/grand-theft-auto-vi-original-score/6844984231",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/26/d4/e7/26d4e790-b43a-8ad9-9e1f-4b392e7a2ae5/5056556193326_cover.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/26/d4/e7/26d4e790-b43a-8ad9-9e1f-4b392e7a2ae5/5056556193326_cover.jpg/100x100bb.jpg",
+          "releaseDate": "2026-12-11",
+          "picks": [
+            {
+              "publisher": "Bandcamp Daily",
+              "series": "Album of the Day",
+              "url": "https://daily.bandcamp.com/album-of-the-day/justice-grand-theft-auto-vi-original-score-review"
+            }
+          ],
+          "rank": 12
+        },
+        {
+          "artist": "Shane Butler",
+          "album": "Heavy Debt",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/heavy-debt/6810370783",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/c3/4a/18c34a4b-b93c-5fca-199c-f6fcf9600be6/8721554626684.png/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/18/c3/4a/18c34a4b-b93c-5fca-199c-f6fcf9600be6/8721554626684.png/100x100bb.jpg",
+          "releaseDate": "2026-12-04",
+          "picks": [
+            {
+              "publisher": "Bandcamp Daily",
+              "series": "Album of the Day",
+              "url": "https://daily.bandcamp.com/album-of-the-day/shane-butler-heavy-debt-review"
+            }
+          ],
+          "id": "apple:6810370783",
+          "rank": 13
+        },
+        {
+          "artist": "PENPALS",
+          "album": "PENP4LS",
+          "genre": "ヒップホップ",
+          "url": "https://music.apple.com/jp/album/penp4ls/6840825492",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/45/75/e2/4575e209-28d6-ce4c-cab9-4cd32439d6a0/artwork.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/45/75/e2/4575e209-28d6-ce4c-cab9-4cd32439d6a0/artwork.jpg/100x100bb.jpg",
+          "releaseDate": "2026-12-25",
+          "picks": [
+            {
+              "publisher": "Bandcamp Daily",
+              "series": "Album of the Day",
+              "url": "https://daily.bandcamp.com/album-of-the-day/penpals-penp4ls-review"
+            }
+          ],
+          "id": "apple:6840825492",
+          "rank": 14
+        },
+        {
+          "artist": "Scotch Rolex",
+          "album": "崩れた記録 Kuzureta Kiroku",
+          "genre": "エレクトロニック",
+          "url": "https://music.apple.com/jp/album/%E5%B4%A9%E3%82%8C%E3%81%9F%E8%A8%98%E9%8C%B2-kuzureta-kiroku/6829827673",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ca/bc/36/cabc365e-40ab-49c3-7ed3-aa8421cdc33c/17471.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/ca/bc/36/cabc365e-40ab-49c3-7ed3-aa8421cdc33c/17471.jpg/100x100bb.jpg",
+          "releaseDate": "2026-12-03",
+          "picks": [
+            {
+              "publisher": "Bandcamp Daily",
+              "series": "Album of the Day",
+              "url": "https://daily.bandcamp.com/album-of-the-day/scotch-rolex-kuzureta-kiroku-review"
+            }
+          ],
+          "id": "apple:6829827673",
+          "rank": 15
+        }
+      ]
+    },
+    {
       "id": "weekly-2026-12-11",
       "label": "2026-12-11",
       "title": "New Music Friday — 2026-12-11",
@@ -67,6 +550,446 @@
           "cover": "https://media.pitchfork.com/photos/6b16fc2339da655abe3f3a3b/master/w_480%2Cc_limit/3000x3000bb-100%2520%2815%29.jpg",
           "service": "Apple Music",
           "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/84/32/fa/8432fae2-b697-1f03-911d-3d28accc5881/ticket.esihvupn.jpg/100x100bb.jpg"
+        }
+      ]
+    },
+    {
+      "id": "weekly-2026-12-05",
+      "label": "2026-12-05",
+      "title": "WEEKLY PICKS — 2026-12-05",
+      "kind": "weekly",
+      "rows": [
+        {
+          "id": "apple:6831731444",
+          "artist": "Atlas Sound",
+          "album": "Thanatos",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/thanatos/6831731444",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/2a/b5/4e2ab59b-9d81-50a7-8f61-87d825ab0a2b/191400100077.png/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/4e/2a/b5/4e2ab59b-9d81-50a7-8f61-87d825ab0a2b/191400100077.png/100x100bb.jpg",
+          "releaseDate": "2026-11-20",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/atlas-sound-thanatos/"
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "id": "apple:6818244685",
+          "artist": "Slayyyter",
+          "album": "wor$t man in america",
+          "genre": "ポップ",
+          "url": "https://music.apple.com/jp/album/wor%24t-girl-in-america-wor%24t-man-in-america/6818244685",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/36/31/c0/3631c09b-428c-59d9-f2a0-7b93ff0d24a2/196874787007.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/36/31/c0/3631c09b-428c-59d9-f2a0-7b93ff0d24a2/196874787007.jpg/100x100bb.jpg",
+          "releaseDate": "2026-12-04",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/slayyyter-worst-man-in-america/"
+            },
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday",
+              "url": "https://www.npr.org/2026/12/04/nx-s1-6062906/new-music-friday-the-best-albums-out-dec-4"
+            }
+          ],
+          "rank": 2
+        },
+        {
+          "id": "apple:6782666203",
+          "artist": "Willi Carlisle",
+          "album": "The Universal Bubba",
+          "genre": "カントリー／ブルーグラス",
+          "url": "https://music.apple.com/jp/album/the-universal-bubba/6782666203",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cc/0a/03/cc0a03eb-c8ec-f18f-93eb-e6bd38208094/128092.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/cc/0a/03/cc0a03eb-c8ec-f18f-93eb-e6bd38208094/128092.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-06",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/willi-carlisle-the-universal-bubba/"
+            }
+          ],
+          "rank": 3
+        },
+        {
+          "id": "apple:6796358325",
+          "artist": "PISS",
+          "album": "you made me / skin on linen",
+          "genre": "メタル／ハードコア",
+          "url": "https://music.apple.com/jp/album/you-made-me-skin-on-linen/6796358325",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e8/de/b7/e8deb7a4-aa6f-a232-b44f-c8b9ab1fdd2d/098787175363.png/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/e8/de/b7/e8deb7a4-aa6f-a232-b44f-c8b9ab1fdd2d/098787175363.png/100x100bb.jpg",
+          "releaseDate": "2026-10-30",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/piss-you-made-me-skin-on-linen/"
+            }
+          ],
+          "rank": 4
+        },
+        {
+          "artist": "Lambchop",
+          "album": "Demoed",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/demoed/6822354788",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2d/16/6a/2d166a1a-9d46-2f3c-100c-7914fc694428/4250506853792_cover.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2d/16/6a/2d166a1a-9d46-2f3c-100c-7914fc694428/4250506853792_cover.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-20",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/lambchop-demoed-ep/"
+            }
+          ],
+          "id": "apple:6822354788",
+          "rank": 5
+        },
+        {
+          "id": "apple:6795766313",
+          "artist": "Josh Johnson",
+          "album": "Animative",
+          "genre": "ジャズ",
+          "url": "https://music.apple.com/jp/album/animative/6795584360",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/ce/03/92ce03a3-a95a-c73a-1d6d-436ac4b239fc/760944511498.png/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/92/ce/03/92ce03a3-a95a-c73a-1d6d-436ac4b239fc/760944511498.png/100x100bb.jpg",
+          "releaseDate": "2026-10-23",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/josh-johnson-animative/"
+            }
+          ],
+          "rank": 6
+        },
+        {
+          "artist": "Sheherazaad",
+          "album": "Khudgarzi",
+          "genre": "フォーク／SSW",
+          "url": "https://music.apple.com/jp/album/khudgarzi/6797494016",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/53/5c/b6/535cb6da-5a7f-e562-2661-ee701b075d9f/3663729442420_cover.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/53/5c/b6/535cb6da-5a7f-e562-2661-ee701b075d9f/3663729442420_cover.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-20",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/sheherazaad-khudgarzi/"
+            }
+          ],
+          "id": "apple:6797494016",
+          "rank": 7
+        },
+        {
+          "artist": "Trá Pháidín",
+          "album": "Cloch 's Claí",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/cloch-s-cla%C3%AD/6781755804",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/32/1b/31321ba2-9a23-a961-8b3b-9603d6864307/5037300007670.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/32/1b/31321ba2-9a23-a961-8b3b-9603d6864307/5037300007670.jpg/100x100bb.jpg",
+          "releaseDate": "2026-09-25",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/tra-phaidin-cloch-s-clai/"
+            }
+          ],
+          "id": "apple:6781755804",
+          "rank": 8
+        },
+        {
+          "artist": "Real Bad Man / Fly Anakin",
+          "album": "Bad Blade",
+          "genre": "ヒップホップ",
+          "cover": "https://media.pitchfork.com/photos/6b05dd22559c52365e388058/master/w_480%2Cc_limit/Fly%20Anakin%20Real%20Bad%20Man%20Bad%20Blade.jpg",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/real-bad-man-fly-anakin-bad-blade/"
+            }
+          ],
+          "id": "url:music-radar.local/release/b827857a9f952d00482c45e1",
+          "rank": 9,
+          "url": "https://music.apple.com/jp/search?term=Real+Bad+Man+%2F+Fly+Anakin+Bad+Blade",
+          "service": "Apple Music検索"
+        },
+        {
+          "id": "url:https://boomkat.com/artists/harmony-index/releases/gltjgbyt/lights-on",
+          "artist": "Harmony Index",
+          "album": "Lights On",
+          "genre": "エレクトロニック",
+          "url": "https://music.apple.com/jp/album/lights-on/6800411386",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fd/0d/c0/fd0dc089-4a78-d3f9-208c-a465bedc71ec/885288263763.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/fd/0d/c0/fd0dc089-4a78-d3f9-208c-a465bedc71ec/885288263763.jpg/100x100bb.jpg",
+          "releaseDate": "2026-09-25",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/harmony-index-lights-on/"
+            }
+          ],
+          "rank": 10
+        },
+        {
+          "artist": "King Gizzard & The Lizard Wizard",
+          "album": "Entropy",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/entropy/6830601305",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a9/49/85/a94985f3-3662-25ed-870b-6b501c8c238c/823375558125_Cover.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a9/49/85/a94985f3-3662-25ed-870b-6b501c8c238c/823375558125_Cover.jpg/100x100bb.jpg",
+          "releaseDate": "2026-12-04",
+          "picks": [
+            {
+              "publisher": "Stereogum",
+              "series": "Album of the Week",
+              "url": "https://stereogum.com/2523424/album-of-the-week-king-gizzard-the-lizard-wizard-entropy/reviews/album-of-the-week/"
+            }
+          ],
+          "id": "apple:6830601305",
+          "rank": 11
+        },
+        {
+          "artist": "Yeule",
+          "album": "a+e",
+          "genre": "ポップ",
+          "url": "https://music.apple.com/jp/album/a-e-ep/6828676997",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/83/8f/b2/838fb24f-9320-7bbf-74bd-ca521bc05e19/093624815280.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/83/8f/b2/838fb24f-9320-7bbf-74bd-ca521bc05e19/093624815280.jpg/100x100bb.jpg",
+          "releaseDate": "2026-12-04",
+          "picks": [
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday",
+              "url": "https://www.npr.org/2026/12/04/nx-s1-6062906/new-music-friday-the-best-albums-out-dec-4"
+            }
+          ],
+          "id": "apple:6828676997",
+          "rank": 12
+        },
+        {
+          "artist": "SOAK",
+          "album": "decembers",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/decembers/6810744638",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/26/d4/97/26d497f4-6c61-c629-e089-0fc231cf0f85/191402060676.png/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/26/d4/97/26d497f4-6c61-c629-e089-0fc231cf0f85/191402060676.png/100x100bb.jpg",
+          "releaseDate": "2026-12-04",
+          "picks": [
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday",
+              "url": "https://www.npr.org/2026/12/04/nx-s1-6062906/new-music-friday-the-best-albums-out-dec-4"
+            }
+          ],
+          "id": "apple:6810744638",
+          "rank": 13
+        },
+        {
+          "artist": "Morphine",
+          "album": "Cocoon",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/cocoon/6793997982",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/67/0d/e6/670de61e-d45c-4265-2479-8a4eadaa03ad/0720841306702_Cover.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/67/0d/e6/670de61e-d45c-4265-2479-8a4eadaa03ad/0720841306702_Cover.jpg/100x100bb.jpg",
+          "releaseDate": "2026-12-04",
+          "picks": [
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday",
+              "url": "https://www.npr.org/2026/12/04/nx-s1-6062906/new-music-friday-the-best-albums-out-dec-4"
+            },
+            {
+              "publisher": "Bandcamp Daily",
+              "series": "Album of the Day",
+              "url": "https://daily.bandcamp.com/album-of-the-day/morphine-cocoon-review"
+            }
+          ],
+          "id": "apple:6793997982",
+          "rank": 14
+        },
+        {
+          "artist": "Damon Locks & D-Composed",
+          "album": "Dawning",
+          "genre": "ジャズ",
+          "url": "https://music.apple.com/jp/album/dawning/6804977940",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/88/2b/90/882b9039-62ea-6117-6a7a-223a08e54cdd/760944511542.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/88/2b/90/882b9039-62ea-6117-6a7a-223a08e54cdd/760944511542.jpg/100x100bb.jpg",
+          "releaseDate": "2026-12-04",
+          "picks": [
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday",
+              "url": "https://www.npr.org/2026/12/04/nx-s1-6062906/new-music-friday-the-best-albums-out-dec-4"
+            },
+            {
+              "publisher": "Bandcamp Daily",
+              "series": "Album of the Day",
+              "url": "https://daily.bandcamp.com/album-of-the-day/damon-locks-d-composed-dawning-review"
+            }
+          ],
+          "id": "apple:6804977940",
+          "rank": 15
+        },
+        {
+          "artist": "Various Artists",
+          "album": "Sound City Joburg: South Africa's Township Soul 1969-1981",
+          "genre": "ラテン／ワールド",
+          "url": "https://music.apple.com/jp/album/soundcity-joburg-south-africas-township-soul-1969-1981/6810596045",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a5/81/00/a5810087-90d0-bfa4-a18d-8dab8a90363d/cover.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/a5/81/00/a5810087-90d0-bfa4-a18d-8dab8a90363d/cover.jpg/100x100bb.jpg",
+          "releaseDate": "2026-12-04",
+          "releaseNote": "発掘音源の編集盤",
+          "picks": [
+            {
+              "publisher": "Bandcamp Daily",
+              "series": "Album of the Day",
+              "url": "https://daily.bandcamp.com/album-of-the-day/various-artists-sound-city-joburg-south-africas-township-soul-1969-1981-review"
+            }
+          ],
+          "id": "apple:6810596045",
+          "rank": 16
+        },
+        {
+          "artist": "Anton Anishchanka",
+          "album": "IMŠARA",
+          "genre": "ラテン／ワールド",
+          "url": "https://music.apple.com/jp/album/im%C5%A1ara/6823506231",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/a6/44/05a64420-d9f3-2db8-628d-dd2f54634754/859748851418_cover.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/05/a6/44/05a64420-d9f3-2db8-628d-dd2f54634754/859748851418_cover.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-27",
+          "picks": [
+            {
+              "publisher": "Bandcamp Daily",
+              "series": "Album of the Day",
+              "url": "https://daily.bandcamp.com/album-of-the-day/anton-anishchanka-imsara-review"
+            }
+          ],
+          "id": "apple:6823506231",
+          "rank": 17
+        },
+        {
+          "artist": "Saba Lou",
+          "album": "Nothing But Love",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/nothing-but-love/6802387882",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/68/f6/c9/68f6c947-a488-79e1-930d-8857a0b0e862/885288316537.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/68/f6/c9/68f6c947-a488-79e1-930d-8857a0b0e862/885288316537.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-20",
+          "picks": [
+            {
+              "publisher": "Bandcamp Daily",
+              "series": "Album of the Day",
+              "url": "https://daily.bandcamp.com/album-of-the-day/saba-lou-nothing-but-love"
+            }
+          ],
+          "id": "apple:6802387882",
+          "rank": 18
+        },
+        {
+          "artist": "Fabian Almazan",
+          "album": "A World of Wounds",
+          "genre": "ジャズ",
+          "url": "https://music.apple.com/jp/album/a-world-of-wounds/6817413952",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3e/93/ad/3e93adda-31af-4770-9ff4-500b9f7d8b38/644216206889.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3e/93/ad/3e93adda-31af-4770-9ff4-500b9f7d8b38/644216206889.jpg/100x100bb.jpg",
+          "releaseDate": "2026-12-04",
+          "picks": [
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday · Lightning Round",
+              "url": "https://www.npr.org/2026/12/04/nx-s1-6062906/new-music-friday-the-best-albums-out-dec-4"
+            }
+          ],
+          "id": "apple:6817413952",
+          "rank": 19
+        },
+        {
+          "id": "apple:6842594048",
+          "artist": "Don Toliver",
+          "album": "Nitrous",
+          "genre": "ヒップホップ",
+          "url": "https://music.apple.com/jp/album/nitrous/6842594048",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/87/aa/a387aaf2-367f-5445-1196-5ae316b7eba4/075679547279.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a3/87/aa/a387aaf2-367f-5445-1196-5ae316b7eba4/075679547279.jpg/100x100bb.jpg",
+          "releaseDate": "2026-12-04",
+          "picks": [
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday · Lightning Round",
+              "url": "https://www.npr.org/2026/12/04/nx-s1-6062906/new-music-friday-the-best-albums-out-dec-4"
+            }
+          ],
+          "rank": 20
+        },
+        {
+          "id": "apple:6823417072",
+          "artist": "Cleo Reed",
+          "album": "Is This How Empires Die?",
+          "genre": "R&B／ソウル",
+          "url": "https://music.apple.com/jp/album/is-this-how-empires-die-ep/6823417072",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3a/ea/04/3aea04e9-fdb5-2863-d1e2-7ef38d9253b4/075679550958.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3a/ea/04/3aea04e9-fdb5-2863-d1e2-7ef38d9253b4/075679550958.jpg/100x100bb.jpg",
+          "releaseDate": "2026-12-04",
+          "picks": [
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday · Lightning Round",
+              "url": "https://www.npr.org/2026/12/04/nx-s1-6062906/new-music-friday-the-best-albums-out-dec-4"
+            }
+          ],
+          "rank": 21
+        },
+        {
+          "artist": "Ninos du Brasil",
+          "album": "Ordem Micelial",
+          "genre": "エレクトロニック",
+          "url": "https://music.apple.com/jp/album/ordem-micelial/6821018261",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c0/1a/03/c01a03e6-b8be-30f7-e5fe-72546926bd83/cover.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c0/1a/03/c01a03e6-b8be-30f7-e5fe-72546926bd83/cover.jpg/100x100bb.jpg",
+          "releaseDate": "2026-12-04",
+          "picks": [
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday · Lightning Round",
+              "url": "https://www.npr.org/2026/12/04/nx-s1-6062906/new-music-friday-the-best-albums-out-dec-4"
+            }
+          ],
+          "id": "apple:6821018261",
+          "rank": 22
         }
       ]
     },
@@ -146,6 +1069,472 @@
           "cover": "https://media.pitchfork.com/photos/6b0df30b984553a9547427d5/master/w_480%2Cc_limit/Screenshot%25202026-11-30%2520at%25205.04.50%25E2%2580%25AFPM.png",
           "service": "Apple Music",
           "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/c6/b8/31c6b8a6-c54b-d799-25a3-ea4a17573ad0/823375556282_Cover.jpg/100x100bb.jpg"
+        }
+      ]
+    },
+    {
+      "id": "weekly-2026-11-21",
+      "label": "2026-11-21",
+      "title": "WEEKLY PICKS — 2026-11-21",
+      "kind": "weekly",
+      "rows": [
+        {
+          "id": "apple:6800850186",
+          "artist": "Radie Peat",
+          "album": "No Human Tongue Can Tell",
+          "genre": "フォーク／SSW",
+          "url": "https://music.apple.com/jp/album/no-human-tongue-can-tell/6800850186",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/74/32/b2/7432b2d2-0971-b6cb-fe01-35bfe4ed1cbf/191402062977.png/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/74/32/b2/7432b2d2-0971-b6cb-fe01-35bfe4ed1cbf/191402062977.png/100x100bb.jpg",
+          "releaseDate": "2026-11-13",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/radie-peat-no-human-tongue-can-tell/"
+            }
+          ],
+          "rank": 1
+        },
+        {
+          "artist": "Chxrry",
+          "album": "U, Me & My Ego (Deluxe)",
+          "genre": "R&B／ソウル",
+          "url": "https://music.apple.com/jp/album/u-me-my-ego-deluxe/6830053681",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/19/54/b8/1954b8df-d01b-54c4-1bc2-5a2d33a0981d/26UM1IM37857.rgb.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/19/54/b8/1954b8df-d01b-54c4-1bc2-5a2d33a0981d/26UM1IM37857.rgb.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-06",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/chxrry-u-me-and-my-ego-deluxe/"
+            }
+          ],
+          "id": "apple:6830053681",
+          "rank": 2
+        },
+        {
+          "artist": "RÓIS",
+          "album": "MO LÉAN",
+          "genre": "実験音楽",
+          "url": "https://music.apple.com/jp/album/mo-l%C3%A9an/6807953986",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/91/f6/e2/91f6e2d2-286c-e562-d3bb-9d38f6b965d2/198664118138.png/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/91/f6/e2/91f6e2d2-286c-e562-d3bb-9d38f6b965d2/198664118138.png/100x100bb.jpg",
+          "releaseDate": "2024-10-04",
+          "releaseNote": "再発",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/rois-mo-lean/"
+            },
+            {
+              "publisher": "Bandcamp Daily",
+              "series": "Album of the Day",
+              "url": "https://daily.bandcamp.com/album-of-the-day/rois-mo-lean-review"
+            }
+          ],
+          "id": "apple:6807953986",
+          "rank": 3
+        },
+        {
+          "artist": "Nickolas Mohanna",
+          "album": "Whistler",
+          "genre": "ジャズ",
+          "url": "https://music.apple.com/jp/album/whistler/6823024620",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/69/da/6c/69da6cf6-471a-553b-d220-eb7f66470542/885000686481.png/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/69/da/6c/69da6cf6-471a-553b-d220-eb7f66470542/885000686481.png/100x100bb.jpg",
+          "releaseDate": "2026-10-02",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/nickolas-mohanna-whistler/"
+            }
+          ],
+          "id": "apple:6823024620",
+          "rank": 4
+        },
+        {
+          "artist": "Snoh Aalegra",
+          "album": "Legendary Love",
+          "genre": "R&B／ソウル",
+          "url": "https://music.apple.com/jp/album/legendary-love/6819862096",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/17/75/11177586-6ecd-6183-ef18-11252eb229ca/193436490245_LLAlbumCover.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/11/17/75/11177586-6ecd-6183-ef18-11252eb229ca/193436490245_LLAlbumCover.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-13",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/snoh-aalegra-legendary-love/"
+            }
+          ],
+          "id": "apple:6819862096",
+          "rank": 5
+        },
+        {
+          "artist": "Kim Deal",
+          "album": "Live at the Barbican",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/live-at-the-barbican/6815316557",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/be/bc/31bebc06-71ca-0e35-c43c-dd7c0e23f187/191400092273.png/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/31/be/bc/31bebc06-71ca-0e35-c43c-dd7c0e23f187/191400092273.png/100x100bb.jpg",
+          "releaseDate": "2026-11-13",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/kim-deal-live-at-the-barbican/"
+            }
+          ],
+          "id": "apple:6815316557",
+          "rank": 6
+        },
+        {
+          "artist": "cute",
+          "album": "history is not woven by innocent hands",
+          "genre": "ロック／インディー",
+          "cover": "https://media.pitchfork.com/photos/6afb25f8e30a1ace7e9fa1fc/master/w_480%2Cc_limit/cute-history%20is%20not%20woven%20by%20innocent%20hands.jpg",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/cute-history-is-not-woven-by-innocent-hands/"
+            }
+          ],
+          "id": "url:music-radar.local/release/635f9acb1f39b2c7d2183f01",
+          "rank": 7,
+          "url": "https://music.apple.com/jp/search?term=cute+history+is+not+woven+by+innocent+hands",
+          "service": "Apple Music検索"
+        },
+        {
+          "id": "apple:6801596383",
+          "artist": "Aaron Dilloway",
+          "album": "No Skill Comedy Mind Reading",
+          "genre": "実験音楽",
+          "url": "https://music.apple.com/jp/album/no-skill-comedy-mind-reading/6801596383",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d7/f3/83/d7f38385-1060-e57c-5a98-034c81873e0d/68308.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/d7/f3/83/d7f38385-1060-e57c-5a98-034c81873e0d/68308.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-13",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/aaron-dilloway-no-skill-comedy-mind-reading/"
+            }
+          ],
+          "rank": 8
+        },
+        {
+          "artist": "Camden Malik",
+          "album": "40 Acres",
+          "genre": "ヒップホップ",
+          "url": "https://music.apple.com/jp/album/40-acres/6816157297",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e8/62/cc/e862cc66-1436-1c58-18bc-57d2e54c6f61/5056818811876.png/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/e8/62/cc/e862cc66-1436-1c58-18bc-57d2e54c6f61/5056818811876.png/100x100bb.jpg",
+          "releaseDate": "2026-11-05",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/camden-malik-40-acres/"
+            }
+          ],
+          "id": "apple:6816157297",
+          "rank": 9
+        },
+        {
+          "artist": "Thoom",
+          "album": "Everyday, Everything Is at Stake",
+          "genre": "ポップ",
+          "url": "https://music.apple.com/jp/album/everyday-everything-is-at-stake/6797823317",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/eb/a9/b7/eba9b74c-b507-8c76-b69f-f4d44f96cf6e/8721554073761.png/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/eb/a9/b7/eba9b74c-b507-8c76-b69f-f4d44f96cf6e/8721554073761.png/100x100bb.jpg",
+          "releaseDate": "2026-08-28",
+          "picks": [
+            {
+              "publisher": "Pitchfork",
+              "series": "10 Best Reviewed Albums",
+              "url": "https://pitchfork.com/reviews/albums/thoom-everyday-everything-is-at-stake/"
+            }
+          ],
+          "id": "apple:6797823317",
+          "rank": 10
+        },
+        {
+          "artist": "Danz CM",
+          "album": "The Interdimensional Extraterrestrial Time Travelers Society",
+          "genre": "エレクトロニック",
+          "url": "https://music.apple.com/jp/album/the-interdimensional-extraterrestrial-time-travelers/6832414928",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ec/1f/3c/ec1f3c43-0f4e-ea5f-a34b-1a606a083005/4580789795367.png/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ec/1f/3c/ec1f3c43-0f4e-ea5f-a34b-1a606a083005/4580789795367.png/100x100bb.jpg",
+          "releaseDate": "2026-11-20",
+          "picks": [
+            {
+              "publisher": "Stereogum",
+              "series": "Album of the Week",
+              "url": "https://stereogum.com/2518002/album-of-the-week-danz-cm-the-interdimensional-extraterrestrial-time-travelers-society/reviews/album-of-the-week/"
+            }
+          ],
+          "id": "apple:6832414928",
+          "rank": 11
+        },
+        {
+          "artist": "Lambchop",
+          "album": "Demoed",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/demoed/6822354788",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2d/16/6a/2d166a1a-9d46-2f3c-100c-7914fc694428/4250506853792_cover.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2d/16/6a/2d166a1a-9d46-2f3c-100c-7914fc694428/4250506853792_cover.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-20",
+          "picks": [
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday",
+              "url": "https://www.npr.org/2026/11/20/nx-s1-6047584/new-music-friday-the-best-albums-out-nov-20"
+            }
+          ],
+          "id": "apple:6822354788",
+          "rank": 12
+        },
+        {
+          "artist": "Nicole Mitchell & Joe Westerlund",
+          "album": "Written in the Universe",
+          "genre": "ジャズ",
+          "url": "https://music.apple.com/jp/album/written-in-the-universe/6793695090",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/97/b8/75/97b875d9-6c18-61b9-e07d-6223c113cb63/67747.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/97/b8/75/97b875d9-6c18-61b9-e07d-6223c113cb63/67747.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-20",
+          "picks": [
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday",
+              "url": "https://www.npr.org/2026/11/20/nx-s1-6047584/new-music-friday-the-best-albums-out-nov-20"
+            }
+          ],
+          "id": "apple:6793695090",
+          "rank": 13
+        },
+        {
+          "artist": "Julianna Barwick and Mary Lattimore",
+          "album": "Threshold",
+          "genre": "サウンドトラック",
+          "url": "https://music.apple.com/jp/album/threshold-original-motion-picture-score/6802745088",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/76/8c/35/768c35a9-1a93-f9a0-9c70-f6b6b425fb0f/881626821367_cover.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/76/8c/35/768c35a9-1a93-f9a0-9c70-f6b6b425fb0f/881626821367_cover.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-20",
+          "picks": [
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday",
+              "url": "https://www.npr.org/2026/11/20/nx-s1-6047584/new-music-friday-the-best-albums-out-nov-20"
+            }
+          ],
+          "id": "apple:6802745088",
+          "rank": 14
+        },
+        {
+          "artist": "Appleseed",
+          "album": "Morning Blue",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/morning-blue/6822026639",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b8/9f/8a/b89f8a1e-df26-f64c-df70-3b57e22ea2e2/1cb62840-dee5-4bcf-9593-78aeb701b143.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/b8/9f/8a/b89f8a1e-df26-f64c-df70-3b57e22ea2e2/1cb62840-dee5-4bcf-9593-78aeb701b143.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-20",
+          "picks": [
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday",
+              "url": "https://www.npr.org/2026/11/20/nx-s1-6047584/new-music-friday-the-best-albums-out-nov-20"
+            }
+          ],
+          "id": "apple:6822026639",
+          "rank": 15
+        },
+        {
+          "artist": "Lael Neale",
+          "album": "As Killers Do",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/as-killers-do/6792738942",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/df/32/1edf329d-4fb9-00fb-afb7-6bdc2ea54643/AS_KILLERS_DO_cover_art.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/1e/df/32/1edf329d-4fb9-00fb-afb7-6bdc2ea54643/AS_KILLERS_DO_cover_art.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-20",
+          "picks": [
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday",
+              "url": "https://www.npr.org/2026/11/20/nx-s1-6047584/new-music-friday-the-best-albums-out-nov-20"
+            }
+          ],
+          "id": "apple:6792738942",
+          "rank": 16
+        },
+        {
+          "artist": "Wayfarer",
+          "album": "Riders of the Setting Sun",
+          "genre": "メタル／ハードコア",
+          "url": "https://music.apple.com/jp/album/riders-of-the-setting-sun/6808278617",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/15/1d/1f/151d1f46-5108-d0dc-a16a-d0216de9e1fb/Wayfarer_-_Riders_of_the_Setting_Sun.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/15/1d/1f/151d1f46-5108-d0dc-a16a-d0216de9e1fb/Wayfarer_-_Riders_of_the_Setting_Sun.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-20",
+          "picks": [
+            {
+              "publisher": "Bandcamp Daily",
+              "series": "Album of the Day",
+              "url": "https://daily.bandcamp.com/album-of-the-day/wayfarer-riders-of-the-setting-sun-review"
+            }
+          ],
+          "id": "apple:6808278617",
+          "rank": 17
+        },
+        {
+          "artist": "Soup Activists",
+          "album": "Where the Rubbish Goes",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/where-the-rubbish-goes/6817371474",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5a/ce/d8/5aced8c3-7a7d-a53b-5a6e-b55f8179adf7/769152441504.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/5a/ce/d8/5aced8c3-7a7d-a53b-5a6e-b55f8179adf7/769152441504.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-13",
+          "picks": [
+            {
+              "publisher": "Bandcamp Daily",
+              "series": "Album of the Day",
+              "url": "https://daily.bandcamp.com/album-of-the-day/soup-activists-where-the-rubbish-goes-review"
+            }
+          ],
+          "id": "apple:6817371474",
+          "rank": 18
+        },
+        {
+          "artist": "Pharaoh Overlord",
+          "album": "7",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/7/6804660032",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/38/41/e1/3841e1aa-815b-8ef4-8f0a-3ea8301216c0/17151.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/38/41/e1/3841e1aa-815b-8ef4-8f0a-3ea8301216c0/17151.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-20",
+          "picks": [
+            {
+              "publisher": "Bandcamp Daily",
+              "series": "Album of the Day",
+              "url": "https://daily.bandcamp.com/album-of-the-day/pharaoh-overlord-7-review"
+            }
+          ],
+          "id": "apple:6804660032",
+          "rank": 19
+        },
+        {
+          "artist": "Howlin' Rain",
+          "album": "Watermelon",
+          "genre": "ロック／インディー",
+          "url": "https://music.apple.com/jp/album/watermelon/6810826336",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bb/4f/15/bb4f1554-373d-9173-1bab-1ac276cb7892/769152435725.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bb/4f/15/bb4f1554-373d-9173-1bab-1ac276cb7892/769152435725.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-13",
+          "picks": [
+            {
+              "publisher": "Bandcamp Daily",
+              "series": "Album of the Day",
+              "url": "https://daily.bandcamp.com/album-of-the-day/howlin-rain-watermelon"
+            }
+          ],
+          "id": "apple:6810826336",
+          "rank": 20
+        },
+        {
+          "artist": "Joshua Redman",
+          "album": "If Ever You Would Leave Us (we play for Rollins)",
+          "genre": "ジャズ",
+          "url": "https://music.apple.com/jp/album/if-ever-you-would-leave-us-we-play-for-rollins-feat/6808849195",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ff/91/3b/ff913bef-436c-2408-2ff7-79437b21796f/26UMGIM85240.rgb.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ff/91/3b/ff913bef-436c-2408-2ff7-79437b21796f/26UMGIM85240.rgb.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-20",
+          "picks": [
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday · Lightning Round",
+              "url": "https://www.npr.org/2026/11/20/nx-s1-6047584/new-music-friday-the-best-albums-out-nov-20"
+            }
+          ],
+          "id": "apple:6808849195",
+          "rank": 21
+        },
+        {
+          "artist": "Various Artists",
+          "album": "Grand Theft Auto VI: The Album",
+          "genre": "サウンドトラック",
+          "picks": [
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday · Lightning Round",
+              "url": "https://www.npr.org/2026/11/20/nx-s1-6047584/new-music-friday-the-best-albums-out-nov-20"
+            }
+          ],
+          "id": "url:music-radar.local/release/307357491955023097c6eac3",
+          "rank": 22,
+          "cover": "",
+          "url": "https://music.apple.com/jp/search?term=Various+Artists+Grand+Theft+Auto+VI%3A+The+Album",
+          "service": "Apple Music検索"
+        },
+        {
+          "artist": "MPH",
+          "album": "Here, Forever",
+          "genre": "エレクトロニック",
+          "url": "https://music.apple.com/jp/album/here-forever/6808779769",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/de/45/56/de455616-cc31-3381-68d0-63ee50ac92ae/823375291725_Cover.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/de/45/56/de455616-cc31-3381-68d0-63ee50ac92ae/823375291725_Cover.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-20",
+          "picks": [
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday · Lightning Round",
+              "url": "https://www.npr.org/2026/11/20/nx-s1-6047584/new-music-friday-the-best-albums-out-nov-20"
+            }
+          ],
+          "id": "apple:6808779769",
+          "rank": 23
+        },
+        {
+          "artist": "Sheherazaad",
+          "album": "Khudgarzi",
+          "genre": "フォーク／SSW",
+          "url": "https://music.apple.com/jp/album/khudgarzi/6797494016",
+          "service": "Apple Music",
+          "cover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/53/5c/b6/535cb6da-5a7f-e562-2661-ee701b075d9f/3663729442420_cover.jpg/300x300bb.jpg",
+          "itunesCover": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/53/5c/b6/535cb6da-5a7f-e562-2661-ee701b075d9f/3663729442420_cover.jpg/100x100bb.jpg",
+          "releaseDate": "2026-11-20",
+          "picks": [
+            {
+              "publisher": "NPR Music",
+              "series": "New Music Friday · Lightning Round",
+              "url": "https://www.npr.org/2026/11/20/nx-s1-6047584/new-music-friday-the-best-albums-out-nov-20"
+            }
+          ],
+          "id": "apple:6797494016",
+          "rank": 24
         }
       ]
     }

@@ -22,10 +22,19 @@ const guideEnabled=motionMode==="guide"||motionMode==="both";
 if(motionMode)document.body.dataset.motion=motionMode;
 const HOME={id:"home",kind:"home",rows:[]};
 const lists=pageData("albumData")?.lists||[HOME];
-const requested=initialParams.get("list");
-let current=page==="new"&&lists.find(l=>l.id===requested)||lists[0], data=current.rows;
+const current=lists[0], data=current.rows;
+// Every week has its own page: /new/2026-12-19/. /new/ shows the newest one.
+const weekUrl=id=>root+"new/"+id.replace("weekly-","")+"/";
+if(page==="new"){
+ const requested=initialParams.get("list");
+ if(requested&&requested!==current.id&&[...$("weekList").options].some(o=>o.value===requested)){
+  const rest=new URLSearchParams(location.search);rest.delete("list");
+  location.replace(weekUrl(requested)+(String(rest)?"?"+rest:""));
+  return;
+ }
+}
 const KEY="music-radar-v1";
-let records={}, filter="all", sort="rank", query="", available=true, timer;
+let records={}, filter="all", media="all", sort="rank", query="", available=true, timer;
 function sanitize(value){
  const out=Object.create(null);
  if(!value||typeof value!=="object"||Array.isArray(value))return out;
@@ -49,7 +58,7 @@ function updateSummary(){
 function visibleAlbums(){
  const q=query.trim().toLocaleLowerCase().normalize("NFKC");
  let a=data.filter(x=>{
-  const r=get(x.id);return (filter==="all"||filter==="unheard"&&!r.heard||filter==="heard"&&r.heard||filter==="favorite"&&r.favorite)&&(!q||(x.artist+" "+x.album+" "+x.rank+" "+(x.genre||"")+" "+(x.genreLabel||"")+" "+(x.artistInfo||"")+" "+(x.albumInfo||"")).toLocaleLowerCase().normalize("NFKC").includes(q));
+  const r=get(x.id);return (filter==="all"||filter==="unheard"&&!r.heard||filter==="heard"&&r.heard||filter==="favorite"&&r.favorite)&&(media==="all"||x.picks.some(p=>(p.publisher==="Pitchfork")===(media==="Pitchfork")))&&(!q||(x.artist+" "+x.album+" "+x.rank+" "+(x.genre||"")+" "+(x.genreLabel||"")+" "+(x.artistInfo||"")+" "+(x.albumInfo||"")+" "+(x.picks||[]).map(p=>p.publisher+" "+p.series).join(" ")).toLocaleLowerCase().normalize("NFKC").includes(q));
  });
  return a.sort((x,y)=>sort==="rank"?x.rank-y.rank:sort==="rating"?get(y.id).rating-get(x.id).rating||x.rank-y.rank:sort==="artist"?x.artist.localeCompare(y.artist,"en",{sensitivity:"base"}):["genre","consensus","library"].includes(current.kind)?(x.publicationCount||0)-(y.publicationCount||0)||x.rank-y.rank:y.rank-x.rank);
 }
@@ -92,10 +101,12 @@ function makeCard(a,position){
  const cover=external(e("a","cover"),a);cover.setAttribute("aria-label",a.album+" を"+a.service+"で聴く");
  attachArtwork(cover,a,position);
  const info=e("div","album-body"),kicker=e("div","album-kicker");
- if(current.kind==="annual"&&current.ranked!==false)kicker.append(e("span","album-rank",a.rank+"位"));else if(current.kind==="weekly")kicker.append(e("span","album-rank","NEW"));else if(["consensus","genre","library"].includes(current.kind)&&a.publicationCount>0)kicker.append(e("span","album-rank",a.publicationCount+"媒体"));
+ if(current.kind==="annual"&&current.ranked!==false)kicker.append(e("span","album-rank",a.rank+"位"));else if(current.picks){const count=new Set(a.picks.map(p=>p.publisher)).size;if(count>1)kicker.append(e("span","album-rank",count+"媒体"))}else if(current.kind==="weekly")kicker.append(e("span","album-rank","NEW"));else if(["consensus","genre","library"].includes(current.kind)&&a.publicationCount>0)kicker.append(e("span","album-rank",a.publicationCount+"媒体"));
  kicker.append(e("p","artist",a.artist));info.append(kicker);
  const h=e("h2","album-title");h.append(external(e("a","",a.album),a));info.append(h);
  const tags=e("div","album-tags");if(a.genre&&a.genre!=="未分類")tags.append(e("span","genre-tag",a.genreLabel));if(tags.childNodes.length)info.append(tags);
+ if(a.releaseDate||a.releaseNote){const p=e("p","release");if(a.releaseDate)p.append(e("span","release-date","発売 "+a.releaseDate.replaceAll("-",".")));if(a.releaseNote)p.append(e("span","release-note",a.releaseNote));info.append(p)}
+ if(a.picks){const ul=e("ul","picks");ul.setAttribute("aria-label","選出した媒体");for(const p of a.picks){const li=e("li"),link=external(e("a"),p);link.append(e("strong","",p.publisher),e("span","",p.series));li.append(link);ul.append(li)}info.append(ul)}
  if(a.artistInfo||a.albumInfo){const editor=e("div","editorial");if(a.artistInfo){const p=e("p");p.append(e("span","editorial-label","人物"),document.createTextNode(a.artistInfo));editor.append(p)}if(a.albumInfo){const p=e("p");p.append(e("span","editorial-label","作品"),document.createTextNode(a.albumInfo));editor.append(p)}if(a.noteSource){const source=external(e("a","note-source","紹介の参照先"),{url:a.noteSource});editor.append(source)}info.append(editor)}
  if((["consensus","genre","library"].includes(current.kind))&&a.publishers?.length)info.append(e("p","publication-list",a.publishers.join(" · ")));
  const actions=e("div","actions");const link=external(e("a","listen"),a);link.append(e("span","note","♫"),document.createTextNode(a.service));const mark=action("heard","mark","",a.id),fav=action("favorite","favorite","",a.id);actions.append(link,mark,fav);info.append(actions);if(a.searchUrl||a.alternateUrl){const secondary=e("div","secondary-links");if(a.searchUrl)secondary.append(external(e("a","","Apple Musicで検索"),{url:a.searchUrl}));if(a.alternateUrl)secondary.append(external(e("a","","別の配信・販売先"),{url:a.alternateUrl}));info.append(secondary);}
@@ -143,10 +154,13 @@ function render(){
  const visible=visibleAlbums();$("albums").replaceChildren(...visible.map(makeCard));$("resultCount").textContent=visible.length+"作品";$("empty").hidden=visible.length!==0;updateSummary();observeMotionCards();queueMobileNav();
 }
 function setFilter(v){filter=v;document.querySelectorAll("[data-filter]").forEach(btn=>{btn.classList.toggle("active",btn.dataset.filter===filter);btn.setAttribute("aria-pressed",String(btn.dataset.filter===filter))});render();}
+function markMedia(){document.querySelectorAll("[data-media]").forEach(btn=>{btn.classList.toggle("active",btn.dataset.media===media);btn.setAttribute("aria-pressed",String(btn.dataset.media===media))})}
+function setMedia(v){media=v;markMedia();render()}
+document.querySelectorAll("[data-media]").forEach(btn=>btn.addEventListener("click",()=>setMedia(btn.dataset.media)));
 document.querySelectorAll("[data-filter]").forEach(btn=>btn.addEventListener("click",()=>setFilter(btn.dataset.filter)));
 $("search").addEventListener("input",ev=>{query=ev.currentTarget.value;render()});
 $("sort").addEventListener("change",ev=>{sort=ev.currentTarget.value;render()});
-$("resetFilter").addEventListener("click",()=>{query="";$("search").value="";setFilter("all")});
+$("resetFilter").addEventListener("click",()=>{query="";$("search").value="";media="all";markMedia();setFilter("all")});
 $("albums").addEventListener("click",ev=>{
  const btn=ev.target.closest("button[data-action]");if(!btn)return;const id=btn.dataset.id,a=data.find(x=>x.id===id);if(!a)return;const r={...get(id)};
  if(btn.dataset.action==="heard")r.heard=!r.heard;
@@ -158,7 +172,7 @@ $("albums").addEventListener("click",ev=>{
 });
 $("share").addEventListener("click",async()=>{
  closeMobileMenu();
- const link=location.origin+location.pathname+(page==="new"?"?list="+encodeURIComponent(current.id):"");try{
+ const link=page==="new"?new URL(weekUrl(current.id),location.href).href:location.origin+location.pathname;try{
   if(navigator.share){await navigator.share({title:document.title,url:link});return}
   if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(link);toast("共有URLをコピーしました");return}
  }catch(err){if(err?.name==="AbortError")return}
@@ -177,7 +191,8 @@ const readReturn=()=>{
      !Number.isFinite(saved.y)||!Number.isFinite(saved.offset)||
      !Number.isFinite(saved.savedAt)||Date.now()-saved.savedAt>RETURN_MAX_AGE||
      !["all","unheard","heard","favorite"].includes(saved.filter)||
-     !["rank","countdown","rating","artist"].includes(saved.sort)||typeof saved.query!=="string")return null;
+     !["rank","countdown","rating","artist"].includes(saved.sort)||typeof saved.query!=="string"||
+     !["all","Pitchfork","others",undefined].includes(saved.media))return null;
   return saved;
  }catch{return null}
 };
@@ -197,16 +212,16 @@ function clearReturn(){
  if(returnFrame)cancelAnimationFrame(returnFrame);returnFrame=0;
 }
 function saveListeningReturn(ev){
- const link=ev.target.closest(".cover, .album-title a, .listen, .secondary-links a");
+ const link=ev.target.closest(".cover, .album-title a, .listen, .secondary-links a, .picks a");
  if(!link||!link.closest(".album")||current.kind==="home")return;
  const card=link.closest(".album");
  listeningReturn={list:current.id,id:card.dataset.id,y:window.scrollY,offset:card.getBoundingClientRect().top,
-  filter,sort,query,savedAt:Date.now()};
+  filter,media,sort,query,savedAt:Date.now()};
  writeReturn(listeningReturn);
 }
 function restoreListeningPosition(){
  const state=listeningReturn;
- if(!state||state.list!==current.id||state.filter!==filter||state.sort!==sort||state.query!==query)return;
+ if(!state||state.list!==current.id||state.filter!==filter||(state.media||"all")!==media||state.sort!==sort||state.query!==query)return;
  const card=[...$("albums").children].find(a=>a.dataset.id===state.id);
  const top=card?window.scrollY+card.getBoundingClientRect().top-state.offset:state.y;
  if(Math.abs(window.scrollY-top)>1)window.scrollTo({top:Math.max(0,top),behavior:"instant"});
@@ -227,7 +242,7 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden)queueListe
 if(document.fonts?.ready)document.fonts.ready.then(queueListeningRestore);
 function restoreListeningControls(){
  if(!listeningReturn||listeningReturn.list!==current.id){clearReturn();return false}
- const state=listeningReturn;filter=state.filter;sort=state.sort;query=state.query;
+ const state=listeningReturn;filter=state.filter;media=state.media&&current.picks?state.media:"all";sort=state.sort;query=state.query;markMedia();
  $("search").value=query;
  document.querySelectorAll("[data-filter]").forEach(btn=>{
   btn.classList.toggle("active",btn.dataset.filter===filter);
@@ -235,18 +250,6 @@ function restoreListeningControls(){
  });
  if("scrollRestoration" in history)history.scrollRestoration="manual";
  return true;
-}
-// Choosing another week on /new/ updates the page in place.
-function showWeek(list){
- current=list;data=list.rows;$("weekList").value=list.id;
- document.body.dataset.mediaTheme=$("hero").dataset.mediaTheme=list.theme;
- $("heroTitle").textContent=list.publisher;$("heroSubtitle").textContent=list.title;$("heroDescription").textContent=data.length+"作品";
- $("mediaDescription").textContent=list.mediaText;$("mediaDescription").hidden=!list.mediaText;
- $("listSource").hidden=$("footerSourceRow").hidden=!list.sourceUrl;
- if(list.sourceUrl)$("listSource").href=$("footerSource").href=list.sourceUrl;
- $("footerSource").textContent=list.publisher+" – "+list.title;
- $("footerListNote").textContent=list.note;$("footerListNote").hidden=!list.note;
- $("activeList").textContent=list.active;
 }
 function showSort(){
  if(current.kind==="home")return;
@@ -277,7 +280,7 @@ const BAR_FILTERS={unheard:"未聴",heard:"聴いた",favorite:"お気に入り"
 function updateListBar(){
  $("listBar").hidden=current.kind==="home"||$("albumControls").getBoundingClientRect().bottom>0;
  $("barList").textContent=$("activeList").textContent;
- const narrowed=[BAR_FILTERS[filter],query.trim()&&"検索中"].filter(Boolean).join("・");
+ const narrowed=[{Pitchfork:"Pitchfork",others:"その他のメディア"}[media],BAR_FILTERS[filter],query.trim()&&"検索中"].filter(Boolean).join("・");
  $("barCount").textContent=(narrowed?narrowed+" ":"")+$("resultCount").textContent;
 }
 $("scrollGuide").addEventListener("click",()=>{
@@ -327,11 +330,9 @@ if(typeof ResizeObserver==="function"){
  }).observe($("browseHeading"));
  new ResizeObserver(queueMobileNav).observe($("browseRegion"));
 }
-$("weekList").addEventListener("change",ev=>{
- clearReturn();showWeek(lists.find(l=>l.id===ev.target.value));sort="rank";showSort();
- const u=new URL(location.href);u.searchParams.set("list",current.id);history.replaceState(null,"",u);
- render();
-});
+$("weekList").addEventListener("change",ev=>{location.href=weekUrl(ev.target.value)});
+// Browsers may restore an old choice when returning to a page.
+if(page==="new")window.addEventListener("pageshow",()=>{$("weekList").value=current.id});
 document.querySelectorAll("[data-axis]").forEach(b=>b.addEventListener("click",()=>openBrowseAxis(b.dataset.axis)));
 // Font comparison is opt-in, and never changes the normal site's typography.
 if(initialParams.get("font-test")==="1"){
@@ -342,7 +343,6 @@ if(initialParams.get("font-test")==="1"){
  $("fontTestExit").addEventListener("click",ev=>{ev.preventDefault();const url=new URL(location.href);url.searchParams.delete("font-test");url.searchParams.delete("font");location.href=url.href});
 }
 const returning=restoreListeningControls();
-if(page==="new")showWeek(current);
 showSort();render();queueMobileNav();
 const panel=location.hash.slice(1);
 if(returning)queueListeningRestore();

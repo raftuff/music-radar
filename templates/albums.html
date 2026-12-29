@@ -53,12 +53,12 @@
       </section>
     </div>
     <section id="weeklyPanel" class="nav-panel" tabindex="-1" aria-label="毎週の新譜"{{{weekly_hidden}}}>
-      <div class="weekly-nav"><label for="weekList">PITCHFORK · NEW MUSIC FRIDAY</label><select id="weekList" aria-label="週次新譜を選択">{{{weeks}}}</select></div>
+      <div class="weekly-nav"><label for="weekList">WEEK</label><select id="weekList" aria-label="週を選択">{{{weeks}}}</select><span class="week-links">{{{week_links}}}</span></div>
     </section>
   </nav>
   </div>
   <section class="controls" id="albumControls"{{{list_hidden}}} tabindex="-1" aria-label="アルバムの絞り込み">
-    <div class="control-line">
+{{{media_filter}}}    <div class="control-line">
       <div class="tabs" role="group" aria-label="絞り込み">
         <button type="button" data-filter="all" class="active" aria-pressed="true">すべて <span id="allN">{{count}}</span></button>
         <button type="button" data-filter="unheard" aria-pressed="false">未聴 <span id="unheardN">{{count}}</span></button>

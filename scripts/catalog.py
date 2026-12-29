@@ -1,4 +1,5 @@
 """Read and write the album lists: data/lists/<year>.json (annual) and data/weekly/<year>.json (new releases)."""
+from datetime import date
 import json
 from pathlib import Path
 import re
@@ -18,7 +19,9 @@ def write_json(path, data):
 
 class Catalog:
     """All list files together. Rows are shared objects, so edits to self.lists are written by save()."""
-    def __init__(self, data=ROOT/"data"):
+    def __init__(self, data=ROOT/"data", drafts=True):
+        """drafts=False leaves out lists marked "draft": true, as on the public site."""
+        self.drafts = drafts
         self.files, seen = {}, set()
         for folder, kind in KINDS.items():
             for path in sorted((data/folder).glob("*.json")):
@@ -35,6 +38,7 @@ class Catalog:
                     check(l["kind"] == kind, f"kind must be {kind}")
                     if kind == "weekly":
                         check(re.fullmatch(rf"weekly-{path.stem}-\d\d-\d\d", l["id"]), f"id must be weekly-{path.stem}-MM-DD")
+                        self.check_picks(l, check)
                     else:
                         check(not l["id"].startswith("weekly-"), "id must not start with weekly-")
                         suffix = re.search(r"-(20\d\d)$", l["id"])
@@ -42,8 +46,22 @@ class Catalog:
                     seen.add(l["id"])
                 self.files[path] = (kind, content)
 
+    @staticmethod
+    def check_picks(l, check):
+        """A week gathered from several publications says for every album who chose it, and where."""
+        if not any("picks" in r for r in l["rows"]):
+            return
+        for r in l["rows"]:
+            check(r.get("picks"), f"{r.get('album')!r} needs picks")
+            for p in r["picks"]:
+                check(p.get("publisher") and p.get("series") and str(p.get("url")).startswith("https://"), f"{r.get('album')!r}: picks need publisher, series and an https url")
+            if r.get("releaseDate"):
+                date.fromisoformat(r["releaseDate"])
+        ids = [r["id"] for r in l["rows"] if r.get("id")]
+        check(len(ids) == len(set(ids)), "the same album is listed twice; name both publications in one row")
+
     def of(self, kind, year=None):
-        return [l for k, c in self.files.values() if k == kind and year in (None, c["year"]) for l in c["lists"]]
+        return [l for k, c in self.files.values() if k == kind and year in (None, c["year"]) for l in c["lists"] if self.drafts or not l.get("draft")]
 
     @property
     def lists(self):

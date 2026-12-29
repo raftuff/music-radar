@@ -178,7 +178,7 @@ class Site:
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--drafts", action="store_true", help="Also build unverified playlists, for local preview only")
+    p.add_argument("--drafts", action="store_true", help="Also build unverified playlists and draft weeks, for local preview only")
     site = Site(drafts=p.parse_args().drafts)
     site.build()
     print(f"{len(site.paths)} page(s) written to {site.output}")
