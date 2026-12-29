@@ -322,8 +322,8 @@ class AlbumPages:
         some = [n for n in TOP_MEDIA if n in names] or names[:len(TOP_MEDIA)]
         jumps = [("annual", "年間ベスト")]
         areas = {"annual":self.site.template("home_annual.html", root=root, year=year, media=len(names), works=len(data["chosen"]),
-            names="<i>／</i>".join(f"<span>{html.escape(n)}</span>" for n in some) + (f"<i>／</i><span>ほか{len(names) - len(some)}媒体</span>" if len(names) > len(some) else ""),
-            covers="".join(f"<li>{self.album_cover(r)}</li>" for r in self.example_albums(year)))}
+            names="".join(f'<a href="{root}{year}/{list_slug(self.of_publisher(year, n)[0])}/">{html.escape(n)}</a>' for n in some) + (f'<a href="{root}{year}/#mediaPanel">ほか{len(names) - len(some)}媒体</a>' if len(names) > len(some) else ""),
+            covers="".join(f'<li><a href="{root}{year}/">{self.album_cover(r)}</a></li>' for r in self.example_albums(year)))}
         weekly = self.catalog.of("weekly")
         if weekly:
             newest = max(weekly, key=lambda l: l["id"])
@@ -334,7 +334,7 @@ class AlbumPages:
         if self.playlists:
             jumps.append(("playlists", "プレイリスト"))
             areas["playlists"] = self.site.template("home_playlists.html", root=root, covers="".join(
-                self.site.template("home_playlist_cover.html", root=root, id=p["id"], title=p["title"], cover=self.site.cover(p, "-600")).strip() for p in self.playlists[:4]))
+                self.site.template("home_playlist_cover.html", root=root, id=p["id"], title=p["title"], cover=self.site.cover(p, "-600")).strip() for p in self.playlists[:HOME_COVERS]))
         self.site.page("", "top.html", page_title=f"{self.config['name']}｜海外メディアの年間ベストアルバム・新譜・プレイリスト", description=self.config["description"],
             view="top", body=' data-page="top"', moved=script_json("movedLists", moved), **{"weekly":"", "playlists":"", **areas},
             jumps="".join(f'<a href="#{ident}">{label}</a>' for ident, label in jumps))

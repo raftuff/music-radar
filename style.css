@@ -641,11 +641,11 @@ body[data-page="top"] .site-footer{margin-top:0;background:#101210e6}
 .top-jumps{display:grid;grid-template-columns:repeat(3,minmax(0,200px));gap:12px;margin-top:24px}
 .top-jumps a,.area-more{display:flex;align-items:center;justify-content:center;min-height:50px;padding:8px 6px;border:1px solid color-mix(in srgb,var(--green) 60%,transparent);border-radius:8px;background:#141714d9;color:var(--ink);font-size:1rem;font-weight:700;text-shadow:none;transition:background-color .15s,color .15s}
 .top-jumps a:hover,.area-more:hover{background:var(--green);color:#101210;text-decoration:none}
-main.wrap>.area{width:100%;max-width:none;margin:0;padding:44px max(var(--content-gutter),calc((100% - var(--content-max))/2))}
+main.wrap>.area{width:100%;max-width:none;margin:0;padding:40px max(var(--content-gutter),calc((100% - var(--content-max))/2)) 44px;border-top:1px solid color-mix(in srgb,var(--green) 32%,transparent)}
 .area h2{margin:0;font-size:2.5rem}
-.area-text p{margin:10px 0 0;color:#dfe5dc;font-size:.9375rem;line-height:1.8;word-break:auto-phrase;text-wrap:pretty}
-.area-more{gap:8px;width:fit-content;min-height:46px;margin-top:18px;padding-inline:20px;font-size:.9375rem}
-.area-covers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.area>p{margin:10px 0 0;color:#dfe5dc;font-size:.9375rem;line-height:1.8;word-break:auto-phrase;text-wrap:pretty}
+.area-more{gap:8px;width:fit-content;min-height:46px;margin-top:24px;padding-inline:20px;font-size:.9375rem}
+.area-covers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:22px 0 0;padding:0;list-style:none}
 .area-covers :is(li,a){min-width:0;font-size:.8125rem;line-height:1.45}
 .area-covers a{display:block}
 .area-covers a:hover{text-decoration:none}
@@ -653,68 +653,48 @@ main.wrap>.area{width:100%;max-width:none;margin:0;padding:44px max(var(--conten
 .area-covers :is(strong,span){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 .area-covers span{color:#bcc4ba}
 
-/* The whole card is one link: the link at its end is stretched over it. What is inside is a preview, so it has no button shapes. */
-main.wrap>.area#annual{padding-top:0;scroll-margin-top:calc(16px + env(safe-area-inset-top,0px))}
-.annual-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 40px;padding:26px 32px;border:1px solid color-mix(in srgb,var(--green) 38%,#2e342e);border-radius:14px;background:#141714d9;transition:border-color .2s,background-color .2s}
-.annual-facts strong{margin-right:3px;color:var(--green);font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums}
-.annual-facts strong+strong{margin-left:16px}
-.annual-ways{align-self:center}
-.annual-ways ul{display:grid;grid-template-columns:repeat(3,auto);margin:0;padding:0;list-style:none}
-.annual-ways li{padding-inline:16px;border-left:1px solid #ffffff2b}
-.annual-ways li:first-child{padding-left:0;border-left:0}
-.annual-ways li:last-child{padding-right:0}
-.annual-ways li strong{display:block;color:var(--green);font-size:.875rem;letter-spacing:.05em;white-space:nowrap}
-.annual-ways li span{font-size:.8125rem;white-space:nowrap}
-.annual-ways p{margin:16px 0 0;padding-top:14px;border-top:1px solid #ffffff1f;color:#bcc4ba;font-size:.8125rem;line-height:1.8}
-.annual-ways p span,.annual-card .area-text p span{white-space:nowrap}
-.annual-ways p i{color:#667064;font-style:normal}
-.annual-examples,.annual-card .area-more{grid-column:1/-1}
-.annual-examples h3{margin:0 0 10px;color:#bcc4ba;font-size:.8125rem;font-weight:600}
-.annual-card .area-more{margin-top:0}
-.annual-card .area-more::after{content:"";position:absolute;inset:-1px;border-radius:14px}
-.annual-card:hover{border-color:var(--green);background:#1b201be6}
-.annual-card:hover .area-more{background:var(--green);color:#101210}
-.annual-card:active{background:#20271fe6}
-.annual-card .area-more:focus-visible{outline:0}
-.annual-card .area-more:focus-visible::after{outline:3px solid var(--green);outline-offset:3px}
+/* What the annual pages offer: three ways to browse, some of the publications, then example albums. */
+.area>p>span{white-space:nowrap}
+.area .annual-facts strong{margin-right:3px;color:var(--green);font-size:1.5rem;line-height:1.2;font-variant-numeric:tabular-nums}
+.area .annual-facts strong+strong{margin-left:16px}
+.annual-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}
+.annual-ways a{display:block;padding:12px 6px;border:1px solid #505850;border-radius:8px;background:#1e231ee6;text-align:center;transition:border-color .15s,background-color .15s}
+.annual-ways a:hover{border-color:var(--green);background:#293026;text-decoration:none}
+.annual-ways strong{display:block;color:var(--green);font-size:.9375rem;letter-spacing:.05em}
+.annual-ways span{font-size:.8125rem;white-space:nowrap}
+.area>.annual-media{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:10px;font-size:.875rem;line-height:1.5}
+.annual-media a{padding:7px 0;color:#cbd2c8;white-space:nowrap}
+.annual-media a:hover{color:var(--green)}
+.area h3{margin:18px 0 0;color:#bcc4ba;font-size:.8125rem;font-weight:600}
+.area h3+.area-covers{margin-top:10px}
 
-/* Weekly Picks and the playlists: words on the left, covers in a row on the right. */
-main.wrap>.area-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px;align-items:center}
-main.wrap>.area-weekly{border-block:1px solid color-mix(in srgb,var(--green) 32%,transparent);background:color-mix(in srgb,var(--green) 7%,#0b0b0bb3)}
-.area-latest{color:var(--green);font-weight:700;font-variant-numeric:tabular-nums}
-.area-playlists .area-covers{grid-template-columns:repeat(4,minmax(0,1fr))}
+.area-weekly{background:color-mix(in srgb,var(--green) 7%,#0b0b0bb3)}
+.area>.area-latest{color:var(--green);font-size:1.125rem;font-weight:700;font-variant-numeric:tabular-nums}
+.area>.area-latest+p{margin-top:4px}
 .area-playlists .area-covers a{text-align:center}
-@media(max-width:900px){
- main.wrap>.area-row{grid-template-columns:1fr;gap:24px}
- .annual-card{grid-template-columns:minmax(0,1fr);gap:22px;padding:26px 24px}
-}
 @media(max-width:540px){
  .top-hero{padding-block:calc(32px + env(safe-area-inset-top,0px)) 24px}
  .top-hero p{font-size:.9375rem;line-height:1.8}
  .top-hero br{display:none}
  .top-jumps{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
  .top-jumps a{font-size:.875rem}
- main.wrap>.area{padding-block:32px}
+ main.wrap>.area{padding-block:30px}
  .area h2{font-size:2.125rem}
  .area-more{width:100%}
  .area-covers.area-covers{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
- .area-row .area-covers li:nth-child(n+4){display:none}
- .annual-card{gap:20px;padding:22px 16px 16px}
- .annual-ways ul{grid-template-columns:auto auto auto;justify-content:space-between}
- .annual-ways li{padding-inline:9px}
- .annual-ways li strong{font-size:.75rem;letter-spacing:.02em}
- .annual-ways li span{font-size:.6875rem}
+ :is(.area-weekly,.area-playlists) .area-covers li:nth-child(n+4){display:none}
+ .annual-ways{gap:8px}
+ .annual-ways a{padding:11px 2px}
+ .annual-ways strong{font-size:.8125rem;letter-spacing:.02em}
+ .annual-ways span{font-size:.6875rem}
  /* Five covers without a gap: two large ones, then three. */
- .annual-examples .area-covers.area-covers{grid-template-columns:repeat(6,minmax(0,1fr))}
- .annual-examples li{grid-column:span 2}
- .annual-examples li:nth-child(-n+2){grid-column:span 3}
+ #annual .area-covers.area-covers{grid-template-columns:repeat(6,minmax(0,1fr))}
+ #annual .area-covers li{grid-column:span 2}
+ #annual .area-covers li:nth-child(-n+2){grid-column:span 3}
 }
 @media(max-width:350px){
  .top-jumps a{padding-inline:2px;font-size:.8125rem;letter-spacing:-.02em}
- .area h2{font-size:1.875rem}
- .annual-ways li{padding-inline:5px}
- .annual-ways li strong{font-size:.6875rem;letter-spacing:0}
- .annual-ways li span{font-size:.625rem}
+ .annual-ways strong{font-size:.75rem;letter-spacing:0}
 }
 
 /* List headings carry the top page's sand in their own key colour. One neutral picture is multiplied by the accent,

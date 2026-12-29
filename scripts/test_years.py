@@ -166,10 +166,14 @@ class YearPages(unittest.TestCase):
         self.assertEqual([re.sub("<[^>]+>", "", h) for h in re.findall(r"<h2[^>]*>(.*?)</h2>", top)][:2], ["Best Albums of 2026", "Weekly Picks"])
         for ident in re.findall(r'href="#(\w+)"', re.search('<nav class="top-jumps".*?</nav>', top, re.S)[0]):
             self.assertRegex(top, f'<section class="area[^"]*" id="{ident}"')
-        # The whole annual area is one link, and there is no site header.
+        # Each part of the annual area opens its own page; there is no site header.
         annual_area = re.search(r'<section class="area" id="annual".*?</section>', top, re.S)[0]
-        self.assertEqual(re.findall('<a [^>]*href="([^"]*)"', annual_area), ["./2026/"])
-        self.assertNotIn("<button", annual_area)
+        links = re.findall('<a [^>]*href="([^"]*)"', annual_area)
+        self.assertEqual(links[:4], ["./2026/#mediaPanel", "./2026/#genrePanel", "./2026/albums/", "./2026/pitchfork/"])
+        self.assertEqual(links[-6:], ["./2026/"] * 6)
+        for link in links:
+            page, _, part = link.partition("#")
+            self.assertIn(f'id="{part}"' if part else "<h1", self.read(page + "index.html"))
         self.assertNotIn('<header class="top">', top)
         self.assertIn('<header class="top">', self.read("new/index.html"))
         rows = {r["id"] for l in Catalog(self.src/"data").of("annual", 2026) for r in l["rows"]}
