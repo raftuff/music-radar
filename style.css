@@ -638,13 +638,20 @@ body[data-page="top"] .site-footer{margin-top:0;background:#101210e6}
 .top-name{font-size:clamp(2.5rem,6vw,4rem)}
 .top-catch{margin-top:10px;font-size:clamp(1.125rem,2vw,1.375rem);font-weight:700;line-height:1.5;letter-spacing:.03em}
 .top-hero p{margin:8px 0 0;color:#dfe5dc;font-size:1rem;line-height:1.85;word-break:auto-phrase;text-wrap:pretty}
-.top-jumps{display:grid;grid-template-columns:repeat(3,minmax(0,200px));gap:12px;margin-top:24px}
-.top-jumps a,.area-more{display:flex;align-items:center;justify-content:center;min-height:50px;padding:8px 6px;border:1px solid color-mix(in srgb,var(--green) 60%,transparent);border-radius:8px;background:#141714d9;color:var(--ink);font-size:1rem;font-weight:700;text-shadow:none;transition:background-color .15s,color .15s}
-.top-jumps a:hover,.area-more:hover{background:var(--green);color:#101210;text-decoration:none}
+/* Quieter than the buttons that lead to other pages: these only scroll down. */
+.top-jumps{display:flex;gap:10px;margin-top:18px}
+.top-jumps a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:6px 16px;border:1px solid #ffffff33;border-radius:8px;color:#cbd2c8;font-size:.875rem;font-weight:500;transition:border-color .15s,color .15s}
+.top-jumps a:hover{border-color:var(--green);color:var(--green);text-decoration:none}
+.area-more{display:flex;align-items:center;justify-content:center;min-height:50px;padding:8px 6px;border:1px solid color-mix(in srgb,var(--green) 60%,transparent);border-radius:8px;background:#141714d9;color:var(--ink);font-size:1rem;font-weight:700;text-shadow:none;transition:background-color .15s,color .15s}
+.area-more:hover{background:var(--green);color:#101210;text-decoration:none}
 main.wrap>.area{width:100%;max-width:none;margin:0;padding:40px max(var(--content-gutter),calc((100% - var(--content-max))/2)) 44px;border-top:1px solid color-mix(in srgb,var(--green) 32%,transparent)}
 .area h2{margin:0;font-size:2.5rem}
+.area h2 a{transition:color .15s}
+.area h2 a:is(:hover,:focus-visible){color:var(--green);text-decoration:none}
 .area>p{margin:10px 0 0;color:#dfe5dc;font-size:.9375rem;line-height:1.8;word-break:auto-phrase;text-wrap:pretty}
 .area-more{gap:8px;width:fit-content;min-height:46px;margin-top:24px;padding-inline:20px;font-size:.9375rem}
+/* Five covers of up to 160px; the three ways to browse above them are as wide. */
+.area-covers,.annual-ways{max-width:864px}
 .area-covers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:22px 0 0;padding:0;list-style:none}
 .area-covers :is(li,a){min-width:0;font-size:.8125rem;line-height:1.45}
 .area-covers a{display:block}
@@ -675,25 +682,19 @@ main.wrap>.area{width:100%;max-width:none;margin:0;padding:40px max(var(--conten
 @media(max-width:540px){
  .top-hero{padding-block:calc(32px + env(safe-area-inset-top,0px)) 24px}
  .top-hero p{font-size:.9375rem;line-height:1.8}
- .top-hero br{display:none}
- .top-jumps{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
- .top-jumps a{font-size:.875rem}
+ .top-jumps{gap:8px}
+ .top-jumps a{flex:1;min-height:44px;padding-inline:4px;font-size:.8125rem}
  main.wrap>.area{padding-block:30px}
  .area h2{font-size:2.125rem}
  .area-more{width:100%}
- .area-covers.area-covers{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+ .area-covers.area-covers{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px}
  :is(.area-weekly,.area-playlists) .area-covers li:nth-child(n+4){display:none}
  .annual-ways{gap:8px}
  .annual-ways a{padding:11px 2px}
  .annual-ways strong{font-size:.8125rem;letter-spacing:.02em}
  .annual-ways span{font-size:.6875rem}
- /* Five covers without a gap: two large ones, then three. */
- #annual .area-covers.area-covers{grid-template-columns:repeat(6,minmax(0,1fr))}
- #annual .area-covers li{grid-column:span 2}
- #annual .area-covers li:nth-child(-n+2){grid-column:span 3}
 }
 @media(max-width:350px){
- .top-jumps a{padding-inline:2px;font-size:.8125rem;letter-spacing:-.02em}
  .annual-ways strong{font-size:.75rem;letter-spacing:0}
 }
 

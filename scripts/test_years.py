@@ -169,7 +169,7 @@ class YearPages(unittest.TestCase):
         # Each part of the annual area opens its own page; there is no site header.
         annual_area = re.search(r'<section class="area" id="annual".*?</section>', top, re.S)[0]
         links = re.findall('<a [^>]*href="([^"]*)"', annual_area)
-        self.assertEqual(links[:4], ["./2026/#mediaPanel", "./2026/#genrePanel", "./2026/albums/", "./2026/pitchfork/"])
+        self.assertEqual(links[:5], ["./2026/", "./2026/#mediaPanel", "./2026/#genrePanel", "./2026/albums/", "./2026/pitchfork/"])
         self.assertEqual(links[-6:], ["./2026/"] * 6)
         for link in links:
             page, _, part = link.partition("#")
