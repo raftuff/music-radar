@@ -259,6 +259,12 @@ function restoreListeningControls(){
  if("scrollRestoration" in history)history.scrollRestoration="manual";
  return true;
 }
+// Beside the order the field is too narrow on phones for the full hint.
+{
+ const field=$("search"),full=field.placeholder,narrow=matchMedia("(max-width: 540px)");
+ const hint=()=>{field.placeholder=narrow.matches?"作品を検索":full};
+ hint();narrow.addEventListener("change",hint);
+}
 function showSort(){
  if(current.kind==="home")return;
  const ranked=current.kind==="annual"&&current.ranked!==false,crossMedia=["genre","library","consensus"].includes(current.kind);

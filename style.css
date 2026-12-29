@@ -681,7 +681,7 @@ main.wrap>.area{width:100%;max-width:none;margin:0;padding:40px max(var(--conten
  .area h2{font-size:2.125rem}
  .area-more{width:100%}
  .area-covers.area-covers{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px}
- :is(.area-weekly,.area-playlists) .area-covers li:nth-child(n+4){display:none}
+ .area-covers li:nth-child(n+4){display:none}
  .annual-ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
  .annual-ways a{display:block;padding:7px 2px;text-align:center}
  .annual-ways strong{display:block;font-size:.75rem;letter-spacing:.02em}
@@ -756,3 +756,6 @@ body[data-page="new"] .browse-region .hero>.media-description{word-break:auto-ph
 /* The longest order ("選出媒体数が多い順") has to fit beside its arrow. */
 @media(max-width:540px){.sort-wrap select{max-width:none}}
 body[data-page="year"] .hero-subtitle{word-break:auto-phrase;text-wrap:balance}
+/* The three buttons of a card share one line beside the cover, down to 360px. */
+@media(max-width:430px){.album-body .actions{gap:5px}.album-body .actions :is(.listen,.mark){padding-inline:6px}}
+@media(max-width:385px){.album-body .actions{gap:4px}.album-body .actions .note{display:none}.album-body .actions :is(.listen,.mark){padding-inline:5px}}
