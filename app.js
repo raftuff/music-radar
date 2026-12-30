@@ -106,8 +106,10 @@ function makeNotes(a){
  box.querySelector("summary").addEventListener("click",()=>notesOpen.set(a.id,!box.open));
  return box;
 }
+// The cards written into the page carry the addresses that the top page links to.
+const anchors=new Map([...$("albums").children].map((card,i)=>[data[i]?.id,card.id]));
 function makeCard(a,position){
- const card=e("article","album");card.dataset.id=a.id;
+ const card=e("article","album");card.dataset.id=a.id;card.id=anchors.get(a.id)||"";
  const cover=external(e("a","cover"),a);cover.setAttribute("aria-label",a.album+" を"+a.service+"で聴く");
  attachArtwork(cover,a,position);
  const info=e("div","album-body"),kicker=e("div","album-kicker");
@@ -324,6 +326,15 @@ function openBrowseAxis(axis){
  if(current.kind!=="home"){location.href=root+year+"/#"+axis;return;}
  showPanel(axis);window.scrollTo({top:0,behavior:scrollBehavior()});
 }
+// Coming from a cover on the top page: show that album and mark it for a moment.
+function showAlbum(card){
+ history.replaceState(history.state,"",location.pathname+location.search);
+ let moved=false;const place=()=>{if(!moved&&card.isConnected)card.scrollIntoView({behavior:"instant",block:"start"})};
+ for(const type of ["pointerdown","touchstart","wheel","keydown"])window.addEventListener(type,()=>{moved=true},{once:true,capture:true,passive:true});
+ card.tabIndex=-1;card.classList.add("arrived");card.focus({preventScroll:true});setTimeout(()=>card.classList.remove("arrived"),2500);
+ requestAnimationFrame(place);document.fonts?.ready.then(place);
+ if(document.readyState!=="complete")window.addEventListener("load",()=>setTimeout(place),{once:true});
+}
 function setMenuExpanded(expanded){for(const b of [mobileMenuButton,headerMenuButton])b.setAttribute("aria-expanded",String(expanded))}
 function closeMobileMenu(){if(mobileMenu.open)mobileMenu.close();setMenuExpanded(false)}
 function toggleMenu(){if(!mobileMenu.open){mobileMenu.showModal();setMenuExpanded(true)}else closeMobileMenu();queueMobileNav()}
@@ -379,6 +390,7 @@ else if(current.kind==="home"&&["media","genre","mediaPanel","genrePanel"].inclu
  showPanel(panel.replace("Panel",""));
  if(panel.endsWith("Panel"))window.addEventListener("load",()=>setTimeout(()=>window.scrollTo({top:0,behavior:"instant"})));
 }
+else if(panel.startsWith("album-")&&$(panel)?.matches(".album"))showAlbum($(panel));
 else if(panel==="albumControls"){
  history.replaceState(history.state,"",location.pathname+location.search);
  requestAnimationFrame(()=>jumpToPanel(panel));

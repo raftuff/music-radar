@@ -1,4 +1,5 @@
 """Album pages: the top page, one page per list, genre and ranking of each year, and the new releases."""
+import hashlib
 import html
 import json
 import re
@@ -45,6 +46,11 @@ def alphabetical(text):
         return 0 if c.isspace() else 3 if c.isdigit() else 4 if c.isalpha() else 1 if unicodedata.category(c)[0] == "P" else 2
     plain = unicodedata.normalize("NFKD", text).casefold()
     return [(group(c), c) for c in plain if not unicodedata.combining(c)]
+
+def anchor(ident):
+    """The place of an album on a page. It follows the work, not its position, so that a link never shows another album."""
+    kind, _, value = ident.partition(":")
+    return "album-" + (value if kind == "apple" else hashlib.sha256(ident.encode()).hexdigest()[:10])
 
 def by_name(row):
     return alphabetical(row["artist"]), alphabetical(row["album"])
@@ -226,7 +232,7 @@ class AlbumPages:
         out = ""
         for r in rows:
             label = mark(r)
-            out += self.site.template("album_card.html", artist=r["artist"], album=r["album"], url=r["url"],
+            out += self.site.template("album_card.html", anchor=anchor(r["id"]), artist=r["artist"], album=r["album"], url=r["url"],
                 rank=f'<span class="album-rank">{html.escape(label)}</span>' if label else "",
                 tags=f'<div class="album-tags"><span class="genre-tag">{html.escape(r["genreLabel"])}</span></div>' if r["genre"] != UNSORTED else "",
                 release=self.release(r) + ("" if story else self.picks(r)), story=self.story(r) if story else "",
@@ -323,14 +329,14 @@ class AlbumPages:
         jumps = [("annual", "年間ベスト")]
         areas = {"annual":self.site.template("home_annual.html", root=root, year=year, media=len(names), works=len(data["chosen"]),
             names="".join(f'<a href="{root}{year}/{list_slug(self.of_publisher(year, n)[0])}/">{html.escape(n)}</a>' for n in some) + (f'<a href="{root}{year}/#media">ほか{len(names) - len(some)}媒体</a>' if len(names) > len(some) else ""),
-            covers="".join(f'<li><a href="{root}{year}/">{self.album_cover(r)}</a></li>' for r in self.example_albums(year)))}
+            covers="".join(f"<li>{self.album_cover(r)}</li>" for r in self.example_albums(year)))}
         weekly = self.catalog.of("weekly")
         if weekly:
             newest = max(weekly, key=lambda l: l["id"])
             date = newest["id"][len("weekly-"):]
             jumps.append(("weekly", "毎週の新譜"))
             areas["weekly"] = self.site.template("home_weekly.html", root=root, date=date, day=date.replace("-", "."), count=len(newest["rows"]),
-                covers="".join(f'<li><a href="{root}new/">{self.album_cover(r)}</a></li>' for r in [r for r in self.works.rows(newest) if r["covers"]][:HOME_COVERS]))
+                covers="".join(f'<li><a href="{root}new/#{anchor(r["id"])}">{self.album_cover(r)}</a></li>' for r in [r for r in self.works.rows(newest) if r["covers"]][:HOME_COVERS]))
         if self.playlists:
             jumps.append(("playlists", "プレイリスト"))
             areas["playlists"] = self.site.template("home_playlists.html", root=root, covers="".join(

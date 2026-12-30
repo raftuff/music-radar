@@ -649,6 +649,8 @@ main.wrap>.area{width:100%;max-width:none;margin:0;padding:40px max(var(--conten
 .area-covers :is(li,a){min-width:0;font-size:.8125rem;line-height:1.45}
 .area-covers a{display:block}
 .area-covers a:hover{text-decoration:none}
+.area-covers a :is(strong,span){transition:color .15s}
+.area-covers a:is(:hover,:focus-visible) strong,.area-playlists a:is(:hover,:focus-visible) span{color:var(--green)}
 .area-covers img{display:block;width:100%;height:auto;aspect-ratio:1;margin-bottom:9px;object-fit:cover;border-radius:5px;background:#232823;box-shadow:0 4px 12px #0006}
 .area-covers :is(strong,span){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 .area-covers span{color:#bcc4ba}
@@ -759,3 +761,6 @@ body[data-page="year"] .hero-subtitle{word-break:auto-phrase;text-wrap:balance}
 /* The three buttons of a card share one line beside the cover, down to 360px. */
 @media(max-width:430px){.album-body .actions{gap:5px}.album-body .actions :is(.listen,.mark){padding-inline:6px}}
 @media(max-width:385px){.album-body .actions{gap:4px}.album-body .actions .note{display:none}.album-body .actions :is(.listen,.mark){padding-inline:5px}}
+/* An album reached from the top page: below the compact bar, outlined for a moment. */
+.album{scroll-margin-top:60px;outline:1px solid transparent;transition:outline-color .6s}
+.album.arrived{outline-color:var(--green)}

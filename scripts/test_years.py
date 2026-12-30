@@ -53,7 +53,7 @@ class YearPages(unittest.TestCase):
             page = self.read(path + "index.html")
             titles.add(re.search("<title>(.*?)</title>", page)[1])
             rows = self.data(path)["lists"][0]["rows"]
-            self.assertEqual(page.count('<article class="album">'), len(rows), ident)
+            self.assertEqual(page.count('<article class="album" '), len(rows), ident)
             self.assertIn(f'rel="canonical" href="https://raftuff.github.io/music-radar/{path}"', page)
             for href in re.findall(r'href="(\.\./[^"?#]*)', page):
                 target = (self.src/"_site"/path/href).resolve()
@@ -188,7 +188,16 @@ class YearPages(unittest.TestCase):
         annual_area = re.search(r'<section class="area" id="annual".*?</section>', top, re.S)[0]
         links = re.findall('<a [^>]*href="([^"]*)"', annual_area)
         self.assertEqual(links[:5], ["./2026/", "./2026/#media", "./2026/#genre", "./2026/albums/", "./2026/pitchfork/"])
-        self.assertEqual(links[-6:], ["./2026/"] * 6)
+        # The covers are examples, not links; the button below them leads on.
+        self.assertEqual(links[-2:], ["./2026/#media", "./2026/"])
+        self.assertNotIn("<a", re.search('<ul class="area-covers">.*?</ul>', annual_area, re.S)[0])
+        # Each cover of the week leads to that album on the page of new releases.
+        weekly_area, new = re.search(r'<section class="area area-weekly".*?</section>', top, re.S)[0], self.read("new/index.html")
+        covers = re.findall(r'<a href="\./new/#(album-\w+)"><img.*?<strong>(.*?)</strong>', weekly_area)
+        self.assertEqual(len(covers), 5)
+        for ident, album in covers:
+            card = re.search(f'<article class="album" id="{ident}">.*?</article>', new, re.S)[0]
+            self.assertRegex(card, f'<h2 class="album-title"><a [^>]*>{re.escape(album)}</a>')
         for link in links:
             page, _, part = link.partition("#")
             self.assertIn(f'data-axis="{part}"' if part else "<h1", self.read(page + "index.html"))
